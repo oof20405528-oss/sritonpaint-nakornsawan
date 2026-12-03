@@ -37,24 +37,38 @@
 
   const frame = document.getElementById('app');
   const msg = document.getElementById('msg');
-  const view = new URLSearchParams(location.search).get('view');
+  const qs = new URLSearchParams(location.search);
+  const view = qs.get('view');
   const src = APP_URL + (view === 'bo' || view === 'mix' ? '?view=' + view : '');
+  const KEY = 'srt-direct';
+  // ?iframe=1 = ลองเปิดแบบเต็มจอใหม่ (ล้างค่าที่จำไว้)
+  if (qs.get('iframe') === '1') { try { localStorage.removeItem(KEY); } catch (e) {} }
+  let ok = false, timer = null;
 
-  function showOffline() {
-    document.getElementById('mtitle').textContent = 'ไม่มีอินเทอร์เน็ต';
-    document.getElementById('mtext').textContent = 'ระบบร้านต้องต่อเน็ตเพื่ออ่านและบันทึกข้อมูล ต่อเน็ตแล้วกดลองใหม่';
-    document.getElementById('retry').hidden = false;
+  function setMsg(title, text, retry) {
+    document.getElementById('mtitle').textContent = title;
+    document.getElementById('mtext').textContent = text;
+    document.getElementById('retry').hidden = !retry;
     msg.hidden = false;
+  }
+  // เปิดแบบปกติ (ไม่ซ้อน) ใช้ได้ทุกเบราว์เซอร์ แม้ Chrome ที่ login Google ไว้
+  function direct(remember) {
+    if (remember) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+    location.replace(src);
   }
   function open() {
-    if (!navigator.onLine) { showOffline(); return; }
-    document.getElementById('mtitle').textContent = 'กำลังเปิดระบบร้าน…';
-    document.getElementById('mtext').textContent = 'รอสักครู่';
-    document.getElementById('retry').hidden = true;
-    msg.hidden = false;
-    frame.src = src;
+    if (!navigator.onLine) { setMsg('ไม่มีอินเทอร์เน็ต', 'ระบบร้านต้องต่อเน็ตเพื่ออ่านและบันทึกข้อมูล ต่อเน็ตแล้วกดลองใหม่', true); return; }
+    let remembered = false; try { remembered = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (remembered) { setMsg('กำลังเปิดระบบร้าน…', 'รอสักครู่', false); direct(false); return; }
+    setMsg('กำลังเปิดระบบร้าน…', 'รอสักครู่', false);
+    ok = false; frame.src = src;
+    clearTimeout(timer);
+    // ระบบร้านไม่ตอบใน 10 วินาที (เช่น Google ขึ้นหน้า error) → เปิดแบบปกติแทน และจำไว้สำหรับเครื่องนี้
+    timer = setTimeout(() => { if (!ok) direct(true); }, 10000);
   }
-  frame.addEventListener('load', () => { if (frame.src) msg.hidden = true; });
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.srt === 'ready') { ok = true; clearTimeout(timer); msg.hidden = true; }
+  });
   document.getElementById('retry').addEventListener('click', open);
   window.addEventListener('online', () => { if (!msg.hidden) open(); });
   open();
