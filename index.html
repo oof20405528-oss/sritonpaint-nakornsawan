@@ -1048,7 +1048,7 @@ function afterInit() {
 }
 function applyInit(d) {
     D.drawer = d.drawer || { on: false };
-    D.settings = d.settings; D.staff = d.staff; D.products = d.products; D.cats = d.cats; D.custs = d.custs; D.today = d.today; D.tiers = d.tiers || TIERS0; D.url = d.url || ''; D.addons = d.addons || {}; D.ver = d.ver || D.ver; D.dataVer = d.ver || '';
+    D.settings = d.settings; D.staff = d.staff; D.products = d.products; D.cats = d.cats; D.custs = d.custs; D.today = d.today; D.tiers = d.tiers || TIERS0; D.url = API_URL ? location.origin + location.pathname : (d.url || ''); D.addons = d.addons || {}; D.ver = d.ver || D.ver; D.dataVer = d.ver || '';
     S.tier = tierId(S.tier);
     $('#shop').firstChild.textContent = D.settings['ชื่อร้าน'] || 'ระบบขาย';
     $('#sub').textContent = 'วันที่ ' + d.today + ' · สินค้า ' + D.products.length + ' รายการ';
@@ -4954,7 +4954,7 @@ function redeemMax(c, t) {
 
 /* ================= event ================= */
 const ACT = {
-  view: (d) => { if (d.v === 'bo' && START_VIEW !== 'bo' && D.url) { const w2 = window.open(D.url + '?view=bo', '_blank'); if (w2) { toast('เปิดหลังบ้านในแท็บใหม่แล้ว'); return; } } S.view = d.v; closeModal(); if (d.v === 'bills') { S.bills.list = []; } render(); },
+  view: (d) => { const inApp = isMob() || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); if (d.v === 'bo' && START_VIEW !== 'bo' && D.url && !inApp) { const w2 = window.open(D.url + '?view=bo', '_blank'); if (w2) { toast('เปิดหลังบ้านในแท็บใหม่แล้ว'); return; } } S.view = d.v; closeModal(); if (d.v === 'bills') { S.bills.list = []; } render(); },
   ierot: () => { S.ie.rot = (S.ie.rot + 90) % 360; S.ie.paint && S.ie.paint(); },
   iereset: () => { Object.assign(S.ie, { zoom: 1, x: 0, y: 0, rot: 0 }); drawImgEditor(); },
   ienext: () => { const E = S.ie; E.crop = ieCropData(900); E.res = {}; E.step = 'result'; E.mode = IMGS.style && IMGS.style.auto === false ? 'plain' : 'cut'; ieRun(); },
