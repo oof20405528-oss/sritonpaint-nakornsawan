@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ศรีทนเพ้นท์">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>ศรีทนเพ้นท์</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position: fixed; top: env(safe-area-inset-top); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top)); border: 0; }
+  #msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #15171c; text-align: center; padding: 24px; background: #fff; z-index: 2; }
+  #msg[hidden] { display: none; }
+  #msg img { width: 88px; height: 88px; border-radius: 20px; }
+  #msg b { font-size: 18px; }
+  #msg span { color: #6b7078; font-size: 15px; }
+  #msg button { margin-top: 6px; height: 46px; padding: 0 22px; border: 0; border-radius: 12px; background: #15171c; color: #fff; font: inherit; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="msg">
+  <img src="icons/icon-192.png" alt="">
+  <b id="mtitle">กำลังเปิดระบบร้าน…</b>
+  <span id="mtext">รอสักครู่</span>
+  <button id="retry" hidden>ลองใหม่</button>
+</div>
+<iframe id="app" title="ระบบขาย ศรีทนเพ้นท์" allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
+<script>
+  // ลิงก์ Web App ของระบบร้าน (Apps Script → Deploy → Manage deployments)
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbwEF-U16lxUh_SrHHWznT_JJmJqcS6rVWNG_Kt0gRXuG8oSCkwgO8ecpkJss8rt0PLFkg/exec';
+
+  const frame = document.getElementById('app');
+  const msg = document.getElementById('msg');
+  const view = new URLSearchParams(location.search).get('view');
+  const src = APP_URL + (view === 'bo' || view === 'mix' ? '?view=' + view : '');
+
+  function showOffline() {
+    document.getElementById('mtitle').textContent = 'ไม่มีอินเทอร์เน็ต';
+    document.getElementById('mtext').textContent = 'ระบบร้านต้องต่อเน็ตเพื่ออ่านและบันทึกข้อมูล ต่อเน็ตแล้วกดลองใหม่';
+    document.getElementById('retry').hidden = false;
+    msg.hidden = false;
+  }
+  function open() {
+    if (!navigator.onLine) { showOffline(); return; }
+    document.getElementById('mtitle').textContent = 'กำลังเปิดระบบร้าน…';
+    document.getElementById('mtext').textContent = 'รอสักครู่';
+    document.getElementById('retry').hidden = true;
+    msg.hidden = false;
+    frame.src = src;
+  }
+  frame.addEventListener('load', () => { if (frame.src) msg.hidden = true; });
+  document.getElementById('retry').addEventListener('click', open);
+  window.addEventListener('online', () => { if (!msg.hidden) open(); });
+  open();
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

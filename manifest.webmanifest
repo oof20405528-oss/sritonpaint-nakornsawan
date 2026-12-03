@@ -1,0 +1,21 @@
+{
+  "name": "ศรีทนเพ้นท์ · ระบบขาย",
+  "short_name": "ศรีทนเพ้นท์",
+  "description": "ระบบขายหน้าร้าน ร้านผสมสีรถยนต์ ศรีทนเพ้นท์",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "เบิกของ", "url": "./?view=mix", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "หลังบ้าน", "url": "./?view=bo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
