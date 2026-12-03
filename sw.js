@@ -1,5 +1,5 @@
 // เก็บเฉพาะตัวแอป (หน้าเปล่า ไอคอน) ไว้ในเครื่อง ข้อมูลร้านยังโหลดจาก Google ทุกครั้ง
-const CACHE = 'sritonpaint-shell-v4';
+const CACHE = 'sritonpaint-shell-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -15,7 +15,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // ระบบร้าน (Google) ไม่ผ่านแคช
   // เน็ตมาก่อน ใช้ของในเครื่องเมื่อออฟไลน์ แอปจะได้เวอร์ชันใหม่เสมอเมื่อมีเน็ต
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: 'no-cache' }) // ถามเซิร์ฟเวอร์ทุกครั้ง ได้หน้าเวอร์ชันล่าสุดทันทีหลังอัปขึ้น GitHub
       .then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
   );
