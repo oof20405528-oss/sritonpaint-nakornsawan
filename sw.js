@@ -1,5 +1,5 @@
 // เก็บเฉพาะตัวแอป (หน้าเปล่า ไอคอน) ไว้ในเครื่อง ข้อมูลร้านยังโหลดจาก Google ทุกครั้ง
-const CACHE = 'sritonpaint-shell-v3';
+const CACHE = 'sritonpaint-shell-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
