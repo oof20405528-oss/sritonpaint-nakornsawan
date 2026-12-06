@@ -2817,34 +2817,48 @@ function openPset(st) {
     (m === 'host' ? '<div class="' + (PH.err ? 'warnbox' : 'okbox') + '">' + (PH.err ? 'รับงานไม่ได้: ' + esc(PH.err) : 'กำลังรับงานพิมพ์ ทุก 4 วินาที · พิมพ์ไปแล้ว ' + PH.done + ' งานตั้งแต่เปิดหน้านี้') + '</div><div class="mute" style="font-size:13px">ห้ามย่อหน้าต่างหรือปิดคอม ถ้าปิดไป งานที่ส่งมาจะรอในคิวและพิมพ์ตอนเปิดใหม่</div>' : '') + kioskCard(m));
   if (m === 'send' && !st) call('printStatus').then((r) => { if (!$('#modal').hidden && pMode() === 'send') openPset(r); }).catch(() => {});
 }
-/** คอม Windows: ไฟล์เปิดระบบที่ไม่ให้หน้าต่างพิมพ์ของ Chrome ขึ้น (--kiosk-printing) */
+/** คอม Windows: ไฟล์เปิดระบบที่ไม่ให้หน้าต่างพิมพ์ของ Chrome ขึ้น (--kiosk-printing)
+ *  หน้าขายเปิดเป็น Chrome แยก (โปรไฟล์ของตัวเอง) ซึ่งจำเครื่องพิมพ์ที่เลือกครั้งล่าสุดไว้ → ไม่ต้องเปลี่ยนเครื่องพิมพ์หลักของ Windows */
 function kioskCard(m) {
   if (isMob() || m === 'send') return '';
   return '<div class="kiosk"><b style="font-size:16px">ไม่ให้หน้าต่างพิมพ์ขึ้น (พิมพ์ทันที)</b>' +
-    '<div class="mute" style="font-size:13px">สำหรับคอม Windows · ตั้งครั้งเดียว ใช้ไปตลอด</div>' +
+    '<div class="mute" style="font-size:13px">สำหรับคอม Windows · ตั้งครั้งเดียว ใช้ไปตลอด · ไม่เปลี่ยนเครื่องพิมพ์หลักของ Windows</div>' +
     '<ol class="steps" style="margin:6px 0;padding-left:20px;font-size:14px;line-height:1.6">' +
-      '<li>ตั้ง Xprinter เป็นเครื่องพิมพ์หลักของ Windows (Settings → Printers &amp; scanners → เลือก Xprinter → Set as default)</li>' +
-      '<li>กดปุ่มด้านล่าง → ได้ไฟล์ <b>SritonPOS.bat</b> → ย้ายไปไว้บนเดสก์ท็อป</li>' +
-      '<li>ต่อไปเปิดระบบด้วยการดับเบิลคลิกไฟล์นี้ (ครั้งแรก Windows อาจเตือน กด More info → Run anyway)</li></ol>' +
+      '<li>กดปุ่มด้านล่าง → ได้ไฟล์ <b>SritonPOS.bat</b> → ย้ายไปไว้บนเดสก์ท็อป → ดับเบิลคลิก (ครั้งแรก Windows อาจเตือน กด More info → Run anyway)</li>' +
+      '<li><b>ครั้งแรกเท่านั้น:</b> หน้าขายจะเปิดขึ้นพร้อมหน้าต่างดำ ให้กด ⋮ → การพิมพ์ของเครื่องนี้ → <b>พิมพ์ทดสอบ</b> → ในหน้าต่างพิมพ์เลือกเครื่องใบเสร็จ (เช่น Xprinter) → พิมพ์</li>' +
+      '<li>ปิดหน้าต่างหน้าขาย แล้วกดปุ่มอะไรก็ได้ในหน้าต่างดำ → หน้าขายเปิดใหม่ ต่อไปพิมพ์ทันทีไปเครื่องที่เลือก</li></ol>' +
     '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="kb_start" checked> เปิดระบบเองตอนเปิดคอม</label>' +
     '<button class="btn" style="margin-top:8px;width:100%" data-a="kioskbat">ดาวน์โหลดไฟล์เปิดระบบ (SritonPOS.bat)</button>' +
-    '<div class="mute" style="font-size:12px;margin-top:4px">หน้าขายจะเปิดเป็น Chrome แยกของมันเอง พิมพ์ทันทีเฉพาะหน้าขาย · Chrome ปกติยังขึ้นหน้าต่างให้เลือกเครื่องพิมพ์ได้เหมือนเดิม · ครั้งแรกต้องตั้ง "การพิมพ์ของเครื่องนี้" ในหน้าต่างใหม่อีกครั้ง</div></div>';
+    '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" style="flex:1" data-a="testprint">พิมพ์ทดสอบ</button><button class="btn2" style="flex:1" data-a="kioskbat" data-n="setup">ไฟล์เปลี่ยนเครื่องพิมพ์</button></div>' +
+    '<div class="mute" style="font-size:12px;margin-top:4px">หน้าขายจะเปิดเป็น Chrome แยกของมันเอง พิมพ์ทันทีเฉพาะหน้าขาย · Chrome ปกติยังขึ้นหน้าต่างให้เลือกเครื่องพิมพ์ได้เหมือนเดิม · ครั้งแรกต้องตั้ง "การพิมพ์ของเครื่องนี้" ในหน้าต่างใหม่อีกครั้ง · อยากเปลี่ยนเครื่องพิมพ์ภายหลัง ดาวน์โหลด "ไฟล์เปลี่ยนเครื่องพิมพ์" แล้วดับเบิลคลิก</div></div>';
 }
-function kioskBat() {
+function kioskBat(mode) {
   const url = window.SRT_API ? location.origin + location.pathname : (D.url || '');
   if (!/^https:\/\//.test(url)) { toast('หาลิงก์หน้าขายไม่เจอ ให้กดปุ่มนี้จากหน้าขาย', true); return; }
-  const start = !!($('#kb_start') || {}).checked, SU = '%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup';
-  const L = ['@echo off', 'rem SritonPaint POS - open with silent printing (no print dialog)', 'set "URL=' + url.replace(/%/g, '%%') + '"',
+  const setup = mode === 'setup', start = !setup && !!($('#kb_start') || {}).checked;
+  const SU = '%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup';
+  const FL = '--user-data-dir="%P%" --no-first-run --no-default-browser-check --disable-background-mode --app="%URL%"';
+  const L = ['@echo off', 'rem SritonPaint POS - open the POS in its own Chrome with silent printing (no print dialog)',
+    'set "URL=' + url.replace(/%/g, '%%') + '"', 'set "P=%LOCALAPPDATA%\\SritonPOS-Chrome"',
     'set "C=%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"',
     'if not exist "%C%" set "C=%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe"',
     'if not exist "%C%" set "C=%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"',
-    'if not exist "%C%" echo Google Chrome not found & pause & exit /b'];
+    'if not exist "%C%" echo Google Chrome not found & pause & exit /b',
+    'if not exist "%P%" mkdir "%P%"'];
   if (start) L.push('if /i not "%~dp0"=="' + SU + '\\" copy /y "%~f0" "' + SU + '\\SritonPOS.bat" >nul');
-  /* Chrome แยกตัว (โปรไฟล์ของหน้าขายเอง): พิมพ์ทันทีเฉพาะหน้าขาย · Chrome ปกติยังเลือกเครื่องพิมพ์ได้ และไม่ต้องปิด Chrome ที่เปิดอยู่ */
-  L.push('start "" "%C%" --user-data-dir="%LOCALAPPDATA%\\SritonPOS-Chrome" --kiosk-printing --no-first-run --no-default-browser-check --disable-background-mode --app="%URL%"', 'exit');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], { type: 'application/octet-stream' })); a.download = 'SritonPOS.bat';
+  if (setup) L.push('del "%P%\\printer-chosen.txt" >nul 2>&1');
+  L.push('if not exist "%P%\\printer-chosen.txt" goto choose',
+    'start "" "%C%" --kiosk-printing ' + FL, 'exit /b', '',
+    ':choose', 'rem first time: open WITH the print window so Chrome remembers the receipt printer for the POS only',
+    'powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \\"Name=\'chrome.exe\'\\" | Where-Object { $_.CommandLine -like \'*SritonPOS-Chrome*\' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"',
+    'timeout /t 1 /nobreak >nul', 'start "" "%C%" ' + FL, 'cls', 'echo.', 'echo   ===  Choose the receipt printer for the POS (one time)  ===', 'echo.',
+    'echo   1. In the POS window: menu (3 dots) - Print settings - Test print', 'echo   2. In the print window choose your RECEIPT printer and press Print',
+    'echo   3. CLOSE the POS window', 'echo   4. Come back here and press any key', 'echo.', 'pause >nul',
+    'echo ok>"%P%\\printer-chosen.txt"', 'timeout /t 3 /nobreak >nul', 'start "" "%C%" --kiosk-printing ' + FL, 'exit /b');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n') + '\r\n'], { type: 'application/octet-stream' }));
+  a.download = setup ? 'SritonPOS-change-printer.bat' : 'SritonPOS.bat';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  toast('ดาวน์โหลด SritonPOS.bat แล้ว · ย้ายไปไว้บนเดสก์ท็อป แล้วดับเบิลคลิกเพื่อเปิดระบบ');
+  toast(setup ? 'ดาวน์โหลดไฟล์เปลี่ยนเครื่องพิมพ์แล้ว · ดับเบิลคลิกแล้วเลือกเครื่องใหม่' : 'ดาวน์โหลด SritonPOS.bat แล้ว · ย้ายไปไว้บนเดสก์ท็อป แล้วดับเบิลคลิก');
 }
 function rcWidth() { return nm(D.settings['ความกว้างกระดาษ (มม.)']) === 58 ? '48mm' : '72mm'; }
 const rcLines = (v) => esc(String(v || '').trim()).replace(/\n/g, '<br>');
@@ -5637,7 +5651,7 @@ const ACT = {
       '<h3 class="sh3">กะ</h3><div class="heldlist" style="max-height:32vh">' + (r.shifts.length ? r.shifts.map((x) => '<div class="held" style="padding:8px 10px"><div style="flex:1;font-size:14px"><b>' + esc(x.openAt) + (x.open ? ' · <span style="color:var(--ok)">เปิดอยู่</span>' : ' – ' + esc(x.closeAt.slice(-5))) + '</b><div class="mute">เปิด ' + esc(x.openBy) + (x.closeBy ? ' · ปิด ' + esc(x.closeBy) : '') + ' · ' + x.bills + ' บิล · รายได้ ' + fm(x.net) + '</div></div><div style="text-align:right;font-size:14px">คาดไว้ <b class="mono">' + fm(x.expected) + '</b>' + (x.diff != null ? '<div style="color:' + (x.diff < 0 ? 'var(--bad)' : 'var(--ok)') + '">' + (x.diff === 0 ? 'ตรง' : (x.diff < 0 ? 'ขาด ' : 'เกิน ') + fm(Math.abs(x.diff))) + '</div>' : '') + '</div></div>').join('') : '<div class="mute">ยังไม่มี</div>') + '</div>' +
       '<h3 class="sh3">เงินเข้า / ออก / เปิดลิ้นชัก</h3><div class="heldlist" style="max-height:32vh">' + (r.moves.length ? r.moves.map((m) => '<div style="display:flex;gap:8px;font-size:14px;border-bottom:1px solid #eceef1;padding:6px 0"><span class="mono" style="white-space:nowrap">' + esc(m.date) + '</span><span style="flex:1">' + esc(MVLAB[m.type] || m.type) + ' · ' + esc(m.staff) + (m.reason ? ' · ' + esc(m.reason) : '') + '</span><b class="mono">' + (MVIN[m.type] ? '+' + fm(m.amount) : m.type === 'เบิกเงินออก' || m.type === 'ทอนจากยอดโอน' ? '−' + fm(m.amount) : m.amount ? fm(m.amount) : '') + '</b></div>').join('') : '<div class="mute">ยังไม่มี</div>') + '</div>');
     const box = $('#modal .box'); if (box) box.classList.add('ordbox'); }).catch(fail); },
-  kioskbat: () => kioskBat(),
+  kioskbat: (d) => kioskBat(d && d.n),
   pset: () => { S.menuOpen = false; if (S.view === 'sell') drawCart(); openPset(); },
   pmodeset: (d) => { LS.set('printMode', d.n); hostStart(); toast(PMODES[d.n]); openPset(); },
   ptestsend: () => sendPrint('<div class="rc" style="width:' + rcWidth() + '"><div class="c h">ทดสอบพิมพ์จาก ' + esc(devName()) + '</div><div class="c">' + new Date().toLocaleString('th-TH') + '</div><div class="c">ถ้าใบนี้ออก แปลว่าส่งพิมพ์จากมือถือได้แล้ว</div></div>', 'rc'),
