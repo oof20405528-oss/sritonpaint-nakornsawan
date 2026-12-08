@@ -982,6 +982,34 @@ body:not(.vbo) header>.pmode[hidden]+.mechip{margin-left:auto}
 header>.pmode[hidden],header>.mechip[hidden]{display:none!important}
 }
 }
+/* ส่งของระหว่างสาขา (กฎว่างข้างล่างกันวงเล็บปิดเกินด้านบนกินกฎแรก) */
+.br-guard{}
+.brban{display:flex;gap:10px;align-items:flex-start;background:#eef4ff;border:1px solid #c9dafc;color:#1d3f8f;border-radius:10px;padding:9px 11px;margin:8px 0 4px;font-size:13.5px;line-height:1.45;flex-shrink:0}
+.brban b{font-size:14.5px;display:block}
+.brban .ic{width:28px;height:28px;border-radius:8px;background:#1d4ed8;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.cpay2.brpay,.btnacc.cpay.brpay,.mbar .mbpay.brpay,.btn.brgo{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.btn.brret,.brin.ret .btn{background:#b45309;border-color:#b45309;color:#fff}
+.btn.brgo:disabled,.btn.brret:disabled{opacity:.45}
+#brnote{position:fixed;z-index:15}
+body.sheet #brnote,body.mcatopen #brnote{display:none}
+#brnote.brcard{width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #d4d7dc;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;font-size:14px}
+#brnote .h{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;background:#1d4ed8;color:#fff}
+#brnote.ret .h{background:#b45309}
+#brnote .h b{flex:1;font-size:15px}
+#brnote .h .cnt{font-size:12px;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 8px}
+#brnote .h button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer}
+#brnote .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+#brnote .bd .row{display:flex;justify-content:space-between;gap:8px}
+#brnote .bd .btn{background:#1d4ed8;border-color:#1d4ed8}
+#brnote.ret .bd .btn{background:#b45309;border-color:#b45309}
+#brnote.brpill button{display:flex;align-items:center;gap:8px;background:#1d4ed8;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer}
+#brnote.brpill.ret button{background:#b45309}
+#brnote.brpill .n{background:#fff;color:#1d4ed8;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+#brnote.brpill.ret .n{color:#b45309}
+.brchk{width:20px;height:20px;accent-color:#15803d}
+.brtag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e8f5ec;color:#15803d;font-weight:600}
+.brtag.w{background:#fff4e5;color:#b45309}.brtag.new{background:#eef4ff;color:#1d4ed8}.brtag.ai{background:#f3e8ff;color:#7e22ce}
+@media print{#brnote{display:none!important}}
 </style>
 </head>
 <body>
@@ -1149,7 +1177,7 @@ function boBusy() {
   if (a && a.closest && a.closest('#bomain') && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return true;
   if (S.bo.catDirty || S.bo.agDirty) return true;
   if (S.bo.page === 'สินค้าและราคา' && S.bo.pf && pending().length) return true;
-  if (S.bo.page === 'สต็อก / รับสินค้าเข้า' && ((S.bo.rc && S.bo.rc.items.length) || Object.keys(S.bo.counts || {}).length)) return true;
+  if (S.bo.page === 'สต็อก / รับสินค้าเข้า' && ((S.bo.rc && S.bo.rc.items.length) || Object.keys(S.bo.counts || {}).length || (S.bo.brr && S.bo.brr.length) || S.bo.stab === 'รับจากสาขา')) return true;
   if (S.bo.page === 'รายงาน' || S.bo.page === 'ตั้งค่า') return true;
   return false;
 }
@@ -1214,6 +1242,7 @@ function afterInit() {
 function applyInit(d) {
     D.drawer = d.drawer || { on: false };
     D.settings = d.settings; D.staff = d.staff; D.products = d.products; D.cats = d.cats; D.custs = d.custs; D.today = d.today; D.tiers = d.tiers || TIERS0; D.url = API_URL ? location.origin + location.pathname : (d.url || ''); D.addons = d.addons || {}; D.ver = d.ver || D.ver; D.dataVer = d.ver || '';
+    D.inbox = d.inbox || []; D.brMain = d.brMain || null; if (d.brOut) setTimeout(() => brKick(true), 4000); setTimeout(drawBrNote, 0);
     S.tier = tierId(S.tier);
     $('#shop').firstChild.textContent = D.settings['ชื่อร้าน'] || 'ระบบขาย';
     { const hd = document.querySelector('header'); if (hd) hd.dataset.logo = String(D.settings['ชื่อร้าน'] || 'ร').trim().charAt(0) || 'ร'; }
@@ -1407,6 +1436,7 @@ function render() {
   else if (S.view === 'drawer') renderShift();
   else if (S.view === 'wd') renderWd();
   else renderBo();
+  drawBrNote();
 }
 
 /* ================= เบิก (ตัดสต็อกโดยไม่ขาย) ================= */
@@ -1543,7 +1573,7 @@ function tierId(v) {
   return v === 'ส่ง' ? '7' : T[0].id;
 }
 const tierName = (id) => (tiers().find((t) => t.id === id) || tiers()[0]).name;
-const defTier = (c) => (c && c.type === 'อู่' && tiers()[1] ? tiers()[1].id : tiers()[0].id);
+const defTier = (c) => (c && c.type === 'สาขา' && c.btier ? tierId(c.btier) : c && (c.type === 'อู่' || c.type === 'สาขา') && tiers()[1] ? tiers()[1].id : tiers()[0].id);
 const priceAt = (p, id) => (id === '6' ? p.price : id === '7' ? p.ws : (p.xp && nm(p.xp[id]) > 0 ? nm(p.xp[id]) : p.price));
 const priceOf = (p) => priceAt(p, S.tier);
 const isOpen = (p) => !(priceOf(p) > 0);
@@ -2263,6 +2293,7 @@ function drawCart() {
   if (S.custOpen) {
     h += '<div class="picker"><input class="inp" style="border:0;border-radius:0" data-i="custq" data-k="custq" aria-label="ค้นหาลูกค้า" placeholder="ค้นชื่อ เบอร์โทร ทะเบียน หรือสแกนบัตรสมาชิก" value="' + esc(S.custQ) + '" autofocus><button class="custnew" data-a="custnew">+ เพิ่มลูกค้าใหม่</button><div id="custlist"></div></div>';
   }
+  if (isBrC(c)) h += brBanHtml(c);
   h += '<div class="blines">';
   if (!t.lines.length) h += '<div class="empty" style="padding:24px 0">กดสินค้าเพื่อเพิ่มลงบิล' + (S.custId ? '<div style="margin-top:10px"><button class="btn2 sm" style="color:var(--bad)" data-a="bmdel">' + ICON.del.replace('<svg', '<svg style="width:16px;height:16px;fill:currentColor;vertical-align:-3px"') + ' ลบบิลนี้</button></div>' : '') + '</div>';
   t.lines.forEach((l, i) => {
@@ -2280,7 +2311,7 @@ function drawCart() {
     '<select class="inp tiersel" style="flex:1" data-c="tier" aria-label="ระดับราคา">' + tiers().map((x) => '<option value="' + esc(x.id) + '"' + (S.tier === x.id ? ' selected' : '') + '>ราคา' + esc(x.name) + '</option>').join('') + '</select></div>';
   if (S.discOpen) h += '<div class="cdisc2" style="display:flex;gap:8px;margin-top:8px"><select class="inp" style="width:90px" data-c="disct" aria-label="ประเภทส่วนลด"><option value="baht"' + (S.disc.t === 'baht' ? ' selected' : '') + '>บาท</option><option value="pct"' + (S.disc.t === 'pct' ? ' selected' : '') + '>%</option></select><input class="inp mono" data-i="discv" inputmode="decimal" aria-label="ส่วนลด" placeholder="0" value="' + esc(S.disc.v) + '"></div>';
   h += '<div class="tot" id="tot"></div>' +
-    '<button class="btnacc cpay" style="margin-top:14px;width:100%" data-a="pay"' + (t.count ? '' : ' disabled') + '>รับเงิน และพิมพ์ใบเสร็จ (F9)</button>' +
+    '<button class="btnacc cpay' + (isBrC(c) ? ' brpay' : '') + '" style="margin-top:14px;width:100%" data-a="pay"' + (t.count ? '' : ' disabled') + '>' + (isBrC(c) ? 'ส่งของ และพิมพ์ใบส่งของ (F9)' : 'รับเงิน และพิมพ์ใบเสร็จ (F9)') + '</button>' +
     '<div class="chold" style="display:flex;gap:8px;margin-top:8px"><button class="btn2" style="flex:1" data-a="hold"' + (t.count ? '' : ' disabled') + '>พักบิล</button><button class="btn2" style="flex:1" data-a="heldtoggle">บิลที่พักไว้ (' + S.held.length + ')</button></div>';
   { // คอม: ปุ่มย่อย 4 ช่อง + ปุ่มรับเงินที่มียอดในตัว
     const tn = (tiers().find((x) => x.id === S.tier) || {}).name || 'ปลีก', dis = t.count ? '' : ' disabled';
@@ -2289,7 +2320,7 @@ function drawCart() {
       '<label class="ctile' + (tiers().length && S.tier !== tiers()[0].id ? ' on' : '') + '">' + CICO.tag + '<span>ราคา' + esc(tn) + '</span><select class="ctsel" data-c="tier" aria-label="ระดับราคา">' + tiers().map((x) => '<option value="' + esc(x.id) + '"' + (S.tier === x.id ? ' selected' : '') + '>ราคา' + esc(x.name) + '</option>').join('') + '</select></label>' +
       '<button class="ctile" data-a="hold"' + dis + '>' + CICO.hold + '<span>พักบิล</span></button>' +
       '<button class="ctile" data-a="heldtoggle">' + CICO.list + '<span>บิลพัก (' + S.held.length + ')</span></button></div>' +
-      '<button class="cpay2" data-a="pay"' + dis + '><span class="cp1"><b>รับเงิน</b><small>F9 · ' + fq(t.count) + ' ชิ้น</small></span><span class="cp2 mono" id="paynet">' + fm(t.net) + '</span></button></div>';
+      '<button class="cpay2' + (isBrC(c) ? ' brpay' : '') + '" data-a="pay"' + dis + '><span class="cp1"><b>' + (isBrC(c) ? 'ส่งของ' : 'รับเงิน') + '</b><small>F9 · ' + (isBrC(c) ? 'ไป' + esc(c.name) : fq(t.count) + ' ชิ้น') + '</small></span><span class="cp2 mono" id="paynet">' + fm(t.net) + '</span></button></div>';
   }
   void isG;
   $('#cart').innerHTML = '<div class="mhandle"><span></span><button data-a="msheet" aria-label="ปิดบิล">⌄</button></div>' + h;
@@ -2331,7 +2362,7 @@ function drawMBar() {
   const el = $('#mbar'); if (!el) return;
   const t = totals(), c = cust();
   el.innerHTML = '<button class="mbinfo" data-a="msheet" aria-label="ดูบิล"><span class="mbn' + (t.count ? '' : ' zero') + '">' + fq(t.count) + '</span><span style="min-width:0"><small>' + (t.count ? 'ดูบิล · ' : 'ยังไม่มีสินค้า · ') + esc(c ? c.name : 'ลูกค้าทั่วไป') + '</small><b class="mono">' + fm(t.net) + '</b></span></button>' +
-    '<button class="mbpay" data-a="pay"' + (t.count ? '' : ' disabled') + '>รับเงิน</button>';
+    '<button class="mbpay' + (isBrC(cust()) ? ' brpay' : '') + '" data-a="pay"' + (t.count ? '' : ' disabled') + '>' + (isBrC(cust()) ? 'ส่งของ' : 'รับเงิน') + '</button>';
   if (!t.count && !S.custOpen) document.body.classList.remove('sheet');
 }
 function drawTot() {
@@ -2536,6 +2567,7 @@ function openPay() {
   if (t.lines.some((l) => l.type === 'p' && !l.p)) { toast('มีสินค้าในบิลที่ไม่พบแล้ว ลบออกก่อน', true); return; }
   const np = t.lines.find((l) => (l.part != null || l.unit != null || l.vol != null) && !(l.price > 0));
   if (np) { toast('ยังไม่มีราคา' + l2part(np) + ' สำหรับราคา' + tierName(S.tier) + ' กดป้าย แยก ที่สินค้าเพื่อใส่ราคา', true); return; }
+  if (isBrC(cust())) { openBrSend(); return; }
   S.pay = { method: 'เงินสด', cash: '' };
   drawPay();
 }
@@ -2707,11 +2739,11 @@ function pendModal() {
 function saleDone(b) {
   S.lastBill = b; document.body.classList.remove('sheet');
   S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; S.discBy = null;
-  const auto = bool(D.settings['พิมพ์ใบเสร็จอัตโนมัติ']);
-  openModal('<div style="text-align:center;display:flex;flex-direction:column;gap:10px"><div style="color:var(--ok);font-weight:600">' + (b.local ? 'บิล ' + esc(b.no) : 'บันทึกบิล ' + esc(b.no) + ' แล้ว') + (auto ? ' · กำลังพิมพ์ใบเสร็จ' : '') + '</div>' +
-    '<div class="mute">' + (b.method === SPLIT_M ? (b.change ? 'ทอนเงินสด' : 'รับชำระครบ') + ' · ' + esc(splitTxt(b).replace(/ · ทอน .*$/, '')) : b.method === 'เงินสด' ? 'ทอนเงิน' : b.method === 'เครดิตอู่' || b.method === 'ค้างชำระ' ? (b.method === 'ค้างชำระ' ? 'ลงค้างชำระ ' : 'ลงบัญชีเครดิต ') + esc(b.cust) + ' ครบกำหนด ' + esc(b.due) : 'รับชำระด้วย ' + esc(b.method)) + '</div>' +
+  const br = b.branch, auto = bool(D.settings['พิมพ์ใบเสร็จอัตโนมัติ']) || !!br;
+  openModal('<div style="text-align:center;display:flex;flex-direction:column;gap:10px"><div style="color:var(--ok);font-weight:600">' + (b.local ? 'บิล ' + esc(b.no) : (br ? 'บันทึกใบส่งของ ' : 'บันทึกบิล ') + esc(b.no) + ' แล้ว') + (auto ? (br ? ' · กำลังพิมพ์ใบส่งของ' : ' · กำลังพิมพ์ใบเสร็จ') : '') + '</div>' +
+    '<div class="mute">' + (br ? 'ส่งของไป' + esc(b.cust) + ' · ลงค้างชำระ ครบกำหนด ' + esc(b.due) + (br.link ? ' · ส่งรายการให้สาขาตรวจรับ' : '') : b.method === SPLIT_M ? (b.change ? 'ทอนเงินสด' : 'รับชำระครบ') + ' · ' + esc(splitTxt(b).replace(/ · ทอน .*$/, '')) : b.method === 'เงินสด' ? 'ทอนเงิน' : b.method === 'เครดิตอู่' || b.method === 'ค้างชำระ' ? (b.method === 'ค้างชำระ' ? 'ลงค้างชำระ ' : 'ลงบัญชีเครดิต ') + esc(b.cust) + ' ครบกำหนด ' + esc(b.due) : 'รับชำระด้วย ' + esc(b.method)) + '</div>' +
     '<div class="mono" style="font-size:52px;font-weight:700;color:var(--acc)">' + fm(b.method === 'เงินสด' || (b.method === SPLIT_M && b.change) ? b.change : b.net) + '</div>' +
-    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="reprintlast">พิมพ์ใบเสร็จ</button><button class="btn" style="flex:2;min-height:52px;font-size:17px" data-a="close" autofocus>บิลถัดไป</button></div></div>');
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="reprintlast">' + (br ? 'พิมพ์ใบส่งของ' : 'พิมพ์ใบเสร็จ') + '</button><button class="btn" style="flex:2;min-height:52px;font-size:17px" data-a="close" autofocus>บิลถัดไป</button></div></div>');
   if (auto) printReceipt(b, false);
   if (S.view === 'sell') { drawGrid(); drawCart(); }
 }
@@ -2739,8 +2771,9 @@ function confirmSale(who) {
     items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : { type: 'mix', name: l.name, detail: l.detail, price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }),
     custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
   };
+  if (P.br) payload.items.forEach((x, i) => { x.bprice = nm(P.br[i]); });
   // ทางเร็ว: ออกเลขที่เครื่อง พิมพ์ทันที บันทึกตามหลัง (ยกเว้นบิลที่ต้องรู้แต้มจากเซิร์ฟเวอร์)
-  const fast = !t.redeem && !(ptOn() && S.custId) && t.lines.every((l) => l.type !== 'p' || l.p);
+  const fast = !P.br && !t.redeem && !(ptOn() && S.custId) && t.lines.every((l) => l.type !== 'p' || l.p);
   const no = fast ? nextLocalNo() : '';
   if (no) {
     payload.no = no; payload.ts = Date.now(); payload.uid = no + '-' + Math.random().toString(36).slice(2, 9);
@@ -2761,8 +2794,241 @@ function confirmSale(who) {
     if (c && r.bill.status === 'ค้างชำระ') c.owe = r2(c.owe + r.bill.net);
     if (c && r.bill.ptsBal != null) c.pts = r.bill.ptsBal;
     saleDone(r.bill);
-  }).catch((e) => { S.saving = false; const bt = $('#confirm'); if (bt) bt.textContent = 'ยืนยันการขาย'; updChange(); fail(e); });
+    if (r.brq) brKick();
+  }).catch((e) => { S.saving = false; const bt = $('#confirm'); if (bt) bt.textContent = P.br ? 'ยืนยันส่งของ และพิมพ์ใบส่งของ' : 'ยืนยันการขาย'; updChange(); fail(e); });
 }
+
+/* ================= ส่งของ / คืนของ ระหว่างสาขา =================
+ * ลูกค้าประเภท "สาขา" → บิลเป็นส่งของ (ค้างชำระ) แก้ราคาได้ทีละบรรทัด พิมพ์ใบส่งของ 1 ใบ
+ * ตั้งลิงก์ระบบของสาขาไว้ → เซิร์ฟเวอร์ส่งรายการไปให้สาขา · สาขามีแจ้งเตือนมุมล่างขวา ติ๊กตรวจของ แล้วรับเข้าสต็อกที่หลังบ้าน
+ * สาขาส่งของคืนได้ที่ หลังบ้าน → สต็อก → ส่งคืนสาขาหลัก (สาขาหลักรับคืนแบบเดียวกัน และหักยอดค้างของสาขา) */
+const isBrC = (c) => !!(c && c.type === 'สาขา');
+const BRICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>';
+const brTo = (name) => 'ส่งของไป' + (/^สาขา/.test(name || '') ? '' : ' ') + (name || '');
+function brBanHtml(c) {
+  return '<div class="brban"><span class="ic">' + BRICO + '</span><span><b>บิลนี้คือ' + esc(brTo(c.name)) + '</b>ไม่ต้องรับเงิน · บันทึกเป็นค้างชำระของสาขา · ' + (c.bl ? 'ส่งรายการให้สาขาตรวจรับ' : 'พิมพ์ใบส่งของ') + '</span></div>';
+}
+/* --- สาขาหลัก: ยืนยันส่งของ (แก้ราคาทีละบรรทัด) --- */
+function openBrSend() {
+  const t = totals();
+  S.pay = { method: 'ค้างชำระ', br: t.lines.map((l) => String(r2(l.price))) };
+  drawBrSend();
+}
+function brSendSum() {
+  const t = totals(), P = S.pay, sub = r2(t.lines.reduce((a, l, i) => a + nm(P.br[i]) * l.qty, 0));
+  const dv = nm(S.disc.v), disc = r2(S.disc.t === 'pct' ? sub * Math.min(dv, 100) / 100 : Math.min(dv, sub));
+  return { sub: sub, disc: disc, net: r2(sub - disc), ok: P.br.every((v) => String(v).trim() !== '' && nm(v) >= 0 && !isNaN(Number(String(v).replace(/,/g, '')))) };
+}
+function drawBrSend() {
+  const t = totals(), c = cust(), P = S.pay, x = brSendSum();
+  const names = localBill(t, { ts: Date.now(), method: 'ค้างชำระ' }, '', '').items;
+  openModal('<h2>' + esc(brTo(c.name)) + '</h2><div class="mute">ตรวจราคาที่จะส่ง · แก้ราคาได้ทีละบรรทัด</div>' +
+    '<div class="scroll" style="max-height:52vh;overflow:auto"><table class="tbl"><thead><tr><th>สินค้า</th><th class="r">จำนวน</th><th class="r" style="width:140px">ราคา/หน่วย</th><th class="r">รวม</th></tr></thead><tbody>' +
+    t.lines.map((l, i) => '<tr><td><b>' + esc(names[i] ? names[i].name : '') + '</b>' + (names[i] && names[i].detail ? '<div class="mute" style="font-size:12px">' + esc(names[i].detail) + '</div>' : '') + '</td><td class="r mono">' + fq(l.qty) + '</td>' +
+      '<td class="r"><input class="inp mono" style="height:38px;text-align:right" data-i="brp" data-n="' + i + '" inputmode="decimal" aria-label="ราคาส่งสาขา" value="' + esc(P.br[i]) + '"></td><td class="r mono" id="brl' + i + '">' + fm(nm(P.br[i]) * l.qty) + '</td></tr>').join('') +
+    '</tbody></table></div>' + (x.disc ? '<div style="display:flex;justify-content:space-between"><span>ส่วนลด</span><span class="mono" id="brdisc">−' + fm(x.disc) + '</span></div>' : '') +
+    '<div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;border-top:1px solid var(--line);padding-top:8px"><span>รวมส่ง</span><span class="mono" id="brtot">' + fm(x.net) + '</span></div>' +
+    '<div class="mute" style="font-size:13px">บันทึกเป็นค้างชำระของ "' + esc(c.name) + '" · สต็อกร้านนี้ลดทันที · พิมพ์ใบส่งของ 1 ใบ' + (c.bl ? ' · สาขาจะขึ้นแจ้งเตือนให้ตรวจรับ' : '') + '</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn brgo" style="flex:2" id="confirm" data-a="brgo"' + (x.ok ? '' : ' disabled') + '>ยืนยันส่งของ และพิมพ์ใบส่งของ</button></div>');
+}
+/* --- ใบส่งของ / ใบคืนของ (กระดาษใบเสร็จ) --- */
+function brNoteHtml(b, st) {
+  const B = (v) => '฿' + f2(v), ret = !!b.retNote, items = b.items || [];
+  let h = '<div style="margin-bottom:6px">' + rcHead(ret ? 'ใบคืนของ (คืนสาขาหลัก)' : 'ใบส่งของ (ส่งสาขา)', st) + '</div><div class="gap"></div>' +
+    (ret ? '<div style="font-weight:700">คืนถึง: ' + esc(b.to || 'สาขาหลัก') + '</div>' : '<div>จาก: สาขาหลัก</div><div style="font-weight:700">ส่งถึง: ' + esc(b.cust) + '</div>' + (b.custAddr ? '<div>ที่อยู่: ' + esc(b.custAddr) + '</div>' : '')) +
+    (b.staff ? '<div>พนักงาน' + (ret ? 'ผู้คืน' : 'ผู้ส่ง') + ': ' + esc(b.staff) + '</div>' : '') + '<hr>';
+  items.forEach((i, k) => {
+    const dt = ret ? '' : rcDetail(i.detail || '');
+    h += '<div class="it"' + (k ? '' : ' style="margin-top:0"') + '><div class="row"><span style="flex:1;min-width:0">☐ ' + esc(i.name) + '</span><span>' + B(i.amount) + '</span></div>' +
+      (dt ? '<div style="padding-left:14px">' + esc(dt) + '</div>' : '') + (i.reason ? '<div style="padding-left:14px">เหตุผล: ' + esc(i.reason) + '</div>' : '') +
+      '<div style="padding-left:14px">' + fq(i.qty) + (i.unit ? ' ' + esc(i.unit) : '') + ' × ' + B(i.price) + '</div></div>';
+  });
+  const n = items.reduce((a, i) => a + nm(i.qty), 0);
+  h += '<hr><div class="row"><span>รวม ' + items.length + ' รายการ · ' + fq(n) + ' ชิ้น</span><span></span></div>' +
+    (b.disc ? '<div class="row"><span>รวม</span><span>' + B(b.sub) + '</span></div><div class="row"><span>ส่วนลด</span><span>-' + B(b.disc) + '</span></div>' : '') +
+    '<div class="row net"><span>รวมมูลค่า</span><span>' + B(b.net) + '</span></div>' +
+    '<div class="row" style="font-weight:700"><span>' + (ret ? 'ลดยอดค้างเมื่อสาขาหลักรับคืน' : 'ค้างชำระ (' + esc(b.cust) + ')') + '</span><span>' + B(b.net) + '</span></div>' +
+    (b.status === 'ยกเลิก' ? '<hr><div class="c" style="font-weight:700">*** ใบนี้ถูกยกเลิกแล้ว ***</div>' : '') +
+    '<hr><div class="row end"><span>' + esc(b.date) + '</span><span>#' + esc(b.no) + '</span></div>';
+  return h;
+}
+/* --- ส่งรายการที่ค้างไปให้สาขา (เซิร์ฟเวอร์เป็นคนส่ง) --- */
+let BRK = null;
+function brKick(quiet) {
+  clearTimeout(BRK); BRK = null;
+  call('brFlush').then((r) => {
+    if (!r) return;
+    if (r.err && !quiet) toast('ส่งรายการไปสาขาไม่สำเร็จ: ' + r.err + ' · ระบบจะลองใหม่เอง', true);
+    else if (r.sent && !quiet) toast('ส่งรายการไปให้สาขาแล้ว');
+    if (r.left) BRK = setTimeout(() => brKick(true), 60000);
+  }).catch(() => { BRK = setTimeout(() => brKick(true), 60000); });
+}
+/* --- แจ้งเตือนมุมล่างขวาของหน้าขาย --- */
+function drawBrNote() {
+  let el = $('#brnote');
+  const L = D.inbox || [];
+  if (!L.length || S.view !== 'sell' || START_VIEW === 'bo') { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'brnote'; document.body.appendChild(el); }
+  const x = L[0], ret = x.kind === 'คืนของ', key = L.map((y) => y.id).join(','), min = (S.brMin || LS.get('brMin', '')) === key;
+  const cart = $('#cart'), r = cart && isDesk() ? cart.getBoundingClientRect() : null;
+  el.style.right = (r && r.width ? Math.max(12, innerWidth - r.left + 16) : 12) + 'px';
+  el.style.bottom = r && r.width ? '16px' : '84px';
+  el.className = (min ? 'brpill' : 'brcard') + (ret ? ' ret' : '');
+  const title = ret ? esc(x.peer) + 'ส่งของคืน' : 'ของส่งมาจาก' + esc(x.peer);
+  if (min) { el.innerHTML = '<button data-a="brmax" aria-label="เปิดแจ้งเตือนของจากสาขา">' + BRICO + '<span>' + (ret ? 'ของคืนจาก' : 'ของมาจาก') + esc(x.peer) + '</span><span class="n">' + L.length + '</span></button>'; return; }
+  el.innerHTML = '<div class="h">' + BRICO + '<b>' + title + '</b>' + (L.length > 1 ? '<span class="cnt">' + L.length + ' ใบ</span>' : '') + '<button data-a="brmin" title="ย่อเก็บ" aria-label="ย่อเก็บ">–</button></div>' +
+    '<div class="bd"><div class="mute">' + (ret ? 'ใบคืนของ' : 'ใบส่งของ') + ' #' + esc(x.no) + ' · ' + esc(x.date) + ' · ' + x.items.length + ' รายการ · ' + fm(x.total) + '</div>' +
+    x.items.slice(0, 3).map((i) => '<div class="row"><span>' + esc(i.name) + '</span><span class="mono">× ' + fq(i.qty) + (i.reason ? ' · ' + esc(i.reason) : '') + '</span></div>').join('') +
+    (x.items.length > 3 ? '<div class="mute">และอีก ' + (x.items.length - 3) + ' รายการ</div>' : '') +
+    '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn2" style="flex:1" data-a="brmin">ไว้ทีหลัง</button><button class="btn" style="flex:2" data-a="brcheck" data-n="' + esc(x.id) + '">ดูรายละเอียด / ตรวจของ</button></div></div>';
+}
+/** หลังบ้าน → ลูกค้า: ช่องตั้งค่าของลูกค้าประเภทสาขา */
+function brCfHtml(f) {
+  const T = tiers(), cur = f.btier || (T[1] || T[0]).name;
+  return '<div id="cfbr"' + (S.cfType === 'สาขา' ? '' : ' hidden') + '><div class="cfrow" style="align-items:flex-start"><span class="cfic" style="color:#1d4ed8;display:grid;place-items:center">' + BRICO + '</span><div class="cfbody" style="display:flex;flex-direction:column;gap:10px">' +
+    '<div style="font-weight:700;color:#1d4ed8">ตั้งค่าสาขา (ขายให้ลูกค้านี้ = ส่งของไปสาขา)</div>' +
+    '<label class="cff"><span>ลิงก์ระบบของสาขา (/exec)</span><input class="cfin mono" id="cf_blink" value="' + esc(f.blink || '') + '" placeholder="ไม่ใส่ก็ได้"></label>' +
+    '<div class="mute" style="font-size:13px">ไม่ใส่ลิงก์ = พิมพ์บิลส่งของอย่างเดียว · ใส่ลิงก์ = ของจะไปขึ้นแจ้งเตือนให้สาขาตรวจรับ (ลิงก์ Apps Script ของสาขาที่ลงท้ายด้วย /exec)</div>' +
+    '<label class="cff"><span>ราคาตั้งต้นที่ส่งให้สาขา (แก้ได้ทุกบิลตอนส่ง)</span><select class="cfin" id="cf_btier" style="height:40px">' + T.map((t) => '<option value="' + esc(t.name) + '"' + (t.name === cur ? ' selected' : '') + '>ราคา' + esc(t.name) + '</option>').join('') + '</select></label>' +
+    '<div class="mute" style="font-size:13px">สาขารับเข้าสต็อกด้วยราคานี้เป็นราคาทุน · ยอดที่ส่งเป็นค้างชำระของสาขานี้</div></div></div></div>';
+}
+function brCheck(id) {
+  const x = (D.inbox || []).find((y) => y.id === id);
+  if (!x) { toast('รายการนี้ถูกรับเข้าหรือยกเลิกไปแล้ว', true); drawBrNote(); return; }
+  const ck = (S.brChk = S.brChk || {})[id] || (S.brChk[id] = {}), ret = x.kind === 'คืนของ';
+  const n = x.items.filter((_, i) => ck[i]).length, all = n === x.items.length;
+  openModal('<h2>' + (ret ? 'ตรวจของคืนจาก ' + esc(x.peer) : 'ตรวจของจาก' + esc(x.peer)) + '</h2><div class="mute">' + (ret ? 'ใบคืนของ' : 'ใบส่งของ') + ' #' + esc(x.no) + ' · ' + esc(x.date) + ' · ติ๊กทีละรายการเมื่อนับของตรง</div>' +
+    '<div class="scroll" style="max-height:55vh;overflow:auto"><table class="tbl"><thead><tr><th style="width:48px"><button class="linkbtn" data-a="brckall" data-n="' + esc(id) + '" style="font-size:13px">ติ๊กหมด</button></th><th>สินค้า</th><th class="r">จำนวน</th><th class="r">ราคา/หน่วย</th><th class="r">รวม</th></tr></thead><tbody>' +
+    x.items.map((i, k) => '<tr><td><input type="checkbox" class="brchk" data-c="brck" data-n="' + k + '" data-id="' + esc(id) + '"' + (ck[k] ? ' checked' : '') + ' aria-label="ของตรง"></td><td><b>' + esc(i.name) + '</b>' + (i.code ? '<div class="mute mono" style="font-size:12px">' + esc(i.code) + '</div>' : '') + (i.reason ? '<div class="mute" style="font-size:12px">เหตุผล: ' + esc(i.reason) + '</div>' : '') + '</td>' +
+      '<td class="r mono">' + fq(i.qty) + (i.unit ? ' ' + esc(i.unit) : '') + '</td><td class="r mono">' + fm(i.price) + '</td><td class="r mono">' + fm(r2(i.qty * i.price)) + '</td></tr>').join('') +
+    '</tbody></table></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="brckn" style="color:' + (all ? 'var(--ok)' : '#b45309') + '">ตรวจแล้ว ' + n + ' / ' + x.items.length + ' รายการ</b><b class="mono" style="font-size:20px">รวม ' + fm(x.total) + '</b></div>' +
+    '<div class="mute" style="font-size:13px">ติ๊กครบทุกรายการแล้วปุ่มยืนยันจะกดได้ · ถ้าของไม่ครบ แก้จำนวนรับจริงได้ในขั้นต่อไป</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ปิด (ไว้ทีหลัง)</button><button class="btn' + (ret ? ' brret' : ' brgo') + '" style="flex:2" id="brckgo" data-a="brgoin" data-n="' + esc(id) + '"' + (all ? '' : ' disabled') + '>ของตรงแล้ว → ไปรับเข้าสต็อก</button></div>');
+  const bx = document.querySelector('#modal .box'); if (bx) bx.style.maxWidth = '760px';
+}
+function brCkUpd(id) {
+  const x = (D.inbox || []).find((y) => y.id === id); if (!x) return;
+  const ck = S.brChk[id] || {}, n = x.items.filter((_, i) => ck[i]).length, all = n === x.items.length;
+  const el = $('#brckn'); if (el) { el.textContent = 'ตรวจแล้ว ' + n + ' / ' + x.items.length + ' รายการ'; el.style.color = all ? 'var(--ok)' : '#b45309'; }
+  const b = $('#brckgo'); if (b) b.disabled = !all;
+}
+/** หลังเข้าสู่ระบบหลังบ้าน: ถ้ามาจากปุ่ม "ไปรับเข้าสต็อก" พาไปหน้ารับจากสาขาเลย */
+function brGoApply() {
+  const g = S.brGo || LS.get('brGo', ''); if (!g) return;
+  S.brGo = ''; LS.set('brGo', '');
+  S.bo.page = 'สต็อก / รับสินค้าเข้า'; S.bo.home = false; S.bo.stab = 'รับจากสาขา'; S.bo.brSel = g;
+}
+/* --- หลังบ้าน → สต็อก: รับจากสาขา / ส่งคืนสาขาหลัก --- */
+function brTabs() {
+  const R = S.bo.br;
+  if (!R) return [];
+  return (R.inbox.length || R.done.length || S.bo.stab === 'รับจากสาขา' ? ['รับจากสาขา'] : []).concat(R.main ? ['ส่งคืนสาขาหลัก'] : []);
+}
+function brTabLab(t) {
+  const R = S.bo.br;
+  if (t === 'รับจากสาขา' && R && R.inbox.length) return t + ' (' + R.inbox.length + ')';
+  if (t === 'ส่งคืนสาขาหลัก' && R && R.main) return 'ส่งคืน' + R.main.name;
+  return t;
+}
+function brMatch(i) {
+  const P = S.bo.prods || [];
+  const f = (fn) => P.find(fn);
+  if (i.mem) { const pm = f((x) => x.key === i.mem); if (pm) return { p: pm, by: 'เคยจับคู่' }; }
+  const by = (i.key && f((p) => p.key === i.key) && 'รหัส') || (i.code && f((p) => p.code === i.code) && 'รหัส') || (i.barcode && f((p) => p.barcode === i.barcode) && 'บาร์โค้ด') || (f((p) => p.name === i.name && (p.unit || '') === (i.unit || '')) && 'ชื่อ') || (f((p) => p.name === i.name) && 'ชื่อ') || '';
+  const p = !by ? null : by === 'รหัส' ? f((x) => (i.key && x.key === i.key)) || f((x) => x.code === i.code) : by === 'บาร์โค้ด' ? f((x) => x.barcode === i.barcode) : f((x) => x.name === i.name && (x.unit || '') === (i.unit || '')) || f((x) => x.name === i.name);
+  return p ? { p: p, by: by } : null;
+}
+function brMap(x) {
+  const B = S.bo; B.brm = B.brm || {};
+  if (!B.brm[x.id]) B.brm[x.id] = x.items.map((i) => { const m = brMatch(i); return { key: m ? m.p.key : '', by: m ? m.by : '', qty: String(i.qty), create: false, cat: '' }; });
+  return B.brm[x.id];
+}
+function brInSum(x, M) {
+  const val = r2(x.items.reduce((a, i, k) => a + nm(M[k].qty) * i.price, 0));
+  const miss = M.filter((m) => nm(m.qty) > 0 && !m.key && !m.create).length;
+  return { val: val, miss: miss, any: M.some((m) => nm(m.qty) > 0) };
+}
+function brInHtml() {
+  const B = S.bo, R = B.br || { inbox: [], done: [] }, L = R.inbox;
+  const side = '<section class="card side"><h3 style="margin:0 0 6px">รับจากสาขาล่าสุด</h3>' + (R.done.length ? R.done.map((d) => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eceef1"><span><b>' + esc((d.kind === 'คืนของ' ? 'คืน ' : '') + '#' + d.no) + '</b><span class="mute" style="display:block;font-size:13px">' + esc(d.peer) + ' · ' + esc(d.date) + ' · ' + esc(d.status === 'รับแล้ว' ? 'รับแล้ว ✓' : d.status) + (d.note ? ' · ' + esc(d.note) : '') + '</span></span><span class="mono">' + fm(d.total) + '</span></div>').join('') : '<div class="mute">ยังไม่มี</div>') + '</section>';
+  if (!L.length) return '<div class="two"><section class="card main"><div class="mute" style="padding:20px 0;text-align:center">ไม่มีของจากสาขาที่รอรับเข้า</div></section>' + side + '</div>';
+  const x = L.find((y) => y.id === B.brSel) || L[0]; B.brSel = x.id;
+  const ret = x.kind === 'คืนของ', M = brMap(x), sm = brInSum(x, M);
+  B.brAi = B.brAi || {};
+  const need = M.map((m, k) => (!m.key && !m.create ? k : -1)).filter((k) => k >= 0);
+  if (need.length && B.brAi[x.id] == null) { B.brAi[x.id] = 'busy'; setTimeout(() => brAiRun(x, need), 0); }
+  const ai = need.length ? B.brAi[x.id] : '';
+  const opts = (B.prods || []).slice().sort((a, b) => a.name.localeCompare(b.name, 'th'));
+  const cats = (B.pcats || []).map((c) => (typeof c === 'string' ? c : c.name)).filter(Boolean);
+  return '<div class="two"><section class="card main brin' + (ret ? ' ret' : '') + '" style="display:flex;flex-direction:column;gap:10px">' +
+    (L.length > 1 ? '<div class="chips">' + L.map((y) => '<button class="chip' + (y.id === x.id ? ' on' : '') + '" data-a="brsel" data-n="' + esc(y.id) + '">' + esc((y.kind === 'คืนของ' ? 'คืน ' : '') + '#' + y.no) + '</button>').join('') + '</div>' : '') +
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b style="font-size:17px">' + (ret ? 'ใบคืนของ #' + esc(x.no) + ' จาก ' + esc(x.peer) : 'ใบส่งของ #' + esc(x.no) + ' จาก' + esc(x.peer)) + '</b><div class="mute">' + esc(x.date) + ' · ' + x.items.length + ' รายการ</div></div><span class="pill" style="align-self:flex-start;white-space:nowrap">รอรับเข้า</span></div>' +
+    '<div class="scroll"><table class="tbl"><thead><tr><th>ส่งมา' + (ret ? '' : ' (' + esc(x.peer) + ')') + '</th><th>สินค้าของร้านนี้</th><th class="r">ส่งมา</th><th class="r" style="width:96px">รับจริง</th><th class="r">' + (ret ? 'มูลค่า/หน่วย' : 'ทุน/หน่วย') + '</th><th class="r">รวม</th></tr></thead><tbody>' +
+    x.items.map((i, k) => {
+      const m = M[k], sel = m.create ? '__new' : m.key, p = m.key ? opts.find((o) => o.key === m.key) : null;
+      const tag = m.create ? '<span class="brtag new">+ สร้างสินค้าใหม่</span>' : !m.key ? (ai === 'busy' ? '<span class="brtag ai">🤖 AI กำลังช่วยหา…</span>' : '<span class="brtag w">⚠ ไม่พบ' + (i.code ? 'รหัส ' + esc(i.code) : 'สินค้านี้') + '</span>') :
+        m.by === 'AI' ? '<span class="brtag ai">🤖 AI แนะนำ · ดูให้แน่ใจก่อนรับ</span>' : m.by === 'เคยจับคู่' ? '<span class="brtag">✓ เคยจับคู่</span>' : m.by ? '<span class="brtag">✓ ตรง' + esc(m.by) + '</span>' : '<span class="brtag">✓ เลือกเอง</span>';
+      return '<tr><td><b>' + esc(i.name) + '</b>' + (i.code ? '<div class="mute mono" style="font-size:12px">' + esc(i.code) + '</div>' : '') + (i.reason ? '<div class="mute" style="font-size:12px">เหตุผล: ' + esc(i.reason) + '</div>' : '') + '</td>' +
+        '<td style="min-width:220px">' + tag + '<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><select class="inp" style="height:36px;flex:1 1 180px;min-width:0" data-c="brpick" data-n="' + k + '" aria-label="สินค้าของร้านนี้"><option value="">— เลือกสินค้าที่ตรงกัน —</option><option value="__new"' + (sel === '__new' ? ' selected' : '') + '>+ สร้างสินค้าใหม่ (ชื่อ/รหัสเดียวกัน)</option>' +
+        opts.map((o) => '<option value="' + esc(o.key) + '"' + (o.key === sel ? ' selected' : '') + '>' + esc(o.name) + (o.unit ? ' (' + esc(o.unit) + ')' : '') + (o.code ? ' · ' + esc(o.code) : '') + '</option>').join('') + '</select>' +
+        (m.create ? '<select class="inp" style="height:36px;flex:0 1 150px" data-c="brcat" data-n="' + k + '" aria-label="หมวดของสินค้าใหม่"><option value="">หมวด…</option>' + cats.map((c) => '<option' + (c === (m.cat || '') ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>' : '') + '</div>' +
+        (p && p.stock !== '' && p.stock != null ? '<div class="mute" style="font-size:12px;margin-top:2px">คงเหลือ ' + fq(p.stock) + '</div>' : '') + '</td>' +
+        '<td class="r mono">' + fq(i.qty) + (i.unit ? ' ' + esc(i.unit) : '') + '</td><td class="r"><input class="inp mono" style="height:36px;text-align:right" data-i="brrq2" data-n="' + k + '" inputmode="decimal" aria-label="จำนวนรับจริง" value="' + esc(m.qty) + '"></td>' +
+        '<td class="r mono">' + fm(i.price) + '</td><td class="r mono" id="brv' + k + '">' + fm(r2(nm(m.qty) * i.price)) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="mute" style="flex:1 1 260px;font-size:13px">' + (ret ? 'รับคืนแล้วสต็อกเพิ่มทันที (ใช้ทุนเดิมของร้าน) · หักยอดค้างของ ' + esc(x.peer) + ' ตามมูลค่า' : 'รับเข้าแล้วสต็อกเพิ่มทันที · ทุนใช้ราคาที่' + esc(x.peer) + 'กำหนด · ใส่ 0 ถ้าไม่ได้รับรายการนั้น') + '</span>' +
+    '<b style="font-size:20px" class="mono">รวม <span id="brinv">' + fm(sm.val) + '</span></b><button class="btn' + (ret ? ' brret' : '') + '" id="brrecv" data-a="brrecv" data-n="' + esc(x.id) + '"' + (sm.miss || !sm.any ? ' disabled' : '') + '>' + (ret ? 'ยืนยันรับคืนเข้าสต็อก' : 'ยืนยันรับเข้าสต็อก') + '</button></div>' +
+    (ai === 'nokey' ? '<div class="mute" style="font-size:13px">อยากให้ AI ช่วยจับคู่ชื่อที่เขียนไม่ตรงกัน ใส่ Gemini API key ที่ ตั้งค่า → AI</div>' : /^err:/.test(ai || '') ? '<div class="mute" style="font-size:13px">AI ช่วยจับคู่ไม่ได้ตอนนี้: ' + esc(ai.slice(4)) + ' · เลือกเองได้เลย</div>' : '') +
+    '<div id="brmiss" class="warnt" style="font-size:13px;font-weight:600;color:#b45309">' + (sm.miss ? 'ยังมี ' + sm.miss + ' รายการที่ยังไม่ได้เลือกสินค้า · เลือกสินค้าที่ตรงกัน หรือสร้างใหม่ก่อน' : '') + '</div></section>' + side + '</div>';
+}
+/** AI ช่วยหาสินค้าที่ตรงกัน (เฉพาะรายการที่จับคู่เองไม่ได้) · ใส่ให้เฉพาะช่องที่คนยังไม่ได้แตะ */
+function brAiRun(x, idxs) {
+  const B = S.bo;
+  call('boBrSuggest', S.pin, x.id, idxs).then((r) => {
+    if (r && r.nokey) B.brAi[x.id] = 'nokey';
+    else {
+      const M = brMap(x);
+      Object.keys((r && r.sug) || {}).forEach((i) => { const m = M[Number(i)]; if (m && !m.key && !m.create && !m.touched && (B.prods || []).some((p) => p.key === r.sug[i])) { m.key = r.sug[i]; m.by = 'AI'; } });
+      B.brAi[x.id] = 'done';
+    }
+  }).catch((e) => { B.brAi[x.id] = 'err:' + String((e && e.message) || e).slice(0, 120); })
+    .then(() => { if (S.view === 'bo' && B.page === 'สต็อก / รับสินค้าเข้า' && B.stab === 'รับจากสาขา' && B.brSel === x.id && $('#modal').hidden) drawBoStock(); });
+}
+function brInUpd() {
+  const B = S.bo, R = B.br; if (!R) return;
+  const x = R.inbox.find((y) => y.id === B.brSel); if (!x) return;
+  const M = brMap(x), sm = brInSum(x, M);
+  x.items.forEach((i, k) => { const c = $('#brv' + k); if (c) c.textContent = fm(r2(nm(M[k].qty) * i.price)); });
+  const v = $('#brinv'); if (v) v.textContent = fm(sm.val);
+  const b = $('#brrecv'); if (b) b.disabled = !!sm.miss || !sm.any;
+  const w = $('#brmiss'); if (w) w.textContent = sm.miss ? 'ยังมี ' + sm.miss + ' รายการที่ยังไม่ได้เลือกสินค้า · เลือกสินค้าที่ตรงกัน หรือสร้างใหม่ก่อน' : '';
+}
+function brRetHtml() {
+  const B = S.bo, R = B.br || {}, to = R.main ? R.main.name : 'สาขาหลัก', L = (B.brr = B.brr || []);
+  const pr = (k) => (B.prods || []).find((p) => p.key === k) || { name: k, unit: '', cost: 0 };
+  const tot = r2(L.reduce((a, x) => a + nm(x.qty) * nm(pr(x.key).cost), 0));
+  return '<div class="two"><section class="card main" style="display:flex;flex-direction:column;gap:10px"><b style="font-size:17px">ส่งของคืน' + esc(to) + '</b>' +
+    '<input class="inp" data-i="brrs" aria-label="ค้นหาสินค้าที่จะส่งคืน" placeholder="พิมพ์ชื่อหรือรหัสสินค้าที่จะส่งคืน แล้วกดเลือก" value="' + esc(B.brrs || '') + '"><div id="brrres"></div>' +
+    '<div class="scroll"><table class="tbl"><thead><tr><th>สินค้า</th><th class="r" style="width:96px">จำนวน</th><th class="r">ทุน/หน่วย</th><th>เหตุผล</th><th class="r">รวม</th><th></th></tr></thead><tbody>' +
+    (L.length ? L.map((x, i) => { const p = pr(x.key); return '<tr><td><b>' + esc(p.name) + '</b><div class="mute" style="font-size:12px">' + esc([p.unit, p.code, p.stock === '' || p.stock == null ? '' : 'คงเหลือ ' + fq(p.stock)].filter(Boolean).join(' · ')) + '</div></td>' +
+      '<td class="r"><input class="inp mono" style="height:36px;text-align:right" data-i="brrn" data-n="' + i + '" inputmode="decimal" aria-label="จำนวนที่คืน" value="' + esc(x.qty) + '"></td><td class="r mono">' + fm(p.cost || 0) + '</td>' +
+      '<td><input class="inp" style="height:36px" data-i="brrw" data-n="' + i + '" aria-label="เหตุผล" placeholder="เช่น ส่งเกิน / ของเสีย" value="' + esc(x.reason || '') + '"></td><td class="r mono" id="brrv' + i + '">' + fm(r2(nm(x.qty) * nm(p.cost))) + '</td><td><button class="btn2 sm" data-a="brrdel" data-n="' + i + '">ลบ</button></td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">ยังไม่มีรายการ</td></tr>') +
+    '</tbody></table></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="mute" style="flex:1 1 260px;font-size:13px">สต็อกร้านนี้ลดทันที · ' + esc(to) + 'จะขึ้นแจ้งเตือนให้ตรวจรับคืน · พอรับแล้ว ยอดค้างของร้านนี้ลดตามมูลค่า</span><b style="font-size:20px" class="mono">รวม <span id="brrtot">' + fm(tot) + '</span></b><button class="btn brgo" data-a="brrgo"' + (L.length ? '' : ' disabled') + '>ส่งคืน และพิมพ์ใบคืนของ</button></div></section>' +
+    '<section class="card side"><h3 style="margin:0 0 6px">ส่งคืนล่าสุด</h3>' + ((R.returns || []).length ? R.returns.map((d) => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eceef1"><span><b>' + esc(d.no) + '</b><span class="mute" style="display:block;font-size:13px">' + esc(d.date) + ' · ' + d.items.length + ' รายการ · ' + esc(d.status === 'ส่งแล้ว' ? 'ส่งถึง' + to + 'แล้ว ✓' : d.status) + '</span></span><span class="mono">' + fm(d.total) + '</span></div>').join('') : '<div class="mute">ยังไม่มี</div>') + '</section></div>';
+}
+function drawBrrRes() {
+  const box = $('#brrres'); if (!box) return;
+  const q = (S.bo.brrs || '').trim().toLowerCase();
+  if (!q) { box.innerHTML = ''; return; }
+  const list = (S.bo.prods || []).filter((p) => !isParts(p) && (p.name + ' ' + p.code).toLowerCase().includes(q)).slice(0, 8);
+  box.innerHTML = '<div class="picker" style="margin-top:0">' + (list.length ? list.map((p) => '<button data-a="brradd" data-n="' + esc(p.key) + '">' + esc(p.name) + ' <span class="mute">' + esc([p.unit, p.code, p.stock === '' ? '' : 'คงเหลือ ' + fq(p.stock)].filter(Boolean).join(' · ')) + '</span></button>').join('') : '<div class="mute" style="padding:10px 12px">ไม่พบสินค้า</div>') + '</div>';
+}
+function brrUpd() {
+  const B = S.bo, pr = (k) => (B.prods || []).find((p) => p.key === k) || { cost: 0 };
+  (B.brr || []).forEach((x, i) => { const c = $('#brrv' + i); if (c) c.textContent = fm(r2(nm(x.qty) * nm(pr(x.key).cost))); });
+  const t = $('#brrtot'); if (t) t.textContent = fm(r2((B.brr || []).reduce((a, x) => a + nm(x.qty) * nm(pr(x.key).cost), 0)));
+}
+window.addEventListener('resize', () => { if ($('#brnote')) drawBrNote(); });
 
 /* ----- พิมพ์ ----- */
 /* ---------- การพิมพ์ของเครื่องนี้: พิมพ์เอง / ส่งไปคอมหน้าร้าน / เป็นคอมหน้าร้านที่รับงาน ---------- */
@@ -3144,6 +3410,7 @@ function rcDetail(d) {
 }
 /** ใบเสร็จแบบ: หัวร้าน → พนักงาน/ลูกค้า → รายการ (ชื่อ + ยอดขวา, จำนวน x ราคา) → รวมทั้งหมด → วิธีชำระ → ข้อความท้าย → วันเวลา 24 ชม. + เลขบิล */
 function receiptHtml(b, copy, st0) {
+  if (b.branch || b.retNote) return brNoteHtml(b, st0 || D.settings);
   const st = st0 || D.settings, B = (v) => '฿' + f2(v);
   const vatOn = bool(st['ราคารวม VAT 7% แล้ว']) && b.vat;
   const title = b.status === 'ค้างชำระ' ? 'ใบส่งของ / บิลค้างชำระ' : st['เลขประจำตัวผู้เสียภาษี'] && vatOn ? 'ใบเสร็จรับเงิน/ใบกำกับภาษีอย่างย่อ' : '';
@@ -3227,7 +3494,7 @@ function printQuote(q) {
 }
 function printReceipt(b, isCopy) {
   const w = rcWidth();
-  const two = b.status === 'ค้างชำระ' && bool(D.settings['พิมพ์ 2 ใบสำหรับบิลเครดิต']) && !isCopy;
+  const two = !b.branch && !b.retNote && b.status === 'ค้างชำระ' && bool(D.settings['พิมพ์ 2 ใบสำหรับบิลเครดิต']) && !isCopy;
   const cash = !isCopy && (/เงินสด/.test(String(b.method || '')) || nm(b.received) > 0);
   const one = (label, k) => '<div class="rc" style="width:' + w + ';margin:0 auto">' + receiptHtml(b, label) + '</div>' + (cash && !k ? '<i data-qzcash></i>' : '');
   // 2 ใบ: สั่งพิมพ์แยกเป็น 2 งาน เครื่องพิมพ์จะตัดกระดาษหลังจบแต่ละงาน (ถ้ารวมเป็นงานเดียว ส่วนใหญ่ตัดแค่ท้ายงาน)
@@ -4305,8 +4572,8 @@ function drawBoCats() {
 
 /* --- สต็อก --- */
 function boStock() {
-  Promise.all([call('boProducts', S.pin), call('boReceiveLog', S.pin)]).then((r) => {
-    S.bo.prods = r[0].products; S.bo.pcats = r[0].cats; S.bo.rlog = r[1];
+  Promise.all([call('boProducts', S.pin), call('boReceiveLog', S.pin), call('boBrList', S.pin).catch(() => null)]).then((r) => {
+    S.bo.prods = r[0].products; S.bo.pcats = r[0].cats; S.bo.rlog = r[1]; S.bo.br = r[2];
     if (!S.bo.rc) S.bo.rc = { supplier: '', doc: '', items: [], q: '' };
     if (!S.bo.stab) S.bo.stab = 'รับสินค้าเข้า';
     S.bo.counts = S.bo.counts || {};
@@ -4317,7 +4584,7 @@ function boStock() {
 function drawBoStock() {
   const B = S.bo, tab = B.stab;
   if (!B.advAi && !B.advAiBusy) B.advAi = LS.get('advAI', null);
-  let h = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">สต็อก / รับสินค้าเข้า</h2><div class="chips">' + ['รับสินค้าเข้า', 'ปฏิทินรับเข้า', 'ประวัติเบิก', 'นับ / ปรับสต็อก', 'คงเหลือ', 'ช่วยสั่งซื้อ / หมดอายุ'].map((t) => '<button class="chip' + (t === tab ? ' on' : '') + '" data-a="stab" data-n="' + t + '">' + t + '</button>').join('') + '</div></div>';
+  let h = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">สต็อก / รับสินค้าเข้า</h2><div class="chips">' + ['รับสินค้าเข้า'].concat(brTabs(), ['ปฏิทินรับเข้า', 'ประวัติเบิก', 'นับ / ปรับสต็อก', 'คงเหลือ', 'ช่วยสั่งซื้อ / หมดอายุ']).map((t) => '<button class="chip' + (t === tab ? ' on' : '') + '" data-a="stab" data-n="' + t + '">' + esc(brTabLab(t)) + '</button>').join('') + '</div></div>';
   if (tab === 'รับสินค้าเข้า') {
     const rc = B.rc;
     const tot = rc.items.reduce((a, it) => a + nm(it.qty) * nm(it.cost), 0);
@@ -4330,6 +4597,10 @@ function drawBoStock() {
       (rc.items.length ? rc.items.map((it, i) => { const p = B.prods.find((x) => x.key === it.key) || { name: it.key, unit: '' }; return '<tr><td>' + esc(p.name) + (p.sub ? '<div><select class="inp" style="width:auto;height:36px;margin-top:4px" data-c="rcpart" data-n="' + i + '" aria-label="รับเป็น">' + (isParts(p) ? [['', 'รับเป็นชุด']].concat(p.sub.parts.map((x, j) => [String(j), x.n + 'อย่างเดียว'])) : [['', 'รับเป็น' + p.sub.base]].concat(p.sub.units.map((u, j) => [String(j), 'รับเป็น' + u.n + ' (' + fq(u.x) + ' ' + p.sub.base + ')']))).map((o) => '<option value="' + o[0] + '"' + (String((isParts(p) ? it.part : it.unit) == null ? '' : (isParts(p) ? it.part : it.unit)) === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></div>' : '') + '<div class="mute" style="font-size:13px">' + (isParts(p) ? (it.part != null && it.part !== '' ? 'ทุนต่อ' + esc(p.sub.parts[it.part].n) + ' · ทุนมาตรฐาน ' + fm(stdPartC(p, it.part)) + (it.cost !== '' && nm(it.cost) !== stdPartC(p, it.part) && nm(p.cost) > 0 ? ' · <b style="color:' + (nm(it.cost) > stdPartC(p, it.part) ? 'var(--bad)' : 'var(--ok)') + '">ส่วนต่าง ' + (nm(it.cost) > stdPartC(p, it.part) ? '−' : '+') + fm(Math.abs(r2((nm(it.cost) - stdPartC(p, it.part)) * nm(it.qty)))) + ' (หักกำไร ทุนชุดไม่เปลี่ยน)</b>' : ' (ทุนชุดไม่เปลี่ยน)') : '1 ชุด = ' + esc(subSummary(p.sub))) + ' · ' + (partsTxt(p) || 'ยังไม่นับสต็อก') : isUnits(p) ? (it.unit != null && it.unit !== '' ? 'ทุนต่อ' + esc(p.sub.units[it.unit].n) : 'ทุนต่อ' + esc(p.sub.base)) + ' · ตอนนี้มี ' + (p.stock === '' ? '-' : esc(stockTxt(p).replace(/^เหลือ /, ''))) : esc(p.unit) + ' · ตอนนี้มี ' + (p.stock === '' ? '-' : fq(p.stock))) + '</div></td><td><input class="inp mono" style="width:100px" data-i="rcqty" data-n="' + i + '" inputmode="decimal" value="' + esc(it.qty) + '" aria-label="จำนวน"></td><td><input class="inp mono" style="width:110px" data-i="rccost" data-n="' + i + '" inputmode="decimal" value="' + esc(it.cost) + '" aria-label="ทุนต่อหน่วย"></td><td class="mono r" id="rct' + i + '">' + fm(nm(it.qty) * nm(it.cost)) + '</td><td><button class="qbtn" data-a="rcdel" data-n="' + i + '" aria-label="ลบรายการ" style="color:var(--bad)">×</button></td></tr>'; }).join('') : '<tr><td colspan="5" class="empty">ยังไม่มีรายการ</td></tr>') +
       '</tbody></table><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="mute" style="flex:1">บันทึกแล้วสต็อกเพิ่มทันที และต้นทุนเฉลี่ยอัปเดตเอง</span><b style="font-size:20px">รวม <span class="mono" id="rctot">' + fm(tot) + '</span></b><button class="btn" data-a="rcsave">บันทึกรับเข้า</button></div></section>' +
       '<section class="card side"><h3 style="margin:0 0 6px">รับเข้าล่าสุด</h3>' + (B.rlog.length ? B.rlog.map((x) => '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eceef1"><span>' + esc(x.supplier || '-') + '<span class="mute" style="display:block;font-size:13px">' + esc(x.date) + ' · ' + x.items + ' รายการ ' + esc(x.doc) + '</span></span><span class="mono">' + fm(x.total) + '</span></div>').join('') : '<div class="mute">ยังไม่มีการรับเข้า</div>') + '</section></div>';
+  } else if (tab === 'รับจากสาขา') {
+    h += brInHtml();
+  } else if (tab === 'ส่งคืนสาขาหลัก') {
+    h += brRetHtml();
   } else if (tab === 'ปฏิทินรับเข้า') {
     h += traceHtml() + calHtml();
   } else if (tab === 'ประวัติเบิก') {
@@ -4783,7 +5054,7 @@ function drawBoCusts() {
   const ptc = ptOn() || B.custs.some((c) => c.pts), sumP = list.reduce((a, x) => a + x.a[0], 0), buyers = list.filter((x) => x.a[0] > 0).length;
   const owe = B.custs.reduce((a, c) => a + c.owe, 0);
   BM('<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">ลูกค้า / อู่ / ลูกหนี้</h2><span class="mute">' + B.custs.length + ' ราย · ค้างรับรวม ' + fm(owe) + '</span><button class="btn2" data-a="cimpopen">นำเข้าจาก Loyverse (CSV)</button><button class="btn" data-a="cnew">+ เพิ่มลูกค้า</button></div>' + utabChips() +
-    '<div style="display:flex;flex-wrap:wrap;gap:8px"><input class="inp" style="flex:1 1 220px;width:auto" data-i="uq" placeholder="ค้นชื่อ เบอร์โทร หรือทะเบียน" aria-label="ค้นหาลูกค้า" value="' + esc(B.uq || '') + '"><div class="chips">' + ['ทั้งหมด', 'อู่', 'ทั่วไป'].map((t) => '<button class="chip' + (t === ft ? ' on' : '') + '" data-a="ut" data-n="' + t + '">' + t + '</button>').join('') + '</div></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px"><input class="inp" style="flex:1 1 220px;width:auto" data-i="uq" placeholder="ค้นชื่อ เบอร์โทร หรือทะเบียน" aria-label="ค้นหาลูกค้า" value="' + esc(B.uq || '') + '"><div class="chips">' + ['ทั้งหมด', 'อู่', 'ทั่วไป'].concat(B.custs.some((c) => c.type === 'สาขา') ? ['สาขา'] : []).map((t) => '<button class="chip' + (t === ft ? ' on' : '') + '" data-a="ut" data-n="' + t + '">' + t + '</button>').join('') + '</div></div>' +
     '<div class="cfilt"><b>ยอดซื้อ</b><select class="inp" data-c="cyear" aria-label="ปี"><option value="all"' + (cy === 'all' ? ' selected' : '') + '>ทั้งหมดตั้งแต่เริ่ม</option>' + Object.keys(years).sort().reverse().map((y) => '<option value="' + y + '"' + (y === cy ? ' selected' : '') + '>ปี ' + (Number(y) + 543) + '</option>').join('') + '</select>' +
     (cy === 'all' ? '' : '<select class="inp" data-c="cmon" aria-label="เดือน"><option value="">ทั้งปี</option>' + TH_MON.map((t, i) => { const v = String(i + 1).padStart(2, '0'); return '<option value="' + v + '"' + (v === cm ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
     '<select class="inp" data-c="csort" aria-label="เรียง"><option value="desc"' + (srt === 'desc' ? ' selected' : '') + '>ซื้อมาก → น้อย</option><option value="asc"' + (srt === 'asc' ? ' selected' : '') + '>ซื้อน้อย → มาก</option><option value="name"' + (srt === 'name' ? ' selected' : '') + '>ชื่อ ก → ฮ (A → Z)</option><option value="namez"' + (srt === 'namez' ? ' selected' : '') + '>ชื่อ ฮ → ก (Z → A)</option></select>' +
@@ -4833,10 +5104,10 @@ function custForm(c) {
   const ic = (k) => '<svg class="cfic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CFI[k] + '</svg>';
   const fld = (id, lab, v, x) => '<label class="cff"><span>' + lab + '</span><input class="cfin' + ((x || {}).mono ? ' mono' : '') + '" id="' + id + '" value="' + esc(v == null ? '' : v) + '"' + ((x || {}).attr || '') + '></label>';
   const row = (k, body) => '<div class="cfrow">' + ic(k) + '<div class="cfbody">' + body + '</div></div>';
-  S.cfType = f.type === 'อู่' ? 'อู่' : 'ทั่วไป';
+  S.cfType = f.type === 'อู่' || f.type === 'สาขา' ? f.type : 'ทั่วไป';
   openModal('<div class="cfhead"><button class="qbtn" data-a="close" aria-label="ปิด">←</button><h2>' + (c ? 'แก้ไขลูกค้า' : 'สร้างลูกค้า') + '</h2><button class="linkbtn cfsave" data-a="cfsave" data-n="' + esc(f.id) + '">บันทึก</button></div>' +
     '<div class="cfform">' +
-    row('user', fld('cf_name', 'ชื่อลูกค้า / ชื่ออู่', f.name, { attr: ' autofocus' }) + '<div class="cftype" role="radiogroup" aria-label="ประเภทลูกค้า">' + ['อู่', 'ทั่วไป'].map((t) => '<button type="button" class="' + (t === S.cfType ? 'on' : '') + '" data-a="cftype" data-n="' + t + '" role="radio" aria-checked="' + (t === S.cfType) + '">' + t + '</button>').join('') + '<span class="mute" style="font-size:12px">อู่ได้ราคาส่งอัตโนมัติ และขายเครดิตได้</span></div>') +
+    row('user', fld('cf_name', 'ชื่อลูกค้า / ชื่ออู่', f.name, { attr: ' autofocus' }) + '<div class="cftype" role="radiogroup" aria-label="ประเภทลูกค้า">' + ['อู่', 'ทั่วไป', 'สาขา'].map((t) => '<button type="button" class="' + (t === S.cfType ? 'on' : '') + '" data-a="cftype" data-n="' + t + '" role="radio" aria-checked="' + (t === S.cfType) + '">' + t + '</button>').join('') + '<span class="mute" style="font-size:12px">อู่ได้ราคาส่งอัตโนมัติ และขายเครดิตได้ · สาขา = ขายแล้วเป็นบิลส่งของ</span></div>') +
     row('mail', fld('cf_email', 'อีเมล', f.email, { attr: ' type="email" inputmode="email"' })) +
     row('phone', fld('cf_phone', 'โทรศัพท์', f.phone, { attr: ' inputmode="tel"' })) +
     row('pin', fld('cf_addr', 'ที่อยู่', f.addr) + '<div class="cfg2">' + fld('cf_city', 'เขต/อำเภอ', f.city) + fld('cf_prov', 'จังหวัด', f.prov) + fld('cf_zip', 'รหัสไปรษณีย์', f.zip, { attr: ' inputmode="numeric"' }) + fld('cf_country', 'ประเทศ', f.country || 'ไทย') + '</div>') +
@@ -4844,6 +5115,7 @@ function custForm(c) {
     row('card', fld('cf_card', 'รหัสลูกค้า / บาร์โค้ดบัตรสมาชิก', f.card, { mono: 1, attr: ' data-k="cicard" placeholder="สแกนบัตรใส่ช่องนี้ได้"' })) +
     row('car', fld('cf_plate', 'ทะเบียนรถ', f.plate)) +
     row('note', fld('cf_note', 'หมายเหตุ', f.note)) +
+    brCfHtml(f) +
     '<div id="cfcred"' + (S.cfType === 'อู่' ? '' : ' hidden') + '>' + row('credit', '<div class="cfg2">' + fld('cf_credit', 'เครดิต (วัน)', f.credit, { mono: 1, attr: ' inputmode="numeric"' }) + fld('cf_limit', 'วงเงิน (บาท)', f.limit, { mono: 1, attr: ' inputmode="decimal" placeholder="ว่าง = ไม่จำกัด"' }) + '</div>') + '</div>' +
     '</div>' +
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="cfsave" data-n="' + esc(f.id) + '">บันทึก</button></div>');
@@ -5117,7 +5389,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-08a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-09b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -5801,6 +6073,42 @@ function redeemMax(c, t) {
 
 /* ================= event ================= */
 const ACT = {
+  brgo: () => { const x = brSendSum(); if (!x.ok) { toast('ใส่ราคาให้ครบทุกบรรทัด', true); return; } confirmSale(); },
+  brmin: () => { S.brMin = (D.inbox || []).map((y) => y.id).join(','); LS.set('brMin', S.brMin); drawBrNote(); },
+  brmax: () => { S.brMin = ''; LS.set('brMin', ''); drawBrNote(); },
+  brcheck: (d) => brCheck(d.n),
+  brckall: (d) => { const x = (D.inbox || []).find((y) => y.id === d.n); if (!x) return; const ck = S.brChk[d.n] = S.brChk[d.n] || {}; x.items.forEach((_, i) => { ck[i] = true; }); document.querySelectorAll('.brchk').forEach((c) => { c.checked = true; }); brCkUpd(d.n); },
+  brgoin: (d) => {
+    closeModal();
+    if (S.pin) { S.view = 'bo'; S.bo.page = 'สต็อก / รับสินค้าเข้า'; S.bo.home = false; S.bo.stab = 'รับจากสาขา'; S.bo.brSel = d.n; render(); return; }
+    S.brGo = d.n; LS.set('brGo', d.n); ACT.view({ v: 'bo' });
+  },
+  brsel: (d) => { S.bo.brSel = d.n; drawBoStock(); },
+  brrecv: (d, el) => {
+    const B = S.bo, x = (B.br && B.br.inbox || []).find((y) => y.id === d.n); if (!x) return;
+    const M = brMap(x), sm = brInSum(x, M);
+    if (sm.miss) { toast('ยังมีรายการที่ยังไม่ได้เลือกสินค้า', true); return; }
+    if (M.some((m) => m.create && !m.cat) && !confirm('สินค้าใหม่ที่ยังไม่ได้เลือกหมวด จะใช้หมวดเดียวกับต้นทาง ต่อเลยไหม?')) return;
+    el.disabled = true; el.textContent = 'กำลังรับเข้า…';
+    call('boBrReceive', S.pin, x.id, M.map((m, i) => ({ i: i, key: m.create ? '' : m.key, qty: nm(m.qty), create: m.create, cat: m.cat })), staff()).then((r) => {
+      toast('รับเข้าสต็อกแล้ว ' + r.count + ' รายการ · ' + fm(r.value) + (r.credit ? ' · หักยอดค้างของ ' + x.peer + ' ' + fm(r.credit) : ''));
+      delete B.brm[x.id]; D.inbox = (D.inbox || []).filter((y) => y.id !== x.id); B.brSel = '';
+      dataChanged(); boStock();
+    }).catch((e) => { el.disabled = false; el.textContent = x.kind === 'คืนของ' ? 'ยืนยันรับคืนเข้าสต็อก' : 'ยืนยันรับเข้าสต็อก'; fail(e); });
+  },
+  brradd: (d) => { const B = S.bo, L = (B.brr = B.brr || []), x = L.find((y) => y.key === d.n); if (x) x.qty = String(nm(x.qty) + 1); else L.push({ key: d.n, qty: '1', reason: '' }); B.brrs = ''; drawBoStock(); },
+  brrdel: (d) => { S.bo.brr.splice(Number(d.n), 1); drawBoStock(); },
+  brrgo: (d, el) => {
+    const B = S.bo, L = (B.brr || []).filter((x) => nm(x.qty) > 0), to = B.br && B.br.main ? B.br.main.name : 'สาขาหลัก';
+    if (!L.length) { toast('ใส่จำนวนที่จะคืน', true); return; }
+    if (!confirm('ส่งคืน ' + L.length + ' รายการไป' + to + '? สต็อกร้านนี้จะลดทันที')) return;
+    el.disabled = true; el.textContent = 'กำลังส่งคืน…';
+    call('boBrReturn', S.pin, L.map((x) => ({ key: x.key, qty: nm(x.qty), reason: x.reason || '' })), staff()).then((r) => {
+      printReceipt({ retNote: true, no: r.no, date: r.date, to: r.to, staff: r.staff, net: r.total, items: r.items.map((i) => ({ name: i.name, qty: i.qty, unit: i.unit, price: i.price, amount: r2(i.qty * i.price), reason: i.reason })) }, false);
+      toast('บันทึกการส่งคืน ' + r.no + ' แล้ว · กำลังพิมพ์ใบคืนของ');
+      B.brr = []; brKick(); dataChanged(); boStock();
+    }).catch((e) => { el.disabled = false; el.textContent = 'ส่งคืน และพิมพ์ใบคืนของ'; fail(e); });
+  },
   bpage: (d) => billGo(Number(d.n)),
   lopen: (d) => { const i = Number(d.n); if (SW.moved) { SW.moved = false; return; } if (SW.open) { swClose(); return; } if (lineEdit(i)) return; S.lopen = S.lopen === i ? null : i; drawCart(); },
   view: (d) => { const inApp = isMob(); /* แอปที่ติดตั้งบนคอม: เปิดหลังบ้านเด้งเป็นหน้าเบราว์เซอร์แยก เหมือนตอนเปิดใน Chrome */ if (d.v === 'bo' && START_VIEW !== 'bo' && D.url && !inApp) { const w2 = window.open(D.url + '?view=bo', '_blank'); if (w2) { toast('เปิดหลังบ้านในแท็บใหม่แล้ว'); return; } } S.view = d.v; closeModal(); if (d.v === 'bills') { S.bills.list = []; } render(); },
@@ -6180,7 +6488,7 @@ const ACT = {
   dovoid: (d, el) => doVoid(el),
   printsum: () => printSummary(),
   closeday: (d, el) => closeDay(el),
-  login: (d, el) => { const pin = $('#pin').value.trim(); el.disabled = true; call('boCheck', pin).then(() => { S.pin = pin; S.bo.page = 'ภาพรวม'; S.bo.home = true; renderBo(); setTimeout(boPrefetch, 1200); }).catch((e) => { el.disabled = false; fail(e); }); },
+  login: (d, el) => { const pin = $('#pin').value.trim(); el.disabled = true; call('boCheck', pin).then(() => { S.pin = pin; S.bo.page = 'ภาพรวม'; S.bo.home = true; brGoApply(); renderBo(); setTimeout(boPrefetch, 1200); }).catch((e) => { el.disabled = false; fail(e); }); },
   logout: () => { if (START_VIEW === 'bo') { try { window.top.close(); } catch (e) {} try { window.close(); } catch (e) {} } S.pin = ''; S.bo = { page: 'ภาพรวม' }; Object.keys(SWR).forEach((k) => delete SWR[k]); renderBo(); },
   bopage: (d) => { if (S.bo.page === 'ตั้งค่า' && S.bo.setDirty && d.n !== 'ตั้งค่า') { openModal('<h2>ยังไม่ได้บันทึกการตั้งค่า</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="setleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if ((S.bo.page === 'ส่วนขยาย' || S.bo.page === 'หมวดสินค้า') && S.bo.agDirty && d.n !== S.bo.page) { openModal('<h2>ยังไม่ได้บันทึกส่วนขยาย</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="agleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if (S.bo.page === 'สินค้าและราคา' && d.n !== 'สินค้าและราคา' && !S.bo.leaving && pending().length) { leaveProducts(() => { S.bo.leaving = true; ACT.bopage(d); S.bo.leaving = false; }, 'ไปหน้า ' + d.n); return; } if (S.bo.page === 'หมวดสินค้า' && S.bo.catDirty && d.n !== 'หมวดสินค้า') { openModal('<h2>ยังไม่ได้บันทึกหมวดสินค้า</h2><div>มีการแก้ไขหมวด/หมวดย่อยที่ยังไม่ได้กดบันทึก</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="catdiscard" data-n="' + esc(d.n) + '">ไม่บันทึก</button><button class="btn" style="flex:1" data-a="catsavego" data-n="' + esc(d.n) + '">บันทึกแล้วไปต่อ</button></div>'); return; } if (d.n === '🏠') S.bo.home = true; else { if (d.n === 'หมวดสินค้า' && S.bo.page !== d.n) S.bo.ctabs = 'หมวดหลัก'; S.bo.page = d.n; S.bo.home = false; } renderBo(); window.scrollTo(0, 0); },
   catdiscard: (d) => { S.bo.catDirty = false; closeModal(); S.bo.page = d.n; renderBo(); },
@@ -6516,11 +6824,13 @@ const ACT = {
   obsave: (d, el) => { const amt = $('#ob_amt').value, note = $('#ob_note').value, dt = $('#ob_date').value, who = staff(), cid = S.bo.cid; closeModal(); bgRun('ยอดค้างยกมา', () => call('boAddOpening', S.pin, cid, amt, note, dt, who).then(() => { toast('บันทึกยอดค้างยกมาแล้ว'); loadInit(true); boCusts(); }), el); },
   cimpgo: (d, el) => { if (!S.bo.cimp) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…'; call('boImportCustomers', S.pin, S.bo.cimp.list).then((r) => { closeModal(); toast('นำเข้าลูกค้าแล้ว · เพิ่มใหม่ ' + r.added + ' · อัปเดต ' + r.updated + (r.pts ? ' · ยกแต้ม ' + r.pts + ' ราย' : '')); S.bo.cid = null; loadInit(true); boCusts(); }).catch((e) => { el.disabled = false; el.textContent = 'นำเข้า'; boFail(e); }); },
   cedit: () => custForm(S.bo.custs.find((x) => x.id === S.bo.cid)),
-  cftype: (d) => { S.cfType = d.n; document.querySelectorAll('.cftype button').forEach((b) => { const on = b.dataset.n === d.n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const x = $('#cfcred'); if (x) x.hidden = d.n !== 'อู่'; },
+  cftype: (d) => { S.cfType = d.n; document.querySelectorAll('.cftype button').forEach((b) => { const on = b.dataset.n === d.n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const x = $('#cfcred'); if (x) x.hidden = d.n !== 'อู่'; const y = $('#cfbr'); if (y) y.hidden = d.n !== 'สาขา'; },
   cfsave: (d, el) => { const v = (id) => $('#' + id).value.trim(); const c = { id: d.n, name: v('cf_name'), type: S.cfType || 'ทั่วไป', phone: v('cf_phone'), plate: v('cf_plate'), note: v('cf_note'), card: v('cf_card'), credit: v('cf_credit'), limit: v('cf_limit'),
-      email: v('cf_email'), addr: v('cf_addr'), city: v('cf_city'), prov: v('cf_prov'), zip: v('cf_zip'), country: v('cf_country'), tax: v('cf_tax').replace(/[\s-]/g, '') };
+      blink: $('#cf_blink') ? v('cf_blink') : '', btier: $('#cf_btier') ? $('#cf_btier').value : '', email: v('cf_email'), addr: v('cf_addr'), city: v('cf_city'), prov: v('cf_prov'), zip: v('cf_zip'), country: v('cf_country'), tax: v('cf_tax').replace(/[\s-]/g, '') };
     if (!c.name) { toast('ใส่ชื่อลูกค้าก่อน', true); $('#cf_name').focus(); return; }
     if (c.tax && !/^\d{13}$/.test(c.tax)) { toast('เลขประจำตัวผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก', true); $('#cf_tax').focus(); return; }
+    if (c.type !== 'สาขา') c.blink = '';
+    else if (c.blink && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.blink)) { toast('ลิงก์ระบบสาขาต้องเป็นลิงก์ Apps Script ที่ลงท้ายด้วย /exec (ไม่ใช่ลิงก์ GitHub)', true); $('#cf_blink').focus(); return; }
     // บันทึกเลย: ปิดฟอร์มทันที แล้วแสดงสถานะในรายการ
     closeModal(); custSend(c.id || ('tmp' + Date.now()), c); },
   cpay: () => payForm(),
@@ -6574,6 +6884,11 @@ function printPayment(r) {
     (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div><div>วิธีรับ: ' + esc(r.method) + '</div>' + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>', 'rc');
 }
 const INP = {
+  brp: (v, el) => { const i = Number(el.dataset.n), P = S.pay; if (!P || !P.br) return; P.br[i] = v; const t = totals(), x = brSendSum(); const c = $('#brl' + i); if (c && t.lines[i]) c.textContent = fm(nm(v) * t.lines[i].qty); const tt = $('#brtot'); if (tt) tt.textContent = fm(x.net); const dd = $('#brdisc'); if (dd) dd.textContent = '−' + fm(x.disc); const b = $('#confirm'); if (b) b.disabled = !x.ok || S.saving; },
+  brrq2: (v, el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; brMap(x)[Number(el.dataset.n)].qty = v; brInUpd(); },
+  brrs: (v) => { S.bo.brrs = v; drawBrrRes(); },
+  brrn: (v, el) => { const x = S.bo.brr[Number(el.dataset.n)]; if (x) x.qty = v; brrUpd(); },
+  brrw: (v, el) => { const x = S.bo.brr[Number(el.dataset.n)]; if (x) x.reason = v; },
   ntemail: (v) => { S.bo.nt.edit.email = v; },
   nttoken: (v) => { S.bo.nt.tokenEdit = v; S.bo.nt.tokenDel = false; },
   txf: (v, el) => { const t = S.bo.txs.doc; t[el.dataset.n] = v; txRefresh(); },
@@ -6672,6 +6987,9 @@ function updRc(i) {
   if (t) t.textContent = fm(S.bo.rc.items.reduce((a, x) => a + nm(x.qty) * nm(x.cost), 0));
 }
 const CHG = {
+  brck: (el) => { const id = el.dataset.id; (S.brChk[id] = S.brChk[id] || {})[Number(el.dataset.n)] = el.checked; brCkUpd(id); },
+  brpick: (el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; const k = Number(el.dataset.n), m = brMap(x)[k], src = x.items[k]; m.create = el.value === '__new'; m.key = m.create ? '' : el.value; m.by = ''; m.touched = true; if (m.create && !m.cat) { const cats = (S.bo.pcats || []).map((c) => (typeof c === 'string' ? c : c.name)); m.cat = cats.indexOf(src.cat) >= 0 ? src.cat : ''; } drawBoStock(); },
+  brcat: (el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; brMap(x)[Number(el.dataset.n)].cat = el.value; },
   qzprinter: (el) => { LS.set('qzPrinter', el.value); toast(el.value ? 'ใช้เครื่องพิมพ์ ' + el.value : 'ยกเลิกเครื่องพิมพ์'); qzRefreshCard(); },
   qzuse: (el) => { LS.set('qzUse', !!el.checked); qzRefreshCard(); drawPmode(); },
   qzping: (el) => { LS.set('qzPing', !!el.checked); toast(el.checked ? 'เปิดการทักเครื่องพิมพ์แล้ว' : 'ปิดการทักเครื่องพิมพ์แล้ว'); },
