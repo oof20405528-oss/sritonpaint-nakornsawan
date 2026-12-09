@@ -551,6 +551,7 @@ body.pedit #modal{z-index:70}body.pedit #toast{z-index:75}
 .bqth img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.bqth.fade img{opacity:.4;filter:grayscale(.4)}
 .bqth i{position:relative;font-style:normal;font-size:12px;font-weight:700}.bqth i.ok{position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:10px}.bqth i.er{color:var(--bad);background:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .pmth{width:44px;height:44px}
+.bqpth{position:relative;width:30px;height:30px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#fff;display:grid;place-items:center;margin:-4px 0 -4px -6px}.bqpth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.bqpth .bqspin{position:relative;width:14px;height:14px}
 .bqspin.b{border-color:#c9dafc;border-top-color:#1d4ed8;width:16px;height:16px;display:block}
 [data-a="bopage"][data-q]::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#3b82f6;margin-left:8px;vertical-align:middle}
 [data-a="bopage"][data-q="err"]::after{background:#ef4444}
@@ -1209,7 +1210,7 @@ function dataChanged(ver) { clearCache(); if (ver) D.ver = ver; else call('getVe
 /** เช็กว่ามีคนแก้ข้อมูลจากแท็บ/เครื่องอื่นไหม ถ้ามี โหลดใหม่ให้เอง */
 let verBusy = false;
 function checkVer(now) {
-  if (window.POS_NO_AUTOREFRESH || verBusy || !D.ver || (!now && document.hidden)) return;
+  if (window.POS_NO_AUTOREFRESH || verBusy || !D.ver || (!now && document.hidden && !imgWorkerOn())) return; // คอมที่ตัดรูป: เช็กต่อแม้ซ่อนหน้าไว้ เพื่อรับรูปจากมือถือ
   verBusy = true;
   call('getVer').then((v) => {
     verBusy = false;
@@ -4143,7 +4144,7 @@ function imgStText(q) {
   if (q.st === 'อัปโหลด') return 'กำลังอัปโหลดรูป…';
   if (q.st === 'อัปโหลดไม่สำเร็จ') return 'อัปโหลดไม่สำเร็จ · กดลองใหม่ที่คิวบันทึก';
   if (q.st === 'รอตัด') return imgWorkerOn() ? 'กำลังเริ่มตัดพื้นหลัง…' : 'รอคอมตัดพื้นหลัง · เปิดหน้าร้านหรือหลังบ้านบนคอมไว้';
-  if (q.st === 'กำลังตัด') return IW.cur && IW.cur.id === q.id ? IW.cur.msg + '…' : 'คอมกำลังตัดพื้นหลัง…';
+  if (q.st === 'กำลังตัด') return IW.cur && IW.cur.id === q.id ? 'เครื่องนี้' + IW.cur.msg + '… ' + Math.round((Date.now() - IW.cur.t0) / 1000) + ' วิ' : 'คอมกำลังตัดพื้นหลัง…';
   if (q.st === 'ตัดไม่สำเร็จ') return 'ตัดพื้นหลังไม่สำเร็จ' + (q.msg ? ': ' + q.msg : '') + ' · รูปเดิมยังอยู่';
   if (q.st === 'ใช้รูปเดิม') return 'ใช้รูปเดิมแล้ว';
   return q.st === 'ตรวจ' ? 'ตัดเสร็จแล้ว แต่ระบบไม่แน่ใจ ลองดูรูปอีกที · ไม่พอใจกด "ปรับเอง"' : 'ตัดพื้นหลังเสร็จแล้ว ✓ · ไม่พอใจกด "ปรับเอง"';
@@ -4214,12 +4215,13 @@ async function imgWorkLoop() {
     for (let n = 0; n < 40; n++) {
       const j = await call('imgJobNext', A, devTok());
       if (!j) break;
-      IW.cur = { id: j.id, key: j.key, name: j.name, msg: 'กำลังตัดพื้นหลัง' }; bgShow(); pimgRedraw();
+      IW.cur = { id: j.id, key: j.key, name: j.name, msg: 'กำลังตัดพื้นหลัง', t0: Date.now(), th: ((D.imgq || []).find((x) => x.id === j.id) || {}).th || '' }; bgShow(); pimgRedraw();
       IMGS.style = j.style; IMGS.bgs = j.bgs || []; IMGS.shop = j.shop || '';
       try {
         const res = await (window.POS_IMG_PROC || processImg)(j.src, (m) => { if (IW.cur) { IW.cur.msg = m; bgShow(); } });
         if (IW.cur) { IW.cur.msg = 'กำลังอัปโหลดรูปใหม่'; bgShow(); }
         await call('imgJobDone', A, j.id, res);
+        IW.okN = (IW.okN || 0) + 1; IW.okT = Date.now();
       } catch (e) {
         const msg = (e && e.message) || String(e);
         await call('imgJobFail', A, j.id, msg).catch(() => {});
@@ -4229,13 +4231,18 @@ async function imgWorkLoop() {
     }
   } catch (e) { if (/สิทธิ์ตัดรูป/.test((e && e.message) || '')) LS.set('imgw', null); IW.offUntil = Date.now() + 60 * 1000; }
   IW.busy = false; IW.cur = null; bgShow(); loadInit(true);
+  if (IW.okN) { toast('✓ ตัดพื้นหลังเสร็จ ' + IW.okN + ' รูป · เปลี่ยนรูปสินค้าแล้ว'); setTimeout(() => { if (!IW.busy) { IW.okN = 0; bgShow(); } }, 6000); }
 }
+// ระหว่างตัดรูป: นับวินาทีบนป้าย ให้เห็นว่ายังทำงานอยู่
+setInterval(() => { if (IW.cur && !BGQ.open) bgShow(); }, 1000);
 setInterval(() => { if (D.imgq && D.imgq.length) imgKick(); }, 30000);
 /** ข้อมูลคิวรูปใหม่จากเซิร์ฟเวอร์: อัปเดตหน้าสินค้า (ไม่วาดทับฟอร์มที่กำลังพิมพ์) */
 function imgqApply(list) {
   const sig = JSON.stringify(list.map((x) => [x.id, x.st, x.done])); const prev = D.imgq; D.imgq = list;
   if (sig === IW.sig) return; IW.sig = sig;
   const doneNow = list.filter((x) => x.done && !(prev || []).some((y) => y.id === x.id && y.done));
+  const newJobs = prev ? list.filter((x) => !x.done && x.st === 'รอตัด' && !S.imgTh[x.id] && !prev.some((y) => y.id === x.id)) : [];
+  if (newJobs.length && imgWorkerOn()) setTimeout(() => toast('📱 มีรูปสินค้าส่งมา ' + newJobs.length + ' รูป · คอมกำลังตัดพื้นหลังให้'), 0);
   setTimeout(() => {
     bgShow(); imgKick();
     if (S.view !== 'bo' || S.bo.page !== 'สินค้าและราคา' || !$('#bomain')) return;
@@ -4392,8 +4399,9 @@ function bgShow() {
       '<span style="flex:1"></span>' + (nE0 > 1 ? '<button class="btn2" data-a="bgretry" data-n="all">ลองใหม่ทั้งหมด</button>' : '') + (nO && !run && !nW ? '<button class="btn2" data-a="bqclear">ล้างที่เสร็จ</button>' : '') + '</div></div>';
   } else if (nE) h += '<button class="bqpill err" data-a="bqopen">! ' + (nE0 ? 'บันทึกไม่สำเร็จ ' + nE + ' รายการ' : 'ตัดรูปไม่สำเร็จ ' + nE + ' รูป') + ' · กดดู</button>';
   else if (run) h += '<button class="bqpill run" data-a="bqopen"><span class="bqspin"></span>กำลังบันทึก ' + esc(run.label) + (nW ? '<span class="bqn">รออีก ' + nW + '</span>' : '') + '</button>';
-  else if (iPend.length) h += '<button class="bqpill run" data-a="bqopen">' + (IW.cur || iPend.some((x) => x.st !== 'รอตัด') ? '<span class="bqspin"></span>' : '🖼 ') + (IW.cur ? 'กำลังตัดรูป ' + esc(IW.cur.name) : iPend.some((x) => x.st === 'อัปโหลด') ? 'กำลังอัปโหลดรูป' : iPend.every((x) => x.st === 'รอตัด') && !imgWorkerOn() ? 'รอคอมตัดรูป' : 'รูปสินค้า เสร็จ ' + iDone + '/' + IQ.length) + '<span class="bqn">' + (iPend.length > 1 || !IW.cur ? 'เหลือ ' + iPend.length : 'เสร็จ ' + iDone + '/' + IQ.length) + '</span></button>';
+  else if (iPend.length) h += '<button class="bqpill run" data-a="bqopen">' + (IW.cur && IW.cur.th ? '<span class="bqpth"><img alt="" src="' + esc(S.imgTh[IW.cur.id] || IW.cur.th) + '"><i class="bqspin"></i></span>' : IW.cur || iPend.some((x) => x.st !== 'รอตัด') ? '<span class="bqspin"></span>' : '🖼 ') + (IW.cur ? 'กำลังตัดรูป ' + esc(IW.cur.name) + ' · ' + Math.round((Date.now() - IW.cur.t0) / 1000) + ' วิ' : iPend.some((x) => x.st === 'อัปโหลด') ? 'กำลังอัปโหลดรูป' : iPend.every((x) => x.st === 'รอตัด') && !imgWorkerOn() ? 'รอคอมตัดรูป' : 'รูปสินค้า เสร็จ ' + iDone + '/' + IQ.length) + '<span class="bqn">' + (iPend.length > 1 || !IW.cur ? 'เหลือ ' + iPend.length : 'เสร็จ ' + iDone + '/' + IQ.length) + '</span></button>';
   else if (BGQ.ok && Date.now() - BGQ.ok.t < 2500) h += '<button class="bqpill ok" data-a="bqopen">✓ บันทึก' + esc(BGQ.ok.label) + 'แล้ว</button>';
+  else if (IW.okN && Date.now() - IW.okT < 6000) h += '<button class="bqpill ok" data-a="bqopen">✓ ตัดรูปเสร็จ ' + IW.okN + ' รูป · กดดู</button>';
   el.innerHTML = h; el.hidden = !h;
   // จุดบนเมนูหลังบ้าน: หน้าที่ยังมีรายการรอบันทึก/ไม่สำเร็จ
   const pg = {}; L.forEach((j) => { if (j.st !== 'ok') pg[j.page] = j.st === 'err' ? 'err' : (pg[j.page] || 'run'); });
@@ -5586,7 +5594,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-09e'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-09f'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
