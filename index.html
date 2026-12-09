@@ -5053,7 +5053,7 @@ function drawBoCusts() {
   const cshown = list.slice((B.cpg - 1) * B.cpsz, B.cpg * B.cpsz);
   const ptc = ptOn() || B.custs.some((c) => c.pts), sumP = list.reduce((a, x) => a + x.a[0], 0), buyers = list.filter((x) => x.a[0] > 0).length;
   const owe = B.custs.reduce((a, c) => a + c.owe, 0);
-  BM('<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">ลูกค้า / อู่ / ลูกหนี้</h2><span class="mute">' + B.custs.length + ' ราย · ค้างรับรวม ' + fm(owe) + '</span><button class="btn2" data-a="cimpopen">นำเข้าจาก Loyverse (CSV)</button><button class="btn" data-a="cnew">+ เพิ่มลูกค้า</button></div>' + utabChips() +
+  BM('<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">ลูกค้า / อู่ / ลูกหนี้</h2><span class="mute">' + B.custs.length + ' ราย · ค้างรับรวม ' + fm(owe) + '</span><button class="btn2" data-a="cimpopen">นำเข้าลูกค้า (CSV / JSON)</button><button class="btn" data-a="cnew">+ เพิ่มลูกค้า</button></div>' + utabChips() +
     '<div style="display:flex;flex-wrap:wrap;gap:8px"><input class="inp" style="flex:1 1 220px;width:auto" data-i="uq" placeholder="ค้นชื่อ เบอร์โทร หรือทะเบียน" aria-label="ค้นหาลูกค้า" value="' + esc(B.uq || '') + '"><div class="chips">' + ['ทั้งหมด', 'อู่', 'ทั่วไป'].concat(B.custs.some((c) => c.type === 'สาขา') ? ['สาขา'] : []).map((t) => '<button class="chip' + (t === ft ? ' on' : '') + '" data-a="ut" data-n="' + t + '">' + t + '</button>').join('') + '</div></div>' +
     '<div class="cfilt"><b>ยอดซื้อ</b><select class="inp" data-c="cyear" aria-label="ปี"><option value="all"' + (cy === 'all' ? ' selected' : '') + '>ทั้งหมดตั้งแต่เริ่ม</option>' + Object.keys(years).sort().reverse().map((y) => '<option value="' + y + '"' + (y === cy ? ' selected' : '') + '>ปี ' + (Number(y) + 543) + '</option>').join('') + '</select>' +
     (cy === 'all' ? '' : '<select class="inp" data-c="cmon" aria-label="เดือน"><option value="">ทั้งปี</option>' + TH_MON.map((t, i) => { const v = String(i + 1).padStart(2, '0'); return '<option value="' + v + '"' + (v === cm ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
@@ -5132,6 +5132,14 @@ function payForm() {
 
 /* --- นำเข้าลูกค้าจาก Loyverse --- */
 function lvCustomers(text, garageAuto) {
+  /* ไฟล์ .json ที่เตรียมไว้ (kind: srt-customers) ใช้รายการในไฟล์ตรงๆ */
+  const t0 = String(text).replace(/^\uFEFF/, '').trim();
+  if (t0[0] === '{') {
+    let j = null; try { j = JSON.parse(t0); } catch (e) {}
+    if (!j || j.kind !== 'srt-customers' || !Array.isArray(j.list)) throw new Error('ไฟล์ .json นี้ไม่ใช่ไฟล์ลูกค้า');
+    const list = j.list.filter((c) => c && String(c.name || '').trim()).map((c) => Object.assign({}, c, { type: c.type === 'อู่' ? 'อู่' : 'ทั่วไป' }));
+    return { list: list, stat: { total: list.length, garages: list.filter((c) => c.type === 'อู่').length, tax: list.filter((c) => c.tax).length, pts: list.filter((c) => nm(c.pts)).length } };
+  }
   const rows = parseCSV(String(text).replace(/^﻿/, ''));
   const H = (rows.shift() || []).map((x) => x.trim());
   const col = (names) => H.findIndex((x) => names.indexOf(x) >= 0);
@@ -5152,14 +5160,14 @@ function lvCustomers(text, garageAuto) {
     if (type === 'อู่') garages++;
     const pts = I.pts < 0 || g(r, I.pts) === '' ? '' : nm(g(r, I.pts));
     if (pts) withPts++;
-    out.push({ id: g(r, I.id), name: name, type: type, phone: isTax ? '' : digits, plate: '', note: note, pts: pts, card: g(r, I.card),
+    out.push({ id: g(r, I.id), name: name, type: type, phone: isTax ? '' : digits, plate: '', note: note, pts: pts, card: g(r, I.card).replace(/\D/g, '') === taxId && taxId ? '' : g(r, I.card),
       email: g(r, I.email), addr: g(r, I.addr), city: g(r, I.city), prov: g(r, I.prov), zip: g(r, I.zip), country: I.country >= 0 ? g(r, I.country) : '', tax: taxId });
   });
   return { list: out, stat: { total: out.length, garages: garages, tax: tax, pts: withPts } };
 }
 function cimpOpen() {
-  openModal('<h2>นำเข้าลูกค้าจาก Loyverse</h2><div class="mute">ใน Loyverse Back Office → ลูกค้า → ส่งออก แล้วเลือกไฟล์ที่นี่ ลูกค้าที่รหัสตรงกับที่มีอยู่จะถูกอัปเดต ที่เหลือเพิ่มใหม่</div>' +
-    '<input type="file" id="cimpfile" accept=".csv,text/csv" class="inp" style="padding:8px">' +
+  openModal('<h2>นำเข้าลูกค้า</h2><div class="mute">ไฟล์ .json ที่เตรียมไว้ หรือไฟล์ .csv จาก Loyverse (Back Office → ลูกค้า → ส่งออก) ลูกค้าที่รหัสตรงกับที่มีอยู่จะถูกอัปเดต ที่เหลือเพิ่มใหม่</div>' +
+    '<input type="file" id="cimpfile" accept=".csv,text/csv,.json,application/json" class="inp" style="padding:8px">' +
     '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cimpg" checked style="width:20px;height:20px"> ชื่อที่ขึ้นต้นด้วย "อู่" ให้เป็นประเภทอู่ (ได้ราคาส่ง และขายเครดิตได้)</label>' +
     '<div id="cimpsum"></div>' +
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" id="cimpgo" data-a="cimpgo" disabled>นำเข้า</button></div>');
@@ -5168,7 +5176,7 @@ function cimpOpen() {
     try {
       const r = lvCustomers(S.bo.cimpText, $('#cimpg').checked);
       S.bo.cimp = r;
-      $('#cimpsum').innerHTML = '<div class="flash" style="font-weight:400;color:var(--ink);background:var(--soft)">พบลูกค้า <b>' + r.stat.total + '</b> ราย · เป็นอู่ ' + r.stat.garages + ' ราย · มีเลขผู้เสียภาษี ' + r.stat.tax + ' ราย (เก็บไว้ในหมายเหตุ) · มีแต้มสะสม ' + r.stat.pts + ' ราย (ยกแต้มมาด้วย)</div>';
+      $('#cimpsum').innerHTML = '<div class="flash" style="font-weight:400;color:var(--ink);background:var(--soft)">พบลูกค้า <b>' + r.stat.total + '</b> ราย · เป็นอู่ ' + r.stat.garages + ' ราย · มีเลขผู้เสียภาษี ' + r.stat.tax + ' ราย · มีแต้มสะสม ' + r.stat.pts + ' ราย (ยกแต้มมาด้วย)</div>';
       $('#cimpgo').disabled = !r.stat.total;
     } catch (e) { S.bo.cimp = null; $('#cimpsum').innerHTML = '<div class="warnbox">' + esc(e.message) + '</div>'; $('#cimpgo').disabled = true; }
   };
@@ -5389,7 +5397,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-09c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-09d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
