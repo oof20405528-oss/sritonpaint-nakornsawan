@@ -5389,7 +5389,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-09b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-09c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -5862,8 +5862,24 @@ function dataCard() {
     '</section>' +
     '<section class="card setcard" style="border-color:#f3b4b4"><h3 style="color:var(--bad)">⚠ ลบบิลทั้งหมด</h3>' +
     '<div class="mute" style="font-size:13px;line-height:1.7">ลบบิลขาย รายการขาย และการรับชำระ <b>ทั้งหมด</b> ออกจากระบบ (เช่น ล้างข้อมูลทดลองก่อนเริ่มใช้จริง) · ยอดค้างชำระของลูกค้าจะหายไปด้วย · สินค้า สต็อก ลูกค้า ไม่ถูกลบ · ต้องยืนยัน 2 ครั้ง</div>' +
-    '<button class="btn" style="align-self:flex-start;background:var(--bad)" data-a="wipe1">ลบบิลทั้งหมด…</button></section>';
+    '<button class="btn" style="align-self:flex-start;background:var(--bad)" data-a="wipe1">ลบบิลทั้งหมด…</button></section>' +
+    '<section class="card setcard" style="border-color:var(--bad);border-width:2px"><h3 style="color:var(--bad)">⛔ คืนค่าโรงงาน</h3>' +
+    '<div class="mute" style="font-size:13px;line-height:1.7">ลบ<b>ทุกอย่าง</b>ในระบบ เริ่มต้นใหม่เหมือนเพิ่งติดตั้ง: สินค้า หมวด สต็อก ลูกค้า บิล ลูกหนี้ แต้ม รับสินค้าเข้า ลิ้นชัก/กะ ใบกำกับภาษี โปรโมชั่น ส่งของระหว่างสาขา · รหัสเจ้าของร้านใช้ตัวเดิม · ต้องยืนยัน 3 ครั้ง</div>' +
+    '<button class="btn" style="align-self:flex-start;background:var(--bad)" data-a="fr1">คืนค่าโรงงาน…</button></section>';
 }
+/* คืนค่าโรงงาน: ยืนยัน 3 ครั้ง (ดูสิ่งที่จะหาย → ยืนยันอีกครั้ง → พิมพ์คำว่า คืนค่าโรงงาน) */
+function frModal1() {
+  const F = S.bo.fr, w = F.info;
+  const ck = (k, t) => '<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-a="frck" data-n="' + k + '"' + (F[k] ? ' checked' : '') + ' style="margin-top:4px"><span>' + t + '</span></label>';
+  openModal('<h2 style="color:var(--bad)">คืนค่าโรงงาน · ยืนยันครั้งที่ 1 / 3</h2>' +
+    '<div>ข้อมูลเหล่านี้จะ<b>หายทั้งหมด</b></div><div style="padding:10px 12px;border-radius:10px;background:#fdecec;line-height:1.8">สินค้า <b>' + fq(w.prods) + '</b> รายการ · หมวด <b>' + fq(w.cats) + '</b><br>ลูกค้า <b>' + fq(w.custs) + '</b> ราย · บิล <b>' + fq(w.bills) + '</b> ใบ · รับสินค้าเข้า <b>' + fq(w.recv) + '</b> รายการ<br>รวมถึงสต็อก ลูกหนี้ แต้ม ลิ้นชัก/กะ ใบกำกับภาษี โปรโมชั่น ส่งของระหว่างสาขา และสีที่ร้านเพิ่ม</div>' +
+    ck('settings', 'ล้างการตั้งค่าร้านด้วย <span class="mute">(ชื่อร้าน ที่อยู่ พนักงาน เครื่องพิมพ์ คีย์ AI แจ้งเตือน LINE) · รหัสเจ้าของร้านใช้ตัวเดิม</span>') +
+    ck('backup', 'สำเนาทั้งไฟล์ไว้ใน Google Drive ก่อน <span class="mute">(แนะนำ · ถ้าลบผิดยังเปิดดูของเดิมได้)</span>') +
+    (w.other && w.other.length ? '<div class="mute" style="font-size:13px">แท็บที่คุณสร้างเองในไฟล์ (' + esc(w.other.join(', ')) + ') ไม่ถูกลบ</div>' : '') +
+    '<div class="mute" style="font-size:13px">เครื่องอื่นที่เปิดระบบค้างไว้ ให้ปิดแล้วเปิดใหม่หลังคืนค่า</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1;background:var(--bad)" data-a="fr2">ต่อไป</button></div>');
+}
+
 function rcPreview() {
   const st = Object.assign({}, D.settings, S.bo.setv || {});
   const now = new Date(), p2 = (n) => String(n).padStart(2, '0');
@@ -6849,6 +6865,35 @@ const ACT = {
       wipeModal1();
     }).catch(boFail);
   },
+  fr1: () => {
+    call('boFactoryInfo', S.pin).then((w) => { S.bo.fr = { info: w, backup: true, settings: true }; frModal1(); }).catch(boFail);
+  },
+  frck: (d) => { const F = S.bo.fr; F[d.n] = !F[d.n]; frModal1(); },
+  fr2: () => {
+    const F = S.bo.fr;
+    openModal('<h2 style="color:var(--bad)">คืนค่าโรงงาน · ยืนยันครั้งที่ 2 / 3</h2><div style="font-size:17px;line-height:1.7">แน่ใจจริงๆ ใช่ไหม? ระบบจะกลับไปเป็น<b>ระบบเปล่า</b> สินค้า ลูกค้า และบิลทั้งหมดจะหาย<b>ย้อนกลับในระบบไม่ได้</b>' +
+      (F.backup ? '<br><span class="mute" style="font-size:14px">(มีสำเนาทั้งไฟล์เก็บไว้ใน Google Drive)</span>' : '<br><b style="color:var(--bad)">และไม่มีสำเนาสำรอง</b>') + '</div>' +
+      '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ไม่ใช่ ยกเลิก</button><button class="btn" style="flex:1;background:var(--bad)" data-a="fr3">ใช่ แน่ใจ</button></div>');
+  },
+  fr3: () => {
+    openModal('<h2 style="color:var(--bad)">คืนค่าโรงงาน · ยืนยันครั้งที่ 3 / 3</h2>' +
+      '<label class="lab">พิมพ์คำว่า <b>คืนค่าโรงงาน</b> เพื่อยืนยันครั้งสุดท้าย<input class="inp" id="frtxt" autocomplete="off" placeholder="คืนค่าโรงงาน"></label>' +
+      '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1;background:var(--bad)" data-a="frgo">ลบทุกอย่าง เริ่มใหม่</button></div>');
+    setTimeout(() => { const i = $('#frtxt'); if (i) i.focus(); }, 50);
+  },
+  frgo: (d, el) => {
+    const F = S.bo.fr, txt = (($('#frtxt') || {}).value || '').trim();
+    if (txt !== 'คืนค่าโรงงาน') { toast('พิมพ์คำว่า "คืนค่าโรงงาน" ให้ถูกต้องก่อน', true); return; }
+    if (el) { el.disabled = true; el.textContent = 'กำลังลบ… (อาจใช้เวลา 1–2 นาที)'; }
+    call('boFactoryReset', S.pin, { backup: F.backup, settings: F.settings }, txt).then((r) => {
+      try { Object.keys(localStorage).forEach((k) => { if (k.indexOf(LSP) === 0 && /pendSales|initSnap|wdLocal|wdSnap|daySnap|qzHeld|brMin|brGo|billSeq/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      S.bo.fr = null;
+      openModal('<h2 style="color:var(--ok)">คืนค่าโรงงานเรียบร้อย</h2><div>ล้างข้อมูลแล้ว ' + fq(r.rows) + ' แถว' + (r.settings ? ' · การตั้งค่ากลับเป็นค่าเริ่มต้น' : '') + '</div>' +
+        (r.url ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(r.url) + '">📂 เปิดไฟล์สำเนาก่อนลบ (Google Drive)</a>' : '') +
+        '<button class="btn" data-a="frdone">เริ่มใช้งานใหม่</button>');
+    }).catch((e) => { if (el) { el.disabled = false; el.textContent = 'ลบทุกอย่าง เริ่มใหม่'; } fail(e); });
+  },
+  frdone: () => { closeModal(); location.reload(); },
   wipeck: (d) => { const W = S.bo.wipe; W[d.n] = !W[d.n]; wipeModal1(); },
   wipe2: () => {
     const W = S.bo.wipe;
