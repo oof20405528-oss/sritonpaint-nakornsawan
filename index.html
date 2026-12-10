@@ -1048,7 +1048,7 @@ body.vsell header,body.vwd header{right:var(--billw)}
 #cart .lsum:hover{background:#f6f4ee!important}
 #cart .lsn{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cart .lsa{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
-#cart .lsq{grid-column:1/-1;font-size:13px;color:var(--mute)}
+#cart .lsq{grid-column:1/-1;font-size:13px;color:var(--mute)}#cart .lsd{grid-column:1/-1;font-size:13.5px;color:#9a3412;font-weight:600;overflow-wrap:anywhere}
 #cart .lsnote{grid-column:1/-1;font-size:13px;color:#9a3412;margin-top:2px;white-space:pre-wrap;word-break:break-word}
 #cart .lsnote::before{content:'💬 '}
 #cart .tot,#cart .cust{display:none}
@@ -2148,7 +2148,7 @@ function drawMix() {
   const cfg = catMix(S.cat);
   const PN = mixPanels(S.cat);
   if (PN.length > 1) {
-    const o = mixOpenOf(S.cat), T = { mix: ['สีผสม', 'เลือกประเภทสี + ขนาด'], num: ['สีขึ้นเบอร์', 'คิดตามดาว × ลิตร'], own: ['ผสมจากสินค้าในร้าน', 'เลือกสินค้าที่ใช้ผสม · เบิกให้เอง'] };
+    const o = mixOpenOf(S.cat), T = { mix: ['สีผสม', 'เลือกประเภทสี + ขนาด'], num: ['สีขึ้นเบอร์', 'เลือกดาว + ขนาด'], own: ['ผสมจากสินค้าในร้าน', 'เลือกสินค้าที่ใช้ผสม · เบิกให้เอง'] };
     const hd = (k) => '<button class="mixacc' + (o === k ? ' on' : '') + '" data-a="mixopen" data-n="' + k + '" aria-expanded="' + (o === k) + '"><span>' + (o === k ? '▾' : '▸') + '</span><b>' + T[k][0] + '</b><small>' + T[k][1] + '</small></button>';
     if (o === 'own') drawOwnMix(catOwn(S.cat)); else if (cfg) drawMixCfg(cfg); else $('#grid').innerHTML = '';
     const g = $('#grid'), body = o ? g.innerHTML : '';
@@ -2307,7 +2307,6 @@ function drawMixCfg(cfg) {
   if (M.pb == null || !cfg.brands[M.pb]) M.pb = cfg.brands.length === 1 ? 0 : null;
   if (M.ty == null || !cfg.types[M.ty]) M.ty = cfg.types.length === 1 ? 0 : null;
   if (M.sz != null && M.sz !== 'c' && !cfg.sizes[M.sz]) M.sz = null;
-  if (cfg.star) M.sz = 'c';
   if (!M.priceEdited) M.price = String(mixCfgPrice(cfg));
   const c = cust();
   const b = cfg.brands[M.pb];
@@ -2319,11 +2318,10 @@ function drawMixCfg(cfg) {
     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + (c ? '<div class="mute" style="flex:1">ลูกค้า: ' + esc(c.name) + (c.plate ? ' · ทะเบียน ' + esc(c.plate) : '') + '</div>' : '<span style="flex:1"></span>') + '<button class="btn2" data-a="mixfix">🎨 แก้สี (ผสมไปแล้วมาแก้)</button></div>' +
     step(1, 'ยี่ห้อสี', '<div class="mchips">' + cfg.brands.map((x, i) => '<button class="chipb' + (i === M.pb ? ' on' : '') + '" data-a="mixpb" data-n="' + i + '">' + esc(x.n) + '</button>').join('') + '</div>', M.pb != null) +
     step(2, 'ยี่ห้อรถ / รหัสสี', mixColorHtml(), colorOk, ' <span class="mute" style="font-weight:400;font-size:13px">(ไม่บังคับ)</span>') +
-    step(3, cfg.star ? 'ดาว' : 'ประเภทสี', '<div class="mchips">' + cfg.types.map((x, i) => '<button class="chipb' + (i === M.ty ? ' on' : '') + '" data-a="mixty" data-n="' + i + '">' + (cfg.star && i ? '⭐ ' : '') + esc(x) + (cfg.star && b ? '<small>' + (nm((b.p[i] || [])[0]) > 0 ? fm((b.p[i] || [])[0]) + '/ลิตร' : 'ใส่ราคาเอง') + '</small>' : '') + '</button>').join('') + '</div>', M.ty != null) +
-    (cfg.star ? step(4, 'ปริมาตร (ลิตร)', '<label class="lab" style="width:220px">จำนวนลิตร<input class="inp mono" data-i="mixszc" inputmode="decimal" value="' + esc(M.szc || '') + '" placeholder="เช่น 0.75" style="font-size:20px"></label><div class="mute" style="font-size:13px">ราคา = ราคาดาวต่อลิตร × จำนวนลิตร</div>', nm(M.szc) > 0) :
+    step(3, cfg.star ? 'ดาว' : 'ประเภทสี', '<div class="mchips">' + cfg.types.map((x, i) => '<button class="chipb' + (i === M.ty ? ' on' : '') + '" data-a="mixty" data-n="' + i + '">' + (cfg.star && i ? '⭐ ' : '') + esc(x) + (cfg.star ? '<small>' + (i ? '*'.repeat(i) : '&nbsp;') + '</small>' : '') + '</button>').join('') + '</div>', M.ty != null) +
     step(4, 'ขนาด', '<div class="mchips">' + cfg.sizes.map((z, i) => '<button class="chipb' + (i === M.sz ? ' on' : '') + '" data-a="mixsz" data-n="' + i + '">' + sizeLab(z, i) + '</button>').join('') +
       '<button class="chipb' + (M.sz === 'c' ? ' on' : '') + '" data-a="mixsz" data-n="c">ขนาดอื่น<small>ใส่ลิตรเอง</small></button></div>' +
-      (M.sz === 'c' ? '<label class="lab" style="width:200px">จำนวนลิตร<input class="inp mono" data-i="mixszc" inputmode="decimal" value="' + esc(M.szc || '') + '" placeholder="เช่น 0.75" autofocus></label>' : ''), M.sz != null && (M.sz !== 'c' || nm(M.szc) > 0))) +
+      (M.sz === 'c' ? '<label class="lab" style="width:200px">จำนวนลิตร<input class="inp mono" data-i="mixszc" inputmode="decimal" value="' + esc(M.szc || '') + '" placeholder="เช่น 0.75" autofocus></label>' : ''), M.sz != null && (M.sz !== 'c' || nm(M.szc) > 0)) +
     mixAddonStep() +
     '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="lab" style="flex:1 1 220px">หมายเหตุ (ไม่บังคับ)<input class="inp" data-i="mixnote" value="' + esc(M.note) + '" placeholder="เช่น เทียบสีฝาถังน้ำมัน"></label>' +
     '<label class="lab" style="width:160px">ราคา (บาท)<input class="inp mono" id="mixprice" data-i="mixprice" inputmode="decimal" value="' + esc(M.price) + '" placeholder="ใส่ราคา" style="font-size:20px"></label>' +
@@ -2345,8 +2343,8 @@ function mixAddCfg(cfg) {
   const base = nm(M.price);
   if (!(base > 0)) { toast('ใส่ราคาสีผสมก่อน', true); const el = $('#mixprice'); if (el) el.focus(); return; }
   const lit = fq(z.x) + ' ลิตร', adds = (M.adds || []).map((x) => ({ g: x.g, n: x.n, c: addCnt(x) })), price = r2(base + mixAddSum());
-  S.cart.push({ type: 'mix', id: Date.now(), name: (cfg.star ? 'สีขึ้นเบอร์ ' : 'สีผสม ') + b.n + (code || name ? ' ' + (code || name) : ''), price: price, qty: 1, cat: S.cat, addons: adds,
-    detail: [code && name ? name : '', car, cfg.star ? starTxt(cfg.types[M.ty]) : cfg.types[M.ty], z.n && z.n !== lit ? z.n + ' (' + lit + ')' : lit, adds.length ? '+ ' + addTxt(adds) : '', M.note.trim()].filter(Boolean).join(' · ') });
+  S.cart.push({ type: 'mix', id: Date.now(), name: (cfg.star ? 'สีขึ้นเบอร์ ' : 'สีผสม ') + b.n + (code || name ? ' ' + (code || name) : '') + (cfg.star && M.ty ? starTxt(cfg.types[M.ty]) : ''), price: price, qty: 1, cat: S.cat, addons: adds,
+    detail: [code && name ? name : '', car, cfg.star ? (M.ty ? '' : 'ไม่มีดาว') : cfg.types[M.ty], z.n || lit, adds.length ? '+ ' + addTxt(adds) : '', M.note.trim()].filter(Boolean).join(' · ') });
   Object.assign(M, { pick: null, code: '', name: '', q: '', manual: false, priceEdited: false, note: '', sz: null, szc: '', price: '', adds: [] });
   toast(cfg.star ? 'เพิ่มสีขึ้นเบอร์ลงบิลแล้ว' : 'เพิ่มสีผสมลงบิลแล้ว');
   drawGrid(); drawCart();
@@ -2405,7 +2403,7 @@ function drawCart() {
     const adtxt = (l.addons || []).length ? '+ ' + addTxt(l.addons) : '';
     const sub = l.type === 'p' ? (l.p ? esc([adtxt, sp ? sp.u : su ? fq(su.x) + ' ' + l.p.sub.base : sv ? '' : isUnits(l.p) ? l.p.sub.base : l.p.unit, l.note].filter(Boolean).join(' · ')) + (l.price > 0 ? ' @' + f2(l.price) : ' <b style="color:var(--bad)">ยังไม่มีราคา</b>') : '') : esc(l.detail) + ' · ' + f2(l.price);
     const qtx = sv ? fq(l.qty) : fq(l.qty) + (sp ? '' : su ? ' ' + su.n : '');
-    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span><span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.type === 'p' && l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
+    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span>' + (l.type !== 'p' && l.detail ? '<span class="lsd">' + esc(l.detail) + '</span>' : '') + '<span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.type === 'p' && l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
       '<div class="line"><div class="lnm"><div style="font-weight:600;font-size:16px">' + nameH + '</div><div class="mute" style="font-size:13px">' + sub + '</div></div>' +
       '<button class="qbtn" data-a="dec" data-n="' + i + '" aria-label="ลดจำนวน">−</button><input class="qin mono" data-i="qty" data-c="qty" data-n="' + i + '" inputmode="decimal" aria-label="จำนวน" value="' + fq(l.qty).replace(/,/g, '') + '"><button class="qbtn" data-a="inc" data-n="' + i + '" aria-label="เพิ่มจำนวน">+</button>' +
       '<span class="mono r lamt" id="la' + i + '">' + fm(l.price * l.qty) + '</span><button class="qbtn ldel" data-a="rmline" data-n="' + i + '" aria-label="ลบรายการนี้" title="ลบรายการนี้">' + ICON.del + '</button></div></div>';
@@ -4779,7 +4777,7 @@ function sadModal() {
 function subEditHtml(c, i, f, j) {
   const at = ' data-n="' + i + '" data-j="' + j + '"';
   if (isOwn(f)) { f.cats = f.cats || []; return '<div style="border:1px solid #e2e4e8;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff"><b>หมวดของสินค้าที่ให้เลือกมาผสม</b><div class="mute" style="font-size:13px">ไม่เลือกเลย = เลือกได้ทุกหมวด · เลือกไว้ = รายการสินค้าตอนขายจะสั้นลง หาง่ายขึ้น</div><div class="xopt">' + S.bo.cats.map((cc) => { const on = f.cats.includes(cc.name); return '<button class="' + (on ? 'on' : '') + '" data-a="sownc" data-g="' + esc(cc.name) + '"' + at + '>' + (on ? '✓ ' : '') + esc(cc.name) + '</button>'; }).join('') + '</div>' + subAddHtml(f, at) + '</div>'; }
-  if (isNum(f) || f.type === 'สีผสม') { if (isNum(f)) { f.types = NUM_TYPES.slice(); if (!(f.sizes.length === 1 && f.sizes[0].x === 1)) { const k1 = Math.max(0, f.sizes.findIndex((z) => z.x === 1)); (f.brands || []).forEach((b) => { b.p = (b.p || []).map((r) => [(r || [])[k1] == null ? '' : r[k1]]); }); f.sizes = [{ n: '1 ลิตร', x: 1 }]; } } return '<div style="border:1px solid #e2e4e8;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff">' + mixEditHtml(f, at, isNum(f)) + subAddHtml(f, at) + '</div>'; }
+  if (isNum(f) || f.type === 'สีผสม') { if (isNum(f)) f.types = NUM_TYPES.slice(); return '<div style="border:1px solid #e2e4e8;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff">' + mixEditHtml(f, at, isNum(f)) + subAddHtml(f, at) + '</div>'; }
   let h = '<div style="border:1px solid #e2e4e8;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff">' +
     '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="inp" style="width:160px" data-i="sf" data-f="name"' + at + ' value="' + esc(f.name) + '" placeholder="ชื่อหมวดย่อย เช่น 1/1" aria-label="ชื่อหมวดย่อย">' +
     '<select class="inp" style="width:140px" data-c="stype"' + at + ' aria-label="แบบ">' + ['ธรรมดา', 'แยกส่วน', 'แบ่งหน่วย', 'สีผสม'].map((t) => '<option' + (f.type === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' +
@@ -4822,11 +4820,11 @@ function mixEditHtml(f, at, star) {
   mixNorm(f);
   const del = (w, k, n) => n > 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="smxdel" data-w="' + w + '" data-k="' + k + '"' + at + ' aria-label="ลบ">×</button>' : '';
   const row = (lab, body) => '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-left:12px"><span style="width:96px;flex:0 0 96px">' + lab + '</span>' + body + '</div>';
-  return '<div class="mute" style="font-size:13px;padding-left:12px">' + (star ? 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี → ดาว → ใส่จำนวนลิตร แล้วคิดราคา = ราคาต่อลิตรของดาวนั้น × จำนวนลิตร' : 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี (จากไฟล์ colour) → ประเภทสี → ขนาด แล้วขึ้นราคาจากตารางด้านล่าง') + '</div>' +
+  return '<div class="mute" style="font-size:13px;padding-left:12px">' + (star ? 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี → ดาว → ขนาด แล้วขึ้นราคาจากตารางด้านล่าง · ในบิลจะขึ้นดาวเป็น * เช่น NH-797M** · 1/4 ลิตร' : 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี (จากไฟล์ colour) → ประเภทสี → ขนาด แล้วขึ้นราคาจากตารางด้านล่าง') + '</div>' +
     (star ? '' : row('ประเภทสี', f.types.map((t, k) => '<span style="display:inline-flex;gap:2px;align-items:center"><input class="inp" style="width:120px" data-c="smx" data-f="type" data-k="' + k + '"' + at + ' value="' + esc(t) + '" aria-label="ประเภทสี">' + del('type', k, f.types.length) + '</span>').join('') + '<button class="linkbtn" data-a="smxadd" data-w="type"' + at + '>+ เพิ่มประเภท</button>')) +
-    (star ? '' : row('ขนาด', f.sizes.map((z, k) => '<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px"><input class="inp" style="width:100px" data-c="smx" data-f="sizen" data-k="' + k + '"' + at + ' value="' + esc(z.n) + '" placeholder="ชื่อ เช่น 1 ลิตร" aria-label="ชื่อขนาด"><span>=</span><input class="inp mono" style="width:64px" data-c="smx" data-f="sizex" data-k="' + k + '"' + at + ' value="' + esc(z.x) + '" inputmode="decimal" aria-label="กี่ลิตร"><span class="mute">ล.</span>' + del('size', k, f.sizes.length) + '</span>').join('') + '<button class="linkbtn" data-a="smxadd" data-w="size"' + at + '>+ เพิ่มขนาด</button>')) +
-    f.brands.map((b, bi) => '<div style="margin-left:12px;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px;align-items:center"><span style="width:84px">ยี่ห้อสี</span><input class="inp" style="width:180px" data-c="smx" data-f="brand" data-k="' + bi + '"' + at + ' value="' + esc(b.n) + '" placeholder="เช่น MORRISON" aria-label="ยี่ห้อสี">' + del('brand', bi, f.brands.length) + '</div>' +
-      '<div class="scroll"><table class="tbl mxt"><tr><th>ราคา (บาท)</th>' + f.sizes.map((z) => '<th class="r">' + (star ? 'ราคาต่อลิตร' : esc(z.n || '-')) + '</th>').join('') + '</tr>' +
+    (row('ขนาด', f.sizes.map((z, k) => '<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px"><input class="inp" style="width:100px" data-c="smx" data-f="sizen" data-k="' + k + '"' + at + ' value="' + esc(z.n) + '" placeholder="ชื่อ เช่น 1 ลิตร" aria-label="ชื่อขนาด"><span>=</span><input class="inp mono" style="width:64px" data-c="smx" data-f="sizex" data-k="' + k + '"' + at + ' value="' + esc(z.x) + '" inputmode="decimal" aria-label="กี่ลิตร"><span class="mute">ล.</span>' + del('size', k, f.sizes.length) + '</span>').join('') + '<button class="linkbtn" data-a="smxadd" data-w="size"' + at + '>+ เพิ่มขนาด</button>')) +
+    f.brands.map((b, bi) => '<div style="margin-left:12px;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px;align-items:center"><span style="width:84px">ยี่ห้อสี</span><input class="inp" style="width:180px" data-c="smx" data-f="brand" data-k="' + bi + '"' + at + ' value="' + esc(b.n) + '" placeholder="เช่น MORRISON" aria-label="ยี่ห้อสี">' + del('brand', bi, f.brands.length) + (star && f.sizes.length > 1 ? '<button class="btn2 sm" style="margin-left:auto;flex:0 0 auto" data-a="smxfill" data-b="' + bi + '"' + at + ' title="เติมเฉพาะช่องที่ยังว่าง">คิดราคาจากราคา 1 ลิตรให้ก่อน (แก้ทีหลังได้)</button>' : '') + '</div>' +
+      '<div class="scroll"><table class="tbl mxt"><tr><th>ราคา (บาท)</th>' + f.sizes.map((z) => '<th class="r">' + esc(z.n || '-') + '</th>').join('') + '</tr>' +
       f.types.map((t, ti) => '<tr><td><div style="display:flex;align-items:center;gap:4px"><span class="mvbtns"' + (star ? ' style="display:none"' : '') + '><button class="qbtn sm" data-a="smxmv" data-k="' + ti + '" data-d="-1"' + at + (ti ? '' : ' disabled') + ' aria-label="เลื่อน ' + esc(t) + ' ขึ้น">↑</button><button class="qbtn sm" data-a="smxmv" data-k="' + ti + '" data-d="1"' + at + (ti < f.types.length - 1 ? '' : ' disabled') + ' aria-label="เลื่อน ' + esc(t) + ' ลง">↓</button></span><span>' + esc(t || '-') + '</span></div></td>' + f.sizes.map((z, si) => '<td class="r"><input class="inp mono" data-i="smxp" data-b="' + bi + '" data-t="' + ti + '" data-s="' + si + '"' + at + ' value="' + esc(b.p[ti][si]) + '" inputmode="decimal" aria-label="ราคา ' + esc(b.n + ' ' + t + ' ' + z.n) + '"></td>').join('') + '</tr>').join('') + '</table></div></div>').join('') +
     '<div style="padding-left:12px"><button class="linkbtn" data-a="smxadd" data-w="brand"' + at + '>+ เพิ่มยี่ห้อสี</button> <span class="mute" style="font-size:13px">ช่องราคาที่เว้นว่าง หน้าขายจะให้พนักงานใส่ราคาเอง</span></div>';
 }
@@ -4849,7 +4847,7 @@ const isNum = (f) => f && f.type === 'สีขึ้นเบอร์';
 const NUM_TYPES = ['ไม่มีดาว', '1 ดาว', '2 ดาว', '3 ดาว', '4 ดาว', '5 ดาว', '6 ดาว'];
 /** ดาวในบิล: '3 ดาว' → '***' (ไม่มีดาว คงคำเดิม) */
 const starTxt = (t) => { const m = String(t || '').replace('⭐ ', '').match(/^(\d+)\s*ดาว$/); return m ? '*'.repeat(Number(m[1])) : String(t || '').replace('⭐ ', ''); };
-const SUB_NUM0 = (name) => ({ name: name || 'สีขึ้นเบอร์', type: 'สีขึ้นเบอร์', types: NUM_TYPES.slice(), sizes: [{ n: '1 ลิตร', x: 1 }], brands: [{ n: 'MORRISON', p: [] }] });
+const SUB_NUM0 = (name) => ({ name: name || 'สีขึ้นเบอร์', type: 'สีขึ้นเบอร์', types: NUM_TYPES.slice(), sizes: [{ n: '1/4 ลิตร', x: 0.25 }, { n: '1/2 ลิตร', x: 0.5 }, { n: '1 ลิตร', x: 1 }], brands: [{ n: 'MORRISON', p: [] }] });
 function ctabNavHtml() { const t = S.bo.ctabs || 'หมวดหลัก'; return CTABS.map((x) => '<button class="bosub' + (x === t ? ' on' : '') + '" data-a="ctabs" data-n="' + esc(x) + '">' + esc(x) + '</button>').join(''); }
 function drawBoCats() {
   if (S.view === 'bo' && S.bo.page !== 'หมวดสินค้า' && S.bo.page !== 'ส่วนขยาย') return; // คิวบันทึกเสร็จทีหลังตอนอยู่หน้าอื่น: ไม่วาดทับหน้าที่เปิดอยู่
@@ -4889,7 +4887,7 @@ function drawBoCats() {
       (has.length ? has.map((i) => { const c = C[i]; return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">หมวด ' + esc(c.name) + '</b>' + c.subs.map((f, j) => isOwn(f) ? subEditHtml(c, i, f, j) : '').join('') + '</section>'; }).join('') : '<div class="empty">ยังไม่มีหมวดที่เปิดผสมจากสินค้า · เปิดได้ที่ <button class="linkbtn" data-a="ctabs" data-n="หมวดหลัก">หมวดหลัก</button> → ตั้งค่าเพิ่ม → ผสมจากสินค้าในร้าน</div>');
   } else if (tab === 'สีขึ้นเบอร์') {
     const has = C.map((c, i) => i).filter((i) => (C[i].subs || []).some(isNum)), rest = C.map((c, i) => i).filter((i) => !has.includes(i));
-    h += '<div class="mute">ตั้งยี่ห้อสี และราคาต่อลิตรของแต่ละดาว (ไม่มีดาว – 6 ดาว) · หน้าขายใส่จำนวนลิตร ระบบคูณให้เอง</div>' +
+    h += '<div class="mute">ตั้งขนาด (กี่ลิตร) แล้วใส่ราคาเองทุกช่อง ดาว × ขนาด · หน้าขายเลือกดาว → ขนาด เหมือนสีผสม</div>' +
       (has.length ? has.map((i) => { const c = C[i]; return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">หมวด ' + esc(c.name) + '</b>' + c.subs.map((f, j) => isNum(f) ? subEditHtml(c, i, f, j) : '').join('') + '</section>'; }).join('') : '<div class="empty">ยังไม่มีหมวดที่ขายสีขึ้นเบอร์ · เปิดได้ที่ <button class="linkbtn" data-a="ctabs" data-n="หมวดหลัก">หมวดหลัก</button> → ตั้งค่าเพิ่ม → ขายสีขึ้นเบอร์</div>') +
 '';
   } else {
@@ -5811,7 +5809,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-10c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-10d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7107,6 +7105,15 @@ const ACT = {
   cmixadd: () => { const el = $('#cmixsel'); if (!el) return; markDirty(); const c = S.bo.cats[Number(el.value)]; c.subs = (c.subs || []).filter((f) => !isNum(f)); c.subs.push(SUB_MIX0()); drawBoCats(); },
   sfadd: (d) => { markDirty(); const c = S.bo.cats[Number(d.n)]; c.subs.push(SUB_PLAIN0('หมวดย่อย ' + (c.subs.length + 1))); drawBoCats(); },
   spulist: (d, el) => { markDirty(); const p = S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)].parts[Number(el.dataset.k)]; p._custom = false; if (!UNIT_OPTS.includes(p.u)) p.u = 'กป'; drawBoCats(); },
+  smxfill: (d, el) => { const f = mixNorm(S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]), b = f.brands[Number(el.dataset.b)]; if (!b) return;
+    // ราคาต่อลิตร: ใช้ช่อง 1 ลิตรถ้ามี ไม่งั้นใช้ขนาดใหญ่สุดที่มีราคา · เติมเฉพาะช่องว่าง ปัดขึ้นเป็นสิบ
+    let n = 0;
+    b.p.forEach((row, ti) => { const k1 = f.sizes.findIndex((z, si) => nm(z.x) === 1 && nm(row[si]) > 0);
+      const kk = k1 >= 0 ? k1 : f.sizes.map((z, si) => si).filter((si) => nm(row[si]) > 0 && nm(f.sizes[si].x) > 0).sort((a, c) => nm(f.sizes[c].x) - nm(f.sizes[a].x))[0];
+      if (kk == null) return; const per = nm(row[kk]) / nm(f.sizes[kk].x);
+      f.sizes.forEach((z, si) => { if (!(nm(row[si]) > 0) && nm(z.x) > 0) { row[si] = String(Math.ceil(per * nm(z.x) / 10 - 1e-9) * 10); n++; } }); });
+    if (!n) { toast('ไม่มีช่องว่างให้เติม หรือยังไม่มีราคาขนาดไหนเลย', true); return; }
+    markDirty(); drawBoCats(); toast('เติมราคาให้ ' + n + ' ช่อง (ปัดขึ้นเป็นสิบ) · ตรวจแล้วกดบันทึกทั้งหมด'); },
   smxadd: (d, el) => { markDirty(); const f = mixNorm(S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]);
     if (d.w === 'type') f.types.push('ประเภท ' + (f.types.length + 1)); else if (d.w === 'size') f.sizes.push({ n: '', x: '' }); else f.brands.push({ n: '', p: [] });
     drawBoCats(); },
