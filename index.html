@@ -451,7 +451,36 @@ main{padding:16px 20px 32px;width:100%}
 .warmcard{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0}
 .dbrng{display:inline-flex;align-items:center;gap:6px;font-size:14px}.dbrng .inp{width:auto;min-height:38px;padding:0 8px}
 .dbpopb{min-height:34px;padding:0 12px;font-size:14px}
-#modal .box.dbpopbox{width:min(440px,96vw)}
+#modal .box.dbpopbox{width:min(1200px,96vw);height:min(880px,94vh);max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cdw{display:flex;flex-direction:column;height:100%;min-height:0;text-align:left}.cdw .r{text-align:right}.cdw td,.cdw th{text-align:left}.cdw td.r,.cdw th.r{text-align:right}.cdpr .btn2{flex:0 0 auto;width:auto;padding:0 10px}.cdlab{align-items:stretch}
+.cdh{display:flex;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cdn{min-width:180px}.cdn h2{margin:0;font-size:22px}.cdn .mute{font-size:13.5px}
+.cdks{display:flex;gap:8px;flex-wrap:wrap;flex:1}.cdk{background:var(--soft);border-radius:12px;padding:7px 13px;min-width:104px;display:flex;flex-direction:column}.cdk span{font-size:12px;color:var(--mute)}.cdk b{font-size:17px}.cdk i{font-style:normal;font-size:11.5px;color:var(--mute)}.cdk.bad b{color:var(--bad)}
+.cdhb{display:flex;gap:8px;margin-left:auto}.cdx{width:44px;padding:0;font-size:18px}
+.cdbody{flex:1;min-height:0;display:flex}
+.cdl{flex:1;min-width:0;overflow:auto;padding:14px 20px}
+.cdtb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 6px;font-size:13px}
+.btn2.sm,.btn.sm{min-height:0;padding:6px 11px;font-size:13px;white-space:nowrap}
+.cdb{border-bottom:1px solid #f0f1f3}.cdb.on{background:#f7f9ff}
+.cdbh{display:flex;gap:12px;padding:12px 6px;align-items:flex-start}.cdbh input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex-shrink:0}
+.cdbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cdbt b{font-size:15px}
+.cdbi{font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.cdbar{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--mute)}.cdbar span{width:150px;height:6px;background:#eceef1;border-radius:9px;overflow:hidden}.cdbar i{display:block;height:100%;background:var(--ok)}
+.cdxb{margin-top:6px}.cdxb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cdbx{margin:0 6px 14px 38px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cdbx table{width:100%;border-collapse:collapse;font-size:13.5px}.cdbx th{text-align:left;font-weight:500;font-size:12.5px;color:var(--mute);background:#fafbfc;padding:8px 10px;border-bottom:1px solid #eceef1}.cdbx td{padding:8px 10px;border-bottom:1px solid #f2f3f5;vertical-align:top}.cdbx .r,.cdbx th.r{text-align:right}
+.cdbxf{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#fafbfc}
+.cdpay{width:390px;flex-shrink:0;border-left:1px solid var(--line);background:#fafbfc;display:flex;flex-direction:column;min-height:0}
+.cdpb{flex:1;overflow:auto;padding:14px 18px}
+.cdlab{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+.cdall{font-size:20px;font-weight:700;text-align:right;flex:1;min-width:0}
+.cdpl{margin-top:10px;border-top:1px solid #eceef1}
+.cdpr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eceef1}
+.cdin{width:112px;text-align:right;font-size:15px;padding:7px 9px}.cdin.bad{border-color:var(--bad)}
+.cdsg{display:flex;background:#eef0f3;border-radius:10px;padding:3px;gap:3px}.cdsg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}.cdsg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.cdpf{padding:14px 18px;border-top:1px solid var(--line);background:#fff}
+.cdgo{width:100%;min-height:50px;font-size:16px}
+@media (max-width:900px){#modal .box.dbpopbox{width:100vw;height:100%;max-width:none;border-radius:0}.cdbody{flex-direction:column;overflow:auto}.cdl{overflow:visible;flex:none}.cdpay{width:auto;border-left:0;border-top:1px solid var(--line)}.cdpb{overflow:visible}.cdpf{position:sticky;bottom:0}.cdh{padding:12px 14px}.cdh{position:relative;gap:8px}.cdn{padding-right:110px;min-width:0}.cdn h2{font-size:19px}.cdhb{position:absolute;top:10px;right:12px}.cdks{flex-wrap:nowrap;overflow-x:auto;width:100%;flex:none}.cdk{min-width:92px;padding:5px 10px}.cdk b{font-size:15px}.cdbx{margin-left:6px}}
 #modal .box.iemodal{width:min(720px,96vw);max-height:94vh;overflow:auto}
 .iecrop{display:flex;justify-content:center;background:repeating-conic-gradient(#eceef1 0 25%,#fff 0 50%) 50%/20px 20px;border-radius:12px;padding:12px}
 .iecrop canvas{border-radius:8px;box-shadow:0 0 0 2px var(--ink);touch-action:none;cursor:grab;background:#fff}
@@ -5191,14 +5220,14 @@ function drawDebts() {
     '<div class="dbwrap">' + cal + right + '</div>');
 }
 function dbPop(id, back) {
-  if (!back || S.bo.cid !== id) { S.bo.cd = null; S.bo.cpick = {}; S.bo.ctab = 'ค้างชำระ'; }
+  if (!back || S.bo.cid !== id) { S.bo.cd = null; S.bo.cpick = {}; S.bo.camt = {}; S.bo.cexp = {}; S.bo.cpall = ''; S.bo.ctab = 'ค้างชำระ'; }
   S.bo.cid = id; S.bo.pop = id;
-  openModal('<div style="display:flex;justify-content:flex-end;margin:-6px -6px 0 0"><button class="qbtn" data-a="close" aria-label="ปิด">✕</button></div><div id="cdet"><div class="empty">กำลังโหลด…</div></div>');
+  openModal('<div id="cdet" class="cdw"><div class="empty">กำลังโหลด…</div></div>');
   const box = document.querySelector('#modal .box'); if (box) box.classList.add('dbpopbox');
   drawCustDetail(); if (!back || !S.bo.cd) loadCust();
 }
 function loadCust() {
-  call('boCustomer', S.pin, S.bo.cid).then((d) => { S.bo.cd = d; S.bo.cpick = {}; drawCustDetail(); }).catch(boFail);
+  call('boCustomer', S.pin, S.bo.cid).then((d) => { S.bo.cd = d; S.bo.cpick = {}; S.bo.camt = {}; S.bo.cpall = ''; drawCustDetail(); }).catch(boFail);
 }
 const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 /** ยอดซื้อของลูกค้าในช่วงที่เลือก (ปี / เดือน) → [ยอด, จำนวนบิล] */
@@ -5260,27 +5289,72 @@ function drawBoCusts() {
     (list.length ? cshown.map((x, i) => { const c = x.c; return '<tr class="click' + (c.id === B.cid ? ' sel' : '') + '" data-a="csel" data-n="' + esc(c.id) + '"><td class="mute mono">' + ((B.cpg - 1) * B.cpsz + i + 1) + '</td><td><b>' + esc(c.name) + '</b>' + custPendHtml(c.id) + '</td><td>' + esc(c.type) + '</td><td>' + esc(c.phone) + '</td><td class="mono r"' + (x.a[0] ? '' : ' style="color:var(--mute)"') + '>' + fm(x.a[0]) + '</td><td class="mono r">' + (x.a[1] || '-') + '</td>' + (ptc ? '<td class="mono r">' + (c.pts ? f2(c.pts) : '-') + '</td>' : '') + '<td class="r">' + (c.owe ? '<span class="pill ' + (c.overdue ? 'bad' : 'warn') + '">' + fm(c.owe) + (c.overdue ? ' เลยกำหนด' : '') + '</span>' : '-') + '</td></tr>'; }).join('') : '<tr><td colspan="' + (ptc ? 8 : 7) + '" class="empty">ยังไม่มีลูกค้า</td></tr>') +
     '</tbody></table></div>' + ptPagerHtml(list.length, B.cpg, cpages, B.cpsz, 'cust') + '</section></div><div class="mute" style="font-size:13px">กดที่ชื่อลูกค้าเพื่อดูรายละเอียด แก้ไข หรือรับชำระ</div>');
 }
-function drawCustDetail() {
+/* ----- ป๊อปอัพลูกค้า: หน้าต่างกว้าง 2 ฝั่ง · ซ้ายบิลค้าง (กางดูรายการได้) · ขวารับชำระ ใส่ยอดต่อบิล (จ่ายบางส่วนได้) หรือพิมพ์ยอดที่ลูกค้าจ่ายมาแล้วตัดบิลเก่าก่อน ----- */
+function cdSel() { const B = S.bo, d = B.cd || { unpaid: [] }; return d.unpaid.filter((b) => B.cpick && B.cpick[b.no]); }
+function cdLeft(b) { return r2(b.left || b.net); }
+function cdAmt(b) { const v = (S.bo.camt || {})[b.no]; return v == null || v === '' ? (v === '' ? 0 : cdLeft(b)) : r2(nm(v)); }
+function cdSum() { const sel = cdSel(); const tot = r2(sel.reduce((a, b) => a + cdAmt(b), 0)); const owe = r2((S.bo.cd ? S.bo.cd.unpaid : []).reduce((a, b) => a + cdLeft(b), 0)); return { sel, tot, owe, after: r2(owe - tot), bad: sel.filter((b) => !(cdAmt(b) > 0) || cdAmt(b) > cdLeft(b) + 0.001) }; }
+/** ลูกค้าจ่ายมาเป็นก้อน → ตัดบิลเก่าสุดก่อน บิลสุดท้ายจ่ายบางส่วน */
+function cdAlloc(v) {
+  const B = S.bo, L = (B.cd ? B.cd.unpaid : []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  let rem = r2(nm(v)); B.cpick = {}; B.camt = {};
+  L.forEach((b) => { if (rem <= 0.005) return; const a = Math.min(rem, cdLeft(b)); B.cpick[b.no] = true; B.camt[b.no] = String(r2(a)); rem = r2(rem - a); });
+  return rem;
+}
+function cdPayHtml() {
+  const B = S.bo, { sel, tot, after, bad } = cdSum(), m = B.cpm || 'เงินสด';
+  const over = B.cpall !== '' && B.cpall != null ? r2(nm(B.cpall) - tot) : 0;
+  return '<div class="cdpay"><div class="cdpb"><h3 style="margin:0 0 10px">รับชำระ</h3>' +
+    '<label class="cdlab">ลูกค้าจ่ายมา (ตัดบิลเก่าสุดก่อนให้)<div style="display:flex;gap:6px"><input class="inp mono cdall" id="cdpayall" data-i="cdpayall" inputmode="decimal" placeholder="เช่น 5000" value="' + esc(B.cpall || '') + '"><button class="btn2" data-a="cdpayfull">ทั้งหมด</button></div></label>' +
+    (over > 0.005 ? '<div class="warnbox" style="margin-top:6px">ยอดที่จ่ายมาเกินยอดค้าง ' + fm(over) + '</div>' : '') +
+    '<div class="cdpl">' + (sel.length ? sel.map((b) => { const a = cdAmt(b), l = cdLeft(b), part = a > 0 && a < l - 0.005, er = !(a > 0) || a > l + 0.001;
+      return '<div class="cdpr"><div style="flex:1;min-width:0"><b class="mono">' + esc(b.no) + '</b><div class="mute" style="font-size:12px">ค้าง ' + fm(l) + (part ? ' · <span style="color:var(--warn)">จ่ายบางส่วน เหลือ ' + fm(r2(l - a)) + '</span>' : '') + (er ? ' · <span style="color:var(--bad)">' + (a > l ? 'เกินยอดค้าง' : 'ใส่ยอด') + '</span>' : '') + '</div></div>' +
+        '<input class="inp mono cdin' + (er ? ' bad' : '') + '" data-i="cdamt" data-n="' + esc(b.no) + '" inputmode="decimal" value="' + esc((B.camt || {})[b.no] != null ? B.camt[b.no] : String(l)) + '" aria-label="ยอดรับบิล ' + esc(b.no) + '"><button class="btn2 sm" data-a="cdfull" data-n="' + esc(b.no) + '">เต็ม</button></div>'; }).join('') : '<div class="mute" style="padding:10px 0">ติ๊กบิลทางซ้าย หรือพิมพ์ยอดที่ลูกค้าจ่ายมาด้านบน</div>') + '</div>' +
+    '<div class="cdlab" style="margin-top:12px">วิธีรับเงิน</div><div class="cdsg">' + ['เงินสด', 'โอน', 'เช็ค'].map((x) => '<button class="' + (x === m ? 'on' : '') + '" data-a="cdpm" data-n="' + x + '">' + x + '</button>').join('') + '</div>' +
+    '<label class="cdlab" style="margin-top:12px">หมายเหตุ<input class="inp" id="pnote" data-i="cdnote" placeholder="เช่น เลขที่เช็ค เวลาที่โอน" value="' + esc(B.cnote || '') + '"></label></div>' +
+    '<div class="cdpf"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>รับครั้งนี้ (' + sel.length + ' บิล)</span><b class="mono" style="font-size:26px">' + fm(tot) + '</b></div><div class="mute" style="font-size:12.5px;margin:2px 0 10px">หลังรับ ยังค้าง ' + fm(after) + '</div>' +
+    '<button class="btn cdgo" data-a="cdpay"' + (sel.length && !bad.length && tot > 0 ? '' : ' disabled') + '>รับชำระ ' + fm(tot) + ' และพิมพ์ใบรับเงิน</button></div></div>';
+}
+function cdBillHtml(b) {
+  const B = S.bo, on = !!(B.cpick && B.cpick[b.no]), ex = !!(B.cexp && B.cexp[b.no]), a = on ? cdAmt(b) : 0, l = cdLeft(b), part = on && a > 0 && a < l - 0.005;
+  const L = b.lines || [], lv = b.method === 'ยอดยกมา' && /^LV/.test(b.no), plain = b.method === 'ยอดยกมา' && !lv;
+  return '<div class="cdb' + (on ? ' on' : '') + '"><div class="cdbh"><input type="checkbox" data-c="cpick" data-n="' + esc(b.no) + '"' + (on ? ' checked' : '') + ' aria-label="เลือกบิล ' + esc(b.no) + '"><div style="flex:1;min-width:0"><div class="cdbt"><b class="mono">' + esc(b.no) + '</b><span class="mute">' + esc(b.date) + '</span><span class="pill ' + (b.overdue ? 'bad' : '') + '">' + (b.overdue ? 'เลยกำหนด ' : 'ครบ ') + esc(b.due) + '</span>' + (b.paid ? '<span class="pill warn">จ่ายแล้วบางส่วน</span>' : '') + (plain ? '<span class="pill">ยอดค้างยกมา</span>' : '') + '</div>' +
+    (!ex && b.items ? '<div class="mute cdbi">' + esc(b.items) + '</div>' : '') +
+    (b.paid ? '<div class="cdbar"><span><i style="width:' + Math.min(100, Math.round(b.paid / b.net * 100)) + '%"></i></span>จ่ายแล้ว ' + fm(b.paid) + ' จาก ' + fm(b.net) + '</div>' : '') +
+    (L.length && !plain ? '<button class="btn2 sm cdxb' + (ex ? ' on' : '') + '" data-a="cdexp" data-n="' + esc(b.no) + '">' + (ex ? '▾ ซ่อนรายการ' : '▸ ดูรายการ (' + L.length + ')') + '</button>' : '') + '</div>' +
+    '<div class="r"><b class="mono" style="font-size:16px;color:var(--bad)">' + fm(l) + '</b>' + (part ? '<div><span class="pill warn">จ่ายบางส่วน ' + fm(a) + '</span></div>' : '') + '</div></div>' +
+    (ex ? '<div class="cdbx"><table><thead><tr><th>รายการ</th><th class="r">จำนวน</th><th class="r">ราคา/หน่วย</th><th class="r">รวม</th></tr></thead><tbody>' +
+      L.map((i) => '<tr><td>' + esc(i.name) + (i.detail ? '<div class="mute" style="font-size:12px">' + esc(i.detail) + '</div>' : '') + '</td><td class="r mono">' + fq(i.qty) + '</td><td class="r mono">' + fm(i.price) + '</td><td class="r mono">' + fm(i.amount) + '</td></tr>').join('') +
+      '<tr><td colspan="3" class="r mute">ยอดบิล</td><td class="r mono"><b>' + fm(b.net) + '</b></td></tr></tbody></table>' +
+      '<div class="cdbxf"><button class="btn2 sm" data-a="billprint" data-n="' + esc(b.no) + '">🖨 พิมพ์บิลนี้</button><span style="flex:1"></span>' + (lv ? '<span class="mute" style="font-size:12.5px">ยกมาจาก Loyverse บิล ' + esc(b.no.slice(2)) + '</span>' : '') + '</div></div>' : '') + '</div>';
+}
+function drawCustDetail(keepFocus) {
   const B = S.bo, el = $('#cdet');
   if (!el) return;
   const c = (B.custs || []).find((x) => x.id === B.cid);
   if (!c) { el.innerHTML = '<div class="empty">เลือกลูกค้า</div>'; return; }
-  const d = B.cd || { unpaid: [], history: [] };
+  const d = B.cd || { unpaid: [], history: [] }, loading = !B.cd;
   const tab = B.ctab || 'ค้างชำระ';
-  const sel = d.unpaid.filter((b) => B.cpick && B.cpick[b.no]);
-  const selT = sel.reduce((a, b) => a + (b.left || b.net), 0);
-  let h = '<div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><h3 style="margin:0;font-size:20px">' + esc(c.name) + '</h3><div class="mute">' + esc([c.type, c.phone, c.plate ? 'ทะเบียน ' + c.plate : '', c.type === 'อู่' ? 'เครดิต ' + c.credit + ' วัน · วงเงิน ' + fm(c.limit) : ''].filter(Boolean).join(' · ')) + '</div>' + (custAddr(c) || c.tax || c.email ? '<div class="mute" style="font-size:13px">' + esc([custAddr(c), c.tax ? 'เลขผู้เสียภาษี ' + c.tax : '', c.email].filter(Boolean).join(' · ')) + '</div>' : '') + '</div><button class="btn2" data-a="cedit">แก้ไข</button></div>' +
-    '<div class="kpis" style="grid-template-columns:repeat(' + (ptOn() ? 3 : 2) + ',1fr);margin:10px 0">' + (ptOn() ? '<div class="kpi"><span class="mute">แต้มคงเหลือ</span><b style="font-size:19px">' + f2(c.pts || 0) + '</b><span class="mute">1 แต้ม = 1 บาท</span></div>' : '') + '<div class="kpi"><span class="mute">ซื้อรวม</span><b style="font-size:19px">' + fm(c.total) + '</b><span class="mute">' + c.bills + ' บิล</span></div><div class="kpi"><span class="mute">ค้างชำระ</span><b style="font-size:19px">' + fm(c.owe) + '</b><span class="mute">' + (c.overdue ? 'เลยกำหนด ' + fm(c.overdue) : '') + '</span></div></div>' +
-    '<div class="chips" style="margin-bottom:8px">' + ['ค้างชำระ', 'ประวัติซื้อ'].map((t) => '<button class="chip' + (t === tab ? ' on' : '') + '" data-a="ctab" data-n="' + t + '">' + t + (t === 'ค้างชำระ' && d.unpaid.length ? ' (' + d.unpaid.length + ')' : '') + '</button>').join('') + '</div>';
-  if (tab === 'ค้างชำระ') {
-    h += d.unpaid.length ? d.unpaid.map((b) => '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eceef1"><input type="checkbox" data-c="cpick" data-n="' + esc(b.no) + '"' + (B.cpick && B.cpick[b.no] ? ' checked' : '') + ' style="width:20px;height:20px"><span style="flex:1"><span class="mono">' + esc(b.no) + '</span><span class="mute" style="display:block;font-size:13px">' + esc(b.date) + ' · ' + esc(b.items) + '</span></span><span class="r"><span class="mono">' + fm(b.left || b.net) + '</span>' + (b.paid ? '<span class="mute" style="display:block;font-size:12px">จ่ายแล้ว ' + fm(b.paid) + ' จาก ' + fm(b.net) + '</span>' : '') + '<span style="display:block"><span class="pill ' + (b.overdue ? 'bad' : '') + '">' + (b.overdue ? 'เลยกำหนด ' : 'ครบ ') + esc(b.due) + '</span></span></span>' + (b.method !== 'ยอดยกมา' ? '<button class="qbtn" title="พิมพ์บิลนี้" aria-label="พิมพ์บิล ' + esc(b.no) + '" data-a="billprint" data-n="' + esc(b.no) + '">🖨</button>' : '') + '</label>').join('') +
-      '<div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px"><span>เลือก ' + sel.length + ' บิล</span><span class="mono">' + fm(selT) + '</span></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1" data-a="cpay"' + (sel.length ? '' : ' disabled') + '>รับชำระเงิน</button><button class="btn2" style="flex:1" data-a="cinv"' + (sel.length ? '' : ' disabled') + '>ใบวางบิล (PDF)</button></div>' +
-      '<button class="linkbtn" style="margin-top:6px" data-a="cpickall">เลือกทั้งหมด</button>' : '<div class="empty">ไม่มียอดค้างชำระ</div>';
-    h += '<button class="btn2" style="width:100%;margin-top:10px" data-a="openbal">+ เพิ่มยอดค้างยกมา (ตั๋วค้างจาก Loyverse)</button>';
+  const owe = r2(d.unpaid.reduce((a, b) => a + cdLeft(b), 0)), od = r2(d.unpaid.filter((b) => b.overdue).reduce((a, b) => a + cdLeft(b), 0));
+  const kpi = (lab, v, cls, sub) => '<div class="cdk' + (cls ? ' ' + cls : '') + '"><span>' + lab + '</span><b class="mono">' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>';
+  let h = '<div class="cdh"><div class="cdn"><h2>' + esc(c.name) + '</h2><div class="mute">' + esc([c.type, c.phone, c.plate ? 'ทะเบียน ' + c.plate : '', c.type === 'อู่' ? 'เครดิต ' + c.credit + ' วัน · วงเงิน ' + fm(c.limit) : ''].filter(Boolean).join(' · ')) + '</div>' + (custAddr(c) || c.tax || c.email ? '<div class="mute" style="font-size:12.5px">' + esc([custAddr(c), c.tax ? 'เลขผู้เสียภาษี ' + c.tax : '', c.email].filter(Boolean).join(' · ')) + '</div>' : '') + '</div>' +
+    '<div class="cdks">' + kpi('ค้างทั้งหมด', fm(loading ? c.owe : owe)) + kpi('เลยกำหนด', fm(loading ? c.overdue || 0 : od), od || c.overdue ? 'bad' : '') + kpi('บิลค้าง', loading ? '…' : d.unpaid.length) + kpi('ซื้อรวม', fm(c.total), '', c.bills + ' บิล') + (ptOn() ? kpi('แต้ม', f2(c.pts || 0)) : '') + '</div>' +
+    '<div class="cdhb"><button class="btn2" data-a="cedit">แก้ไข</button><button class="btn2 cdx" data-a="close" aria-label="ปิด">✕</button></div></div>';
+  const tabs = '<div class="chips" style="margin-bottom:8px">' + ['ค้างชำระ', 'ประวัติซื้อ'].map((t) => '<button class="chip' + (t === tab ? ' on' : '') + '" data-a="ctab" data-n="' + t + '">' + t + (t === 'ค้างชำระ' && d.unpaid.length ? ' (' + d.unpaid.length + ')' : '') + '</button>').join('') + '</div>';
+  if (loading) h += '<div class="cdbody"><div class="cdl">' + tabs + '<div class="empty">กำลังโหลด…</div></div></div>';
+  else if (tab === 'ค้างชำระ') {
+    const sel = cdSel();
+    h += '<div class="cdbody"><div class="cdl">' + tabs +
+      (d.unpaid.length ? '<div class="cdtb"><span class="mute">ติ๊กบิลที่จะรับเงิน · ใส่ยอดน้อยกว่าที่ค้าง = จ่ายบางส่วน</span><span style="flex:1"></span><button class="btn2 sm" data-a="cpickall">เลือกทั้งหมด</button>' + (sel.length ? '<button class="btn2 sm" data-a="cpicknone">ล้างที่เลือก</button>' : '') + '<button class="btn2 sm" data-a="cinv"' + (sel.length ? '' : ' disabled') + '>ใบวางบิล (PDF)</button></div>' + d.unpaid.map(cdBillHtml).join('') : '<div class="empty">ไม่มียอดค้างชำระ</div>') +
+      '<button class="btn2" style="margin-top:12px" data-a="openbal">+ เพิ่มยอดค้างยกมา (ตั๋วค้างจาก Loyverse)</button></div>' + (d.unpaid.length ? cdPayHtml() : '') + '</div>';
   } else {
-    h += d.history.length ? d.history.map((b) => '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #eceef1"><span style="flex:1"><span class="mono">' + esc(b.no) + '</span> · ' + esc(b.date) + '<span class="mute" style="display:block;font-size:13px">' + esc(b.items) + '</span></span><span class="r"><span class="mono">' + fm(b.net) + '</span><span style="display:block">' + stPill(b.status) + '</span></span></div>').join('') : '<div class="empty">ยังไม่มีประวัติซื้อ</div>';
+    h += '<div class="cdbody"><div class="cdl">' + tabs + (d.history.length ? d.history.map((b) => '<div style="display:flex;gap:8px;padding:9px 0;border-bottom:1px solid #eceef1"><span style="flex:1"><span class="mono">' + esc(b.no) + '</span> · ' + esc(b.date) + '<span class="mute" style="display:block;font-size:13px">' + esc(b.items) + '</span></span><span class="r"><span class="mono">' + fm(b.net) + '</span><span style="display:block">' + stPill(b.status) + '</span></span></div>').join('') : '<div class="empty">ยังไม่มีประวัติซื้อ</div>') + '</div></div>';
   }
+  const ae = document.activeElement, fk = keepFocus && ae && el.contains(ae) ? { i: ae.dataset.i, n: ae.dataset.n, s: ae.selectionStart } : null;
+  const sc = el.querySelector('.cdl'), st = sc ? sc.scrollTop : 0, sc2 = el.querySelector('.cdpb'), st2 = sc2 ? sc2.scrollTop : 0;
   el.innerHTML = h;
+  const n1 = el.querySelector('.cdl'); if (n1) n1.scrollTop = st; const n2 = el.querySelector('.cdpb'); if (n2) n2.scrollTop = st2;
+  if (fk && fk.i) { const t = el.querySelector('[data-i="' + fk.i + '"]' + (fk.n ? '[data-n="' + CSS.escape(fk.n) + '"]' : '')); if (t) { t.focus(); try { t.setSelectionRange(fk.s, fk.s); } catch (e) {} } }
 }
 /** ไอคอนของฟอร์มลูกค้า (แบบ Loyverse) */
 const CFI = {
@@ -5624,7 +5698,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-10a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-10b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7096,7 +7170,19 @@ const ACT = {
   csorttg: () => { S.bo.csort = (S.bo.csort || 'desc') === 'desc' ? 'asc' : 'desc'; drawBoCusts(); },
   csel: (d) => dbPop(d.n),
   ctab: (d) => { S.bo.ctab = d.n; drawCustDetail(); },
-  cpickall: () => { (S.bo.cd.unpaid || []).forEach((b) => { S.bo.cpick[b.no] = true; }); drawCustDetail(); },
+  cpickall: () => { (S.bo.cd.unpaid || []).forEach((b) => { S.bo.cpick[b.no] = true; }); S.bo.cpall = ''; drawCustDetail(); },
+  cpicknone: () => { S.bo.cpick = {}; S.bo.camt = {}; S.bo.cpall = ''; drawCustDetail(); },
+  cdexp: (d) => { const E = S.bo.cexp || (S.bo.cexp = {}); E[d.n] = !E[d.n]; drawCustDetail(); },
+  cdfull: (d) => { const b = (S.bo.cd.unpaid || []).find((x) => x.no === d.n); if (!b) return; S.bo.camt[d.n] = String(cdLeft(b)); S.bo.cpall = ''; drawCustDetail(); },
+  cdpayfull: () => { const o = r2((S.bo.cd.unpaid || []).reduce((a, b) => a + cdLeft(b), 0)); S.bo.cpall = String(o); cdAlloc(o); drawCustDetail(); },
+  cdpm: (d) => { S.bo.cpm = d.n; drawCustDetail(); },
+  cdpay: (d, el) => { const B = S.bo, { sel, tot, bad } = cdSum(); if (!sel.length || bad.length || !(tot > 0)) return;
+    const items = sel.map((b) => ({ no: b.no, amount: cdAmt(b) })), m = B.cpm || 'เงินสด', note = (B.cnote || '').trim(), cid = B.cid, who = staff();
+    // หักยอดในหน้าต่างทันที แล้วบันทึกในคิว
+    B.cd.unpaid = B.cd.unpaid.map((b) => { const it = items.find((x) => x.no === b.no); if (!it) return b; const l = r2(cdLeft(b) - it.amount); return l <= 0.005 ? null : Object.assign({}, b, { paid: r2((b.paid || 0) + it.amount), left: l }); }).filter(Boolean);
+    B.cpick = {}; B.camt = {}; B.cpall = ''; B.cnote = ''; drawCustDetail();
+    bgRun('รับชำระ ' + fm(tot), () => call('boReceivePayment', S.pin, cid, items, m, note, who).then((r) => { toast('รับชำระ ' + fm(r.total) + ' แล้ว' + (r.pts ? ' · ลูกค้าได้แต้ม ' + f2(r.pts) : '')); printPayment(r); loadInit(true); if (S.bo.page === 'ลูกค้า / อู่') boCusts(); if (S.bo.cid === cid && $('#cdet') && !cdSel().length) loadCust(); })
+      .catch((e) => { if (S.bo.cid === cid && $('#cdet')) loadCust(); throw e; }), null, { note: m, page: 'ลูกค้า / อู่' }); },
   cnew: () => custForm(null),
   cimpopen: () => cimpOpen(),
   dimpopen: () => dimpOpen(),
@@ -7200,6 +7286,9 @@ function printPayment(r) {
     (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div><div>วิธีรับ: ' + esc(r.method) + '</div>' + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>', 'rc');
 }
 const INP = {
+  cdamt: (v, el) => { S.bo.camt[el.dataset.n] = v; S.bo.cpall = ''; drawCustDetail(true); },
+  cdpayall: (v) => { S.bo.cpall = v; if (nm(v) > 0) cdAlloc(v); else { S.bo.cpick = {}; S.bo.camt = {}; } drawCustDetail(true); },
+  cdnote: (v) => { S.bo.cnote = v; },
   brp: (v, el) => { const i = Number(el.dataset.n), P = S.pay; if (!P || !P.br) return; P.br[i] = v; const t = totals(), x = brSendSum(); const c = $('#brl' + i); if (c && t.lines[i]) c.textContent = fm(nm(v) * t.lines[i].qty); const tt = $('#brtot'); if (tt) tt.textContent = fm(x.net); const dd = $('#brdisc'); if (dd) dd.textContent = '−' + fm(x.disc); const b = $('#confirm'); if (b) b.disabled = !x.ok || S.saving; },
   brrq2: (v, el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; brMap(x)[Number(el.dataset.n)].qty = v; brInUpd(); },
   brrs: (v) => { S.bo.brrs = v; drawBrrRes(); },
@@ -7387,7 +7476,7 @@ const CHG = {
   dbt: (el) => { const B = S.bo; B.dbt = el.value; B.dbday = null; drawDebts(); },
   cadd2: (el) => { markDirty(); const c = S.bo.cats[Number(el.dataset.n)]; c.addons = (c.addons || []).filter((g) => g !== el.dataset.g); if (el.checked) c.addons.push(el.dataset.g); },
   cshow: (el) => { markDirty(); S.bo.cats[Number(el.dataset.n)].show = el.checked; },
-  cpick: (el) => { S.bo.cpick[el.dataset.n] = el.checked; drawCustDetail(); },
+  cpick: (el) => { S.bo.cpick[el.dataset.n] = el.checked; if (!el.checked && S.bo.camt) delete S.bo.camt[el.dataset.n]; S.bo.cpall = ''; drawCustDetail(); },
   rm: (el) => { S.bo.rm = el.value; boReport(); }
 };
 let DRAG = null;
