@@ -4888,7 +4888,7 @@ function drawBoCats() {
   } else if (tab === 'สีขึ้นเบอร์') {
     const has = C.map((c, i) => i).filter((i) => (C[i].subs || []).some(isNum)), rest = C.map((c, i) => i).filter((i) => !has.includes(i));
     h += '<div class="mute">ตั้งขนาด (กี่ลิตร) แล้วใส่ราคาเองทุกช่อง ดาว × ขนาด · หน้าขายเลือกดาว → ขนาด เหมือนสีผสม</div>' +
-      (has.length ? has.map((i) => { const c = C[i]; return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:17px">หมวด ' + esc(c.name) + '</b>' + c.subs.map((f, j) => isNum(f) ? subEditHtml(c, i, f, j) : '').join('') + '</section>'; }).join('') : '<div class="empty">ยังไม่มีหมวดที่ขายสีขึ้นเบอร์ · เปิดได้ที่ <button class="linkbtn" data-a="ctabs" data-n="หมวดหลัก">หมวดหลัก</button> → ตั้งค่าเพิ่ม → ขายสีขึ้นเบอร์</div>') +
+      (has.length ? has.map((i) => { const c = C[i]; return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><div><b style="font-size:17px">สีขึ้นเบอร์</b> <span class="mute" style="font-size:13px">· ขายอยู่ในหมวด ' + esc(c.name) + ' (หน้าขายกดหมวดนี้ แล้วเปิดหัวข้อ สีขึ้นเบอร์)</span></div>' + c.subs.map((f, j) => isNum(f) ? subEditHtml(c, i, f, j) : '').join('') + '</section>'; }).join('') : '<div class="empty">ยังไม่มีหมวดที่ขายสีขึ้นเบอร์ · เปิดได้ที่ <button class="linkbtn" data-a="ctabs" data-n="หมวดหลัก">หมวดหลัก</button> → ตั้งค่าเพิ่ม → ขายสีขึ้นเบอร์</div>') +
 '';
   } else {
     const G = Object.keys(S.bo.addons || {});
@@ -5809,7 +5809,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-10d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-10e'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7136,7 +7136,7 @@ const ACT = {
   sudel: (d, el) => { markDirty(); S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)].units.splice(Number(el.dataset.k), 1); drawBoCats(); },
 
   cadd: () => { markDirty(); S.bo.cats.push({ name: 'หมวดใหม่', old: '', group: 'อุปกรณ์', show: true, mode: 'จำนวน', round: '', addons: [], subs: [] }); drawBoCats(); },
-  csave: (d, el) => { bgRun('หมวดสินค้า', () => call('boSaveCats', S.pin, S.bo.cats).then(() => { S.bo.catDirty = false; toast('บันทึกหมวดแล้ว'); loadInit(true); boCats(); }), el); },
+  csave: (d, el) => { bgRun('หมวดสินค้า', () => call('appVer').then((v) => { if (v !== APP_VER) throw new Error('Code.gs บนเซิร์ฟเวอร์ยังเป็นรุ่น ' + (v || 'เก่า') + ' (หน้าเว็บ ' + APP_VER + ') · วาง Code.gs ใหม่ → Ctrl+S → Deploy → New version ก่อน แล้วกดบันทึกอีกครั้ง (ยังไม่ได้บันทึก กันราคาหาย)'); }).then(() => call('boSaveCats', S.pin, S.bo.cats)).then(() => { S.bo.catDirty = false; toast('บันทึกหมวดแล้ว'); loadInit(true); boCats(); }), el); },
   stab: (d) => { S.bo.stab = d.n; if (d.n === 'ปฏิทินรับเข้า' && S.bo.cal) S.bo.cal.data = null; drawBoStock(); },
   calday: (d) => { S.bo.cal.day = Number(d.n); S.bo.cal.open = {}; drawBoStock(); },
   calbill: (d) => { const o = S.bo.cal.open = S.bo.cal.open || {}; o[d.n] = !o[d.n]; drawBoStock(); },
