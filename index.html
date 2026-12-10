@@ -1122,7 +1122,7 @@ const MIXTYPES = ['สีพื้น', 'เมทัลลิก', 'มุก',
 
 /* ฟังก์ชันที่แค่อ่าน: เก็บผลไว้ใช้ซ้ำจนกว่าข้อมูลจะเปลี่ยน (หลังบ้านเปิดหน้าไวขึ้น) */
 /** คำสั่งที่เขียนข้อมูล (หลังเรียกต้องล้างแคชและเช็กเวอร์ชันใหม่) · ที่เหลือเป็นคำสั่งอ่านอย่างเดียว */
-const WRITES = {}; ['custAdd', 'returnBill', 'boAddOpening', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid'].forEach((k) => { WRITES[k] = 1; });
+const WRITES = {}; ['custAdd', 'returnBill', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid'].forEach((k) => { WRITES[k] = 1; });
 const READS = { boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
 const CACHE = {};
 let BC = null; try { BC = new BroadcastChannel(LSP + 'data'); BC.onmessage = () => checkVer(true); } catch (e) { BC = null; }
@@ -2536,14 +2536,15 @@ function openCustInfo() {
 function ordCard(b, unpaid) {
   const O = S.ord, its = b.items.map((i) => esc(i.name) + (i.qty !== 1 ? ' ×' + fq(i.qty) : '')).join(', ');
   const sel = unpaid && O.sel[b.no] != null, viewing = O.view === b.no;
-  const sub = unpaid ? (b.method === 'ยอดยกมา' ? 'ยอดค้างยกมา' : b.method === 'ค้างชำระ' ? 'ค้างชำระ' : 'เครดิต') + (b.due ? ' · ครบกำหนด ' + esc(b.due) : '') + (b.overdue ? ' · <b style="color:var(--bad)">เลยกำหนด</b>' : '')
+  const lv = b.method === 'ยอดยกมา' && /^LV/.test(b.no);
+  const sub = unpaid ? (lv ? 'ค้างชำระ (ยกมาจาก Loyverse)' : b.method === 'ยอดยกมา' ? 'ยอดค้างยกมา' : b.method === 'ค้างชำระ' ? 'ค้างชำระ' : 'เครดิต') + (b.due ? ' · ครบกำหนด ' + esc(b.due) : '') + (b.overdue ? ' · <b style="color:var(--bad)">เลยกำหนด</b>' : '')
     : esc(b.method === 'เครดิตอู่' || b.method === 'ค้างชำระ' ? 'ค้างชำระ · จ่ายครบ ' + (b.paidAt || '') : b.method) + (b.redeem ? ' · แลกแต้ม ' + f2(b.redeem) : '');
   return '<div class="oc' + (sel ? ' picked' : '') + (viewing ? ' viewing' : '') + '">' +
     (unpaid ? '<input type="checkbox" class="occk" data-c="opick" data-n="' + esc(b.no) + '"' + (sel ? ' checked' : '') + ' aria-label="เลือกบิล ' + esc(b.no) + '">' : '<span></span>') +
     '<div class="ocinfo"><div class="ochead">' + esc(b.date) + ' <span class="mute">· ' + esc(b.no) + '</span></div><div class="mute">' + sub + '</div>' + (its ? '<div class="ocitems">' + its + '</div>' : '') + '</div>' +
     '<div class="ocamt">' + (unpaid ? '<b class="mono" style="color:var(--bad)">' + fm(b.left) + '</b>' + (b.paid ? '<span class="mute">จ่ายแล้ว ' + fm(b.paid) + '<br>จาก ' + fm(b.net) + '</span>' : '') : '<b class="mono">' + fm(b.net) + '</b>') + '</div>' +
     (sel ? '<div class="ocpay"><span>จ่ายบิลนี้</span><input class="inp mono" data-i="oamt" data-n="' + esc(b.no) + '" inputmode="decimal" value="' + esc(O.sel[b.no]) + '" aria-label="ยอดที่จ่ายบิล ' + esc(b.no) + '"><button class="btn2 sm" style="flex:0 0 auto" data-a="ofull" data-n="' + esc(b.no) + '">เต็มยอด ' + fm(b.left) + '</button></div>' : '') +
-    (b.method !== 'ยอดยกมา' ? '<div class="ocact"><button class="linkbtn" data-a="oview" data-n="' + esc(b.no) + '">' + (viewing ? 'ปิดใบเสร็จ' : 'ดูใบเสร็จ') + '</button><button class="linkbtn" data-a="billprint" data-n="' + esc(b.no) + '">พิมพ์บิลนี้</button></div>' : '') + '</div>';
+    (b.method !== 'ยอดยกมา' || lv ? '<div class="ocact"><button class="linkbtn" data-a="oview" data-n="' + esc(b.no) + '">' + (viewing ? 'ปิดใบเสร็จ' : 'ดูใบเสร็จ') + '</button><button class="linkbtn" data-a="billprint" data-n="' + esc(b.no) + '">พิมพ์บิลนี้</button></div>' : '') + '</div>';
 }
 function ordTotal() { const O = S.ord; return r2(O.d.unpaid.filter((b) => O.sel[b.no] != null).reduce((a, b) => a + nm(O.sel[b.no]), 0)); }
 function ordPayBar() {
@@ -5172,7 +5173,7 @@ function drawDebts() {
     '<div class="mute" style="font-size:12px;margin-top:8px">ตัวเลขในช่อง = ยอดที่ยังค้างของบิลวันนั้น' + (B.dbc ? ' (เฉพาะลูกค้าที่เลือก)' : '') + ' · กดวันเพื่อดูลูกค้าและบิล</div></section>';
   // ขวา
   const L = dbBills(), tot = L.reduce((a, b) => a + b.left, 0), c = B.dbc ? (B.custs || []).find((x) => x.id === B.dbc) : null;
-  const billRow = (b) => '<div class="dbbill"><span style="flex:1;min-width:0"><span class="mono">' + esc(b.no) + '</span> <span class="mute" style="font-size:13px">· ' + esc(b.date) + '</span><span class="mute" style="display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(b.method === 'ยอดยกมา' ? 'ยอดค้างยกมา' : b.items || '-') + '</span></span><span class="r"><b class="mono">' + fm(b.left) + '</b><span style="display:block"><span class="pill ' + (b.overdue ? 'bad' : '') + '">' + (b.overdue ? 'เลยกำหนด ' : 'ครบ ') + esc(b.due || '-') + '</span></span></span></div>';
+  const billRow = (b) => '<div class="dbbill"><span style="flex:1;min-width:0"><span class="mono">' + esc(b.no) + '</span> <span class="mute" style="font-size:13px">· ' + esc(b.date) + '</span><span class="mute" style="display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(b.method === 'ยอดยกมา' && !/^LV/.test(b.no) ? 'ยอดค้างยกมา' : b.items || '-') + '</span></span><span class="r"><b class="mono">' + fm(b.left) + '</b><span style="display:block"><span class="pill ' + (b.overdue ? 'bad' : '') + '">' + (b.overdue ? 'เลยกำหนด ' : 'ครบ ') + esc(b.due || '-') + '</span></span></span></div>';
   const popBtn = (id) => '<button class="btn2 dbpopb" data-a="dbpop" data-n="' + esc(id) + '">เปิด</button>';
   const groups = {}; L.forEach((b) => { const g = groups[b.cid] || (groups[b.cid] = { cid: b.cid, name: b.cust, type: b.type, t: 0, n: 0, od: 0, bills: [] }); g.t = r2(g.t + b.left); g.n++; if (b.overdue) g.od = r2(g.od + b.left); g.bills.push(b); });
   const G = Object.values(groups).sort((a, b) => b.t - a.t);
@@ -5249,7 +5250,7 @@ function drawBoCusts() {
   const cshown = list.slice((B.cpg - 1) * B.cpsz, B.cpg * B.cpsz);
   const ptc = ptOn() || B.custs.some((c) => c.pts), sumP = list.reduce((a, x) => a + x.a[0], 0), buyers = list.filter((x) => x.a[0] > 0).length;
   const owe = B.custs.reduce((a, c) => a + c.owe, 0);
-  BM('<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">ลูกค้า / อู่ / ลูกหนี้</h2><span class="mute">' + B.custs.length + ' ราย · ค้างรับรวม ' + fm(owe) + '</span><button class="btn2" data-a="cimpopen">นำเข้าลูกค้า (CSV / JSON)</button><button class="btn" data-a="cnew">+ เพิ่มลูกค้า</button></div>' + utabChips() +
+  BM('<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">ลูกค้า / อู่ / ลูกหนี้</h2><span class="mute">' + B.custs.length + ' ราย · ค้างรับรวม ' + fm(owe) + '</span><button class="btn2" data-a="cimpopen">นำเข้าลูกค้า (CSV / JSON)</button><button class="btn2" data-a="dimpopen">นำเข้าบิลค้างชำระ</button><button class="btn" data-a="cnew">+ เพิ่มลูกค้า</button></div>' + utabChips() +
     '<div style="display:flex;flex-wrap:wrap;gap:8px"><input class="inp" style="flex:1 1 220px;width:auto" data-i="uq" placeholder="ค้นชื่อ เบอร์โทร หรือทะเบียน" aria-label="ค้นหาลูกค้า" value="' + esc(B.uq || '') + '"><div class="chips">' + ['ทั้งหมด', 'อู่', 'ทั่วไป'].concat(B.custs.some((c) => c.type === 'สาขา') ? ['สาขา'] : []).map((t) => '<button class="chip' + (t === ft ? ' on' : '') + '" data-a="ut" data-n="' + t + '">' + t + '</button>').join('') + '</div></div>' +
     '<div class="cfilt"><b>ยอดซื้อ</b><select class="inp" data-c="cyear" aria-label="ปี"><option value="all"' + (cy === 'all' ? ' selected' : '') + '>ทั้งหมดตั้งแต่เริ่ม</option>' + Object.keys(years).sort().reverse().map((y) => '<option value="' + y + '"' + (y === cy ? ' selected' : '') + '>ปี ' + (Number(y) + 543) + '</option>').join('') + '</select>' +
     (cy === 'all' ? '' : '<select class="inp" data-c="cmon" aria-label="เดือน"><option value="">ทั้งปี</option>' + TH_MON.map((t, i) => { const v = String(i + 1).padStart(2, '0'); return '<option value="' + v + '"' + (v === cm ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
@@ -5384,6 +5385,35 @@ function cimpOpen() {
     rd.readAsText(f, 'utf-8');
   });
   $('#cimpg').addEventListener('change', () => { if (S.bo.cimpText) prev(); });
+}
+/* ----- นำเข้าบิลค้างชำระจาก Loyverse (ไฟล์ .json kind: srt-debts ที่เตรียมไว้) ----- */
+function dimpOpen() {
+  openModal('<h2>นำเข้าบิลค้างชำระ</h2><div class="mute">เลือกไฟล์ .json บิลค้างที่เตรียมไว้ · แต่ละบิลจะไปอยู่ในบิลค้างของลูกค้าคนนั้น พร้อมรายการสินค้า · <b>ไม่ตัดสต็อก ไม่นับเป็นยอดขาย</b> · นำเข้าซ้ำได้ บิลที่เคยนำเข้าแล้วจะข้ามให้</div>' +
+    '<input type="file" id="dimpfile" accept=".json,application/json" class="inp" style="padding:8px"><div id="dimpsum"></div>' +
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" id="dimpgo" data-a="dimpgo" disabled>นำเข้า</button></div>');
+  S.bo.dimp = null;
+  $('#dimpfile').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        let j = null; try { j = JSON.parse(String(rd.result).replace(/^﻿/, '')); } catch (x) {}
+        if (!j || j.kind !== 'srt-debts' || !Array.isArray(j.bills)) throw new Error('ไฟล์นี้ไม่ใช่ไฟล์บิลค้างชำระ (srt-debts)');
+        const C = S.bo.custs || [], dg = (x) => String(x || '').replace(/\D/g, ''), nmz = (x) => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const G = {};
+        j.bills.forEach((b) => { const n = String((b.cust || {}).name || '').trim(); const g = G[n] || (G[n] = { name: n, phone: (b.cust || {}).phone, n: 0, t: 0 }); g.n++; g.t = r2(g.t + nm(b.net)); });
+        const L = Object.values(G).sort((a, b) => b.t - a.t);
+        L.forEach((g) => { const p = dg(g.phone); g.found = C.some((c) => (p.length >= 9 && dg(c.phone) === p) || nmz(c.name) === nmz(g.name)); });
+        const tot = r2(L.reduce((a, g) => a + g.t, 0)), nNew = L.filter((g) => !g.found).length;
+        S.bo.dimp = j.bills;
+        $('#dimpsum').innerHTML = '<div class="flash" style="font-weight:400;color:var(--ink);background:var(--soft)">พบบิลค้าง <b>' + j.bills.length + '</b> บิล · ลูกค้า <b>' + L.length + '</b> ราย · รวม <b>' + fm(tot) + '</b>' + (nNew ? ' · <b>ลูกค้าใหม่ ' + nNew + ' ราย</b> (ระบบจะเพิ่มให้)' : '') + '</div>' +
+          '<div style="max-height:min(46vh,360px);overflow:auto;border:1px solid var(--line);border-radius:10px">' + L.map((g) => '<div style="display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid #f0f1f3;align-items:center"><span style="flex:1;min-width:0"><b>' + esc(g.name) + '</b>' + (g.found ? '' : ' <span class="pill">ลูกค้าใหม่</span>') + '<span class="mute" style="display:block;font-size:12.5px">' + g.n + ' บิล</span></span><b class="mono">' + fm(g.t) + '</b></div>').join('') + '</div>';
+        $('#dimpgo').disabled = !j.bills.length;
+      } catch (x) { S.bo.dimp = null; $('#dimpsum').innerHTML = '<div class="warnbox">' + esc(x.message) + '</div>'; $('#dimpgo').disabled = true; }
+    };
+    rd.onerror = () => toast('อ่านไฟล์ไม่ได้', true);
+    rd.readAsText(f, 'utf-8');
+  });
 }
 function openBalForm() {
   const c = S.bo.custs.find((x) => x.id === S.bo.cid);
@@ -5594,7 +5624,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-09f'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-10a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7069,6 +7099,13 @@ const ACT = {
   cpickall: () => { (S.bo.cd.unpaid || []).forEach((b) => { S.bo.cpick[b.no] = true; }); drawCustDetail(); },
   cnew: () => custForm(null),
   cimpopen: () => cimpOpen(),
+  dimpopen: () => dimpOpen(),
+  dimpgo: (d, el) => { if (!S.bo.dimp) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…'; call('boImportDebts', S.pin, S.bo.dimp, staff()).then((r) => {
+    closeModal(); S.bo.dimp = null;
+    openModal('<h2>นำเข้าบิลค้างชำระแล้ว</h2><div class="flash" style="font-weight:400;color:var(--ink);background:var(--oks)">เพิ่มบิลค้าง <b>' + r.added + '</b> บิล · รวม <b>' + fm(r.total) + '</b>' + (r.newCusts.length ? '<br>เพิ่มลูกค้าใหม่ ' + r.newCusts.length + ' ราย: ' + esc(r.newCusts.join(', ')) : '') + '</div>' +
+      (r.dup.length ? '<div class="mute">ข้าม ' + r.dup.length + ' บิลที่เคยนำเข้าแล้ว</div>' : '') + (r.bad.length ? '<div class="warnbox">นำเข้าไม่ได้ ' + r.bad.length + ' บิล: ' + esc(r.bad.join(' · ')) + '</div>' : '') +
+      '<button class="btn" data-a="close">ตกลง</button>');
+    S.bo.cid = null; loadInit(true); boCusts(); }).catch((e) => { el.disabled = false; el.textContent = 'นำเข้า'; boFail(e); }); },
   openbal: () => openBalForm(),
   obsave: (d, el) => { const amt = $('#ob_amt').value, note = $('#ob_note').value, dt = $('#ob_date').value, who = staff(), cid = S.bo.cid; closeModal(); bgRun('ยอดค้างยกมา', () => call('boAddOpening', S.pin, cid, amt, note, dt, who).then(() => { toast('บันทึกยอดค้างยกมาแล้ว'); loadInit(true); boCusts(); }), el); },
   cimpgo: (d, el) => { if (!S.bo.cimp) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…'; call('boImportCustomers', S.pin, S.bo.cimp.list).then((r) => { closeModal(); toast('นำเข้าลูกค้าแล้ว · เพิ่มใหม่ ' + r.added + ' · อัปเดต ' + r.updated + (r.pts ? ' · ยกแต้ม ' + r.pts + ' ราย' : '')); S.bo.cid = null; loadInit(true); boCusts(); }).catch((e) => { el.disabled = false; el.textContent = 'นำเข้า'; boFail(e); }); },
