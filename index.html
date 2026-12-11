@@ -553,6 +553,7 @@ main{padding:16px 20px 32px;width:100%}
 .cftype{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .cftype button{min-height:34px;padding:0 16px;border-radius:999px;border:1px solid #d4d7dc;background:#fff;font:inherit;font-size:14px;cursor:pointer}
 .cftype button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cfsep{width:1px;height:24px;background:#d4d7dc;margin:0 4px}.cftype button.cftier{padding:0 13px}.cftype button.cftier.on{background:#1d4ed8;border-color:#1d4ed8}
 .two>.main{flex:999 1 520px}
 .two>.side{flex:1 1 320px;max-width:400px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
@@ -1678,7 +1679,9 @@ function tierId(v) {
   return v === 'ส่ง' ? '7' : T[0].id;
 }
 const tierName = (id) => (tiers().find((t) => t.id === id) || tiers()[0]).name;
-const defTier = (c) => (c && c.type === 'สาขา' && c.btier ? tierId(c.btier) : c && (c.type === 'อู่' || c.type === 'สาขา') && tiers()[1] ? tiers()[1].id : tiers()[0].id);
+/** ระดับราคาของลูกค้า: ที่เลือกไว้ในข้อมูลลูกค้า · ลูกค้าเก่าที่ยังไม่เคยเลือก: อู่/สาขา = ระดับที่ 2 (แบบเดิม) อื่นๆ = ระดับแรก */
+const custTierName = (c) => { const T = tiers(); if (c && c.btier && T.some((t) => t.name === c.btier)) return c.btier; return c && c.id && (c.type === 'อู่' || c.type === 'สาขา') && T[1] ? T[1].name : T[0].name; };
+const defTier = (c) => (c ? tierId(custTierName(c)) : tiers()[0].id);
 const priceAt = (p, id) => (id === '6' ? p.price : id === '7' ? p.ws : (p.xp && nm(p.xp[id]) > 0 ? nm(p.xp[id]) : p.price));
 const priceOf = (p) => priceAt(p, S.tier);
 const isOpen = (p) => !(priceOf(p) > 0);
@@ -2733,7 +2736,7 @@ function drawOrders() {
     h += '<div class="cvl cvfull">' + (d.ptHist.length ? '<table class="tbl"><tr><th>วันที่</th><th>รายการ</th><th class="r">แต้ม</th></tr>' + d.ptHist.map((x) => '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.type) + (x.no ? ' <span class="mute">' + esc(x.no) + '</span>' : '') + '</td><td class="mono r" style="color:' + (x.type === 'รอชำระ' ? 'var(--mute)' : x.pts < 0 ? 'var(--bad)' : 'var(--ok)') + '">' + (x.pts > 0 ? '+' : '') + f2(x.pts) + '</td></tr>').join('') + '</table>' : '<div class="empty">ยังไม่มีประวัติแต้ม</div>') + '</div>';
   } else {
     const row = (k, v) => '<div class="cvir"><span class="mute">' + k + '</span><span>' + (v ? esc(v) : '<span class="mute">-</span>') + '</span></div>';
-    h += '<div class="cvl cvfull"><div class="cvinfo">' + row('ชื่อ', c.name) + row('ประเภท', c.type) + row('เบอร์โทร', c.phone) + row('ทะเบียนรถ', c.plate) + row('ที่อยู่', custAddr(c)) + row('เลขผู้เสียภาษี', c.tax) + row('หมายเหตุ', c.note) + row('บัตรสมาชิก', c.card) +
+    h += '<div class="cvl cvfull"><div class="cvinfo">' + row('ชื่อ', c.name) + row('ประเภท', c.type) + row('ระดับราคา', 'ราคา' + custTierName(c)) + row('เบอร์โทร', c.phone) + row('ทะเบียนรถ', c.plate) + row('ที่อยู่', custAddr(c)) + row('เลขผู้เสียภาษี', c.tax) + row('หมายเหตุ', c.note) + row('บัตรสมาชิก', c.card) +
       (c.type === 'อู่' ? row('เครดิต', (c.credit || nm(D.settings['เครดิตอู่ตั้งต้น (วัน)']) || 30) + ' วัน') + row('วงเงิน', c.limit ? fm(c.limit) + ' · ใช้ไป ' + fm(d.owe) : 'ไม่จำกัด') : '') + '</div><button class="btn2" style="margin-top:14px" data-a="custinfo">แก้ไขข้อมูลลูกค้า</button><div class="mute" style="font-size:12.5px;margin-top:8px">ประเภทลูกค้า เครดิต และวงเงิน แก้ได้ที่หลังบ้าน → ลูกค้า / อู่</div></div>';
   }
   h += '</div></div>';
@@ -3113,13 +3116,11 @@ function drawBrNote() {
 }
 /** หลังบ้าน → ลูกค้า: ช่องตั้งค่าของลูกค้าประเภทสาขา */
 function brCfHtml(f) {
-  const T = tiers(), cur = f.btier || (T[1] || T[0]).name;
   return '<div id="cfbr"' + (S.cfType === 'สาขา' ? '' : ' hidden') + '><div class="cfrow" style="align-items:flex-start"><span class="cfic" style="color:#1d4ed8;display:grid;place-items:center">' + BRICO + '</span><div class="cfbody" style="display:flex;flex-direction:column;gap:10px">' +
     '<div style="font-weight:700;color:#1d4ed8">ตั้งค่าสาขา (ขายให้ลูกค้านี้ = ส่งของไปสาขา)</div>' +
     '<label class="cff"><span>ลิงก์ระบบของสาขา (/exec)</span><input class="cfin mono" id="cf_blink" value="' + esc(f.blink || '') + '" placeholder="ไม่ใส่ก็ได้"></label>' +
     '<div class="mute" style="font-size:13px">ไม่ใส่ลิงก์ = พิมพ์บิลส่งของอย่างเดียว · ใส่ลิงก์ = ของจะไปขึ้นแจ้งเตือนให้สาขาตรวจรับ (ลิงก์ Apps Script ของสาขาที่ลงท้ายด้วย /exec)</div>' +
-    '<label class="cff"><span>ราคาตั้งต้นที่ส่งให้สาขา (แก้ได้ทุกบิลตอนส่ง)</span><select class="cfin" id="cf_btier" style="height:40px">' + T.map((t) => '<option value="' + esc(t.name) + '"' + (t.name === cur ? ' selected' : '') + '>ราคา' + esc(t.name) + '</option>').join('') + '</select></label>' +
-    '<div class="mute" style="font-size:13px">สาขารับเข้าสต็อกด้วยราคานี้เป็นราคาทุน · ยอดที่ส่งเป็นค้างชำระของสาขานี้</div></div></div></div>';
+    '<div class="mute" style="font-size:13px">ราคาที่ส่งให้สาขา = ระดับราคาที่เลือกด้านบน (แก้ได้ทุกบิลตอนส่ง) · สาขารับเข้าสต็อกด้วยราคานี้เป็นราคาทุน · ยอดที่ส่งเป็นค้างชำระของสาขานี้</div></div></div></div>';
 }
 function brCheck(id) {
   const x = (D.inbox || []).find((y) => y.id === id);
@@ -5526,9 +5527,11 @@ function custForm(c) {
   const fld = (id, lab, v, x) => '<label class="cff"><span>' + lab + '</span><input class="cfin' + ((x || {}).mono ? ' mono' : '') + '" id="' + id + '" value="' + esc(v == null ? '' : v) + '"' + ((x || {}).attr || '') + '></label>';
   const row = (k, body) => '<div class="cfrow">' + ic(k) + '<div class="cfbody">' + body + '</div></div>';
   S.cfType = f.type === 'อู่' || f.type === 'สาขา' ? f.type : 'ทั่วไป';
+  S.cfTier = custTierName(f);
   openModal('<div class="cfhead"><button class="qbtn" data-a="close" aria-label="ปิด">←</button><h2>' + (c ? 'แก้ไขลูกค้า' : 'สร้างลูกค้า') + '</h2><button class="linkbtn cfsave" data-a="cfsave" data-n="' + esc(f.id) + '">บันทึก</button></div>' +
     '<div class="cfform">' +
-    row('user', fld('cf_name', 'ชื่อลูกค้า / ชื่ออู่', f.name, { attr: ' autofocus' }) + '<div class="cftype" role="radiogroup" aria-label="ประเภทลูกค้า">' + ['อู่', 'ทั่วไป', 'สาขา'].map((t) => '<button type="button" class="' + (t === S.cfType ? 'on' : '') + '" data-a="cftype" data-n="' + t + '" role="radio" aria-checked="' + (t === S.cfType) + '">' + t + '</button>').join('') + '<span class="mute" style="font-size:12px">อู่ได้ราคาส่งอัตโนมัติ และขายเครดิตได้ · สาขา = ขายแล้วเป็นบิลส่งของ</span></div>') +
+    row('user', fld('cf_name', 'ชื่อลูกค้า / ชื่ออู่', f.name, { attr: ' autofocus' }) + '<div class="cftype" role="radiogroup" aria-label="ประเภทลูกค้า">' + ['อู่', 'ทั่วไป', 'สาขา'].map((t) => '<button type="button" class="' + (t === S.cfType ? 'on' : '') + '" data-a="cftype" data-n="' + t + '" role="radio" aria-checked="' + (t === S.cfType) + '">' + t + '</button>').join('') + '<span class="cfsep" aria-hidden="true"></span>' +
+      tiers().map((t) => '<button type="button" class="cftier' + (t.name === S.cfTier ? ' on' : '') + '" data-a="cftier" data-n="' + esc(t.name) + '" aria-pressed="' + (t.name === S.cfTier) + '">ราคา' + esc(t.name) + '</button>').join('') + '</div><div class="mute" style="font-size:12px;margin-top:4px">อู่ = ขายเครดิตได้ · สาขา = ขายแล้วเป็นบิลส่งของ · ราคา… = ระดับราคาที่ใช้อัตโนมัติเมื่อเลือกลูกค้านี้ (เปลี่ยนในบิลได้)</div>') +
     row('mail', fld('cf_email', 'อีเมล', f.email, { attr: ' type="email" inputmode="email"' })) +
     row('phone', fld('cf_phone', 'โทรศัพท์', f.phone, { attr: ' inputmode="tel"' })) +
     row('pin', fld('cf_addr', 'ที่อยู่', f.addr) + '<div class="cfg2">' + fld('cf_city', 'เขต/อำเภอ', f.city) + fld('cf_prov', 'จังหวัด', f.prov) + fld('cf_zip', 'รหัสไปรษณีย์', f.zip, { attr: ' inputmode="numeric"' }) + fld('cf_country', 'ประเทศ', f.country || 'ไทย') + '</div>') +
@@ -5848,7 +5851,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-11b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-11c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7374,9 +7377,10 @@ const ACT = {
   obsave: (d, el) => { const amt = $('#ob_amt').value, note = $('#ob_note').value, dt = $('#ob_date').value, who = staff(), cid = S.bo.cid; closeModal(); bgRun('ยอดค้างยกมา', () => call('boAddOpening', S.pin, cid, amt, note, dt, who).then(() => { toast('บันทึกยอดค้างยกมาแล้ว'); loadInit(true); boCusts(); }), el); },
   cimpgo: (d, el) => { if (!S.bo.cimp) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…'; call('boImportCustomers', S.pin, S.bo.cimp.list).then((r) => { closeModal(); toast('นำเข้าลูกค้าแล้ว · เพิ่มใหม่ ' + r.added + ' · อัปเดต ' + r.updated + (r.pts ? ' · ยกแต้ม ' + r.pts + ' ราย' : '')); S.bo.cid = null; loadInit(true); boCusts(); }).catch((e) => { el.disabled = false; el.textContent = 'นำเข้า'; boFail(e); }); },
   cedit: () => custForm(S.bo.custs.find((x) => x.id === S.bo.cid)),
-  cftype: (d) => { S.cfType = d.n; document.querySelectorAll('.cftype button').forEach((b) => { const on = b.dataset.n === d.n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const x = $('#cfcred'); if (x) x.hidden = d.n !== 'อู่'; const y = $('#cfbr'); if (y) y.hidden = d.n !== 'สาขา'; },
+  cftier: (d) => { S.cfTier = d.n; document.querySelectorAll('.cftype [data-a="cftier"]').forEach((b) => { const on = b.dataset.n === d.n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); },
+  cftype: (d) => { S.cfType = d.n; document.querySelectorAll('.cftype [data-a="cftype"]').forEach((b) => { const on = b.dataset.n === d.n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const x = $('#cfcred'); if (x) x.hidden = d.n !== 'อู่'; const y = $('#cfbr'); if (y) y.hidden = d.n !== 'สาขา'; },
   cfsave: (d, el) => { const v = (id) => $('#' + id).value.trim(); const c = { id: d.n, name: v('cf_name'), type: S.cfType || 'ทั่วไป', phone: v('cf_phone'), plate: v('cf_plate'), note: v('cf_note'), card: v('cf_card'), credit: v('cf_credit'), limit: v('cf_limit'),
-      blink: $('#cf_blink') ? v('cf_blink') : '', btier: $('#cf_btier') ? $('#cf_btier').value : '', email: v('cf_email'), addr: v('cf_addr'), city: v('cf_city'), prov: v('cf_prov'), zip: v('cf_zip'), country: v('cf_country'), tax: v('cf_tax').replace(/[\s-]/g, '') };
+      blink: $('#cf_blink') ? v('cf_blink') : '', btier: S.cfTier || '', email: v('cf_email'), addr: v('cf_addr'), city: v('cf_city'), prov: v('cf_prov'), zip: v('cf_zip'), country: v('cf_country'), tax: v('cf_tax').replace(/[\s-]/g, '') };
     if (!c.name) { toast('ใส่ชื่อลูกค้าก่อน', true); $('#cf_name').focus(); return; }
     if (c.tax && !/^\d{13}$/.test(c.tax)) { toast('เลขประจำตัวผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก', true); $('#cf_tax').focus(); return; }
     if (c.type !== 'สาขา') c.blink = '';
