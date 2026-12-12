@@ -69,6 +69,8 @@ nav.tabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .g2>.lab{justify-content:flex-end}
 .empty{padding:28px;text-align:center;color:var(--mute)}
+.empty.ld{display:flex;flex-direction:column;align-items:center;gap:4px;padding:36px 20px;font-size:15px}
+.empty.ld::before{content:"";display:block;width:130px;height:114px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 140%22%3E%3Cstyle%3E%40keyframes f%7B0%%7Btransform:translateY(-70px);opacity:0%7D15%%7Bopacity:1%7D60%%7Btransform:translateY(22px);opacity:1%7D61%,100%%7Btransform:translateY(22px);opacity:0%7D%7D%40keyframes r%7B0%,58%%7Btransform:scale(0);opacity:0%7D62%%7Bopacity:.8%7D100%%7Btransform:scale(2.6);opacity:0%7D%7D%40keyframes h%7B0%%7Bfill:%233B8BEB%7D25%%7Bfill:%238B6CF0%7D50%%7Bfill:%23F0444A%7D75%%7Bfill:%23FFA62B%7D100%%7Bfill:%233B8BEB%7D%7D%40keyframes hs%7B0%%7Bstroke:%233B8BEB%7D25%%7Bstroke:%238B6CF0%7D50%%7Bstroke:%23F0444A%7D75%%7Bstroke:%23FFA62B%7D100%%7Bstroke:%233B8BEB%7D%7D.d%7Banimation:f 1.6s ease-in infinite,h 6.4s linear infinite%7D.c%7Banimation:h 6.4s linear infinite%7D.r%7Btransform-origin:80px 96px;animation:r 1.6s ease-out infinite,hs 6.4s linear infinite%7D%3C/style%3E%3Cellipse class=%22r%22 cx=%2280%22 cy=%2296%22 rx=%2214%22 ry=%225%22 fill=%22none%22 stroke=%22%238B6CF0%22 stroke-width=%222%22/%3E%3Cpath class=%22d%22 d=%22M80 26C80 26 70 40 70 47A10 10 0 0 0 90 47C90 40 80 26 80 26Z%22/%3E%3Crect x=%2246%22 y=%2294%22 width=%2268%22 height=%2240%22 rx=%226%22 fill=%22%2315171c%22/%3E%3Crect x=%2242%22 y=%2288%22 width=%2276%22 height=%229%22 rx=%224%22 fill=%22%232a2e38%22/%3E%3Crect class=%22c%22 x=%2246%22 y=%2297%22 width=%2268%22 height=%2210%22/%3E%3Cpath d=%22M58 108v12M70 108v8M96 108v10%22 stroke-width=%226%22 stroke-linecap=%22round%22 fill=%22none%22 stroke=%22%232a2e38%22/%3E%3C/svg%3E") no-repeat center/contain}
 main{padding:16px 20px 32px;width:100%}
 /* sell */
 .sell{display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,27vw,560px);gap:18px;align-items:start}
@@ -1174,7 +1176,7 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
     <button class="pmode" id="pmode" data-a="pset" hidden></button>
     <button class="btn2" data-a="refresh" title="โหลดข้อมูลจากชีตใหม่">รีเฟรช</button>
   </header>
-  <main id="view"><div class="empty">กำลังโหลดข้อมูลจาก Google Sheet…</div></main>
+  <main id="view"><div class="empty ld">กำลังโหลดข้อมูล…</div></main>
 </div>
 <div id="modal" hidden></div>
 <div id="bgst" hidden></div>
@@ -1502,7 +1504,7 @@ function drawMe() {
 }
 /* ---------- แท็บ ลิ้นชักเก็บเงิน (กะ) ---------- */
 function renderShift() {
-  $('#view').innerHTML = '<div class="shiftwrap" id="shiftv"><div class="empty">กำลังโหลดข้อมูลกะ…</div></div>';
+  $('#view').innerHTML = '<div class="shiftwrap" id="shiftv"><div class="empty ld">กำลังโหลดข้อมูลกะ…</div></div>';
   if (!S.shift) S.shift = daySnap('shiftSnap');
   if (S.shift) { drawShift(); freshTag(true); }
   loadShift();
@@ -3787,7 +3789,7 @@ function renderBills() {
 function loadBills(silent) {
   const range = S.bills.range;
   S.bills.loading = true;
-  if (!silent && !S.bills.list.length && $('#blist')) $('#blist').innerHTML = '<div class="empty">กำลังโหลดบิล…</div>';
+  if (!silent && !S.bills.list.length && $('#blist')) $('#blist').innerHTML = '<div class="empty ld">กำลังโหลดบิล…</div>';
   return call('listBills', { range: range }).then((l) => {
     S.bills.cache[range] = l;
     S.bills.loading = false; if (range === 'today') daySnapSet('billsSnap', l); if (S.view === 'bills') freshTag(false);
@@ -3984,7 +3986,7 @@ function drawToday() {
   const head = '<div class="tdhead"><b>' + TD_DOW[dt.getDay()] + ' ' + dt.getDate() + ' ' + TD_MON[dt.getMonth()] + ' ' + (dt.getFullYear() + 543) + (t && isT ? ' <span class="mute">· ถึง ' + esc(t.time) + '</span>' : '') + '</b>' +
     '<div class="tdbtns">' + (isT ? '' : '<button class="btn2" data-a="tdday" data-n="' + tdYmd(new Date()) + '">กลับวันนี้</button>') + '<button class="btn2" data-a="tdhide">' + (T.hide ? '👁 แสดงกำไร' : '🙈 ซ่อนกำไร') + '</button><button class="btn2" data-a="printsum"' + (t ? '' : ' disabled') + '>พิมพ์สรุปยอด</button><button class="btn2" data-a="tdlock" title="ล็อกหน้านี้ ต้องใส่รหัสใหม่">🔒 ล็อก</button></div></div>';
   let right = head;
-  if (!t) right += '<section class="card"><div class="empty">กำลังสรุปยอด…</div></section>';
+  if (!t) right += '<section class="card"><div class="empty ld">กำลังสรุปยอด…</div></section>';
   else {
     const owe = t.owe || 0, got = r2(t.net - owe), oweN = (t.unpaid || []).length, pct = t.net > 0 ? Math.round(t.profit / t.net * 100) : null;
     let cmp = '';
@@ -4081,7 +4083,7 @@ function renderBo() {
   document.body.classList.remove('pedit');
   if (S.bo.home && isMob()) { boHome(); return; }
   $('#view').innerHTML = '<div class="bo"><div class="bomback"><button data-a="bopage" data-n="🏠" aria-label="กลับหน้าหลังบ้าน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>หลังบ้าน</button><b style="font-size:17px;margin-left:4px">' + esc(boLab(S.bo.page)) + '</b></div><nav class="bonav" aria-label="เมนูหลังบ้าน">' + BOPAGES.map((p) => '<button class="' + (S.bo.page === p ? 'on' : '') + '" data-a="bopage" data-n="' + esc(p) + '">' + esc(boLab(p)) + '</button>' + (p === 'หมวดสินค้า' && S.bo.page === p ? ctabNavHtml() : '') + (p === 'ลูกค้า / อู่' && S.bo.page === p ? utabNavHtml() : '')).join('') +
-    (START_VIEW === 'bo' ? '' : '<button data-a="view" data-v="bills">ประวัติบิล →</button>') + '<button data-a="logout" style="margin-top:12px;border:1px solid #3a3d44">ออกจากหลังบ้าน</button></nav><div class="bomain" id="bomain"><div class="empty">กำลังโหลด…</div></div></div>';
+    (START_VIEW === 'bo' ? '' : '<button data-a="view" data-v="bills">ประวัติบิล →</button>') + '<button data-a="logout" style="margin-top:12px;border:1px solid #3a3d44">ออกจากหลังบ้าน</button></nav><div class="bomain" id="bomain"><div class="empty ld">กำลังโหลด…</div></div></div>';
   bgShow();
   const fn = { 'ภาพรวม': boOverview, 'สินค้าและราคา': boProducts, 'หมวดสินค้า': boCats, 'สต็อก / รับสินค้าเข้า': boStock, 'ลูกค้า / อู่': boCusts, 'แต้มสะสม': boPoints, 'พนักงาน': boStaffPage, 'ลิ้นชัก / พนักงาน': boDrawerPage, 'ใบกำกับภาษี': boTaxPage, 'โปรโมชั่น': boPromo, 'ส่วนขยาย': boAddonsPage, 'รายงาน': boReport, 'ตั้งค่า': boSettings }[S.bo.page];
   fn();
@@ -5073,7 +5075,7 @@ function drawBoCats() {
 '';
   } else {
     const G = Object.keys(S.bo.addons || {});
-    h += '<section class="card" id="agbox"><div class="empty">กำลังโหลดส่วนขยาย…</div></section>' +
+    h += '<section class="card" id="agbox"><div class="empty ld">กำลังโหลดส่วนขยาย…</div></section>' +
       '<section class="card" style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0">หมวดไหนใช้ส่วนขยายอะไร</h3><div class="mute" style="font-size:13px">ติ๊กได้หลายอัน · เสร็จแล้วกด <b>บันทึกการเลือกของหมวด</b> ด้านบน</div>' +
       (G.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>หมวด</th>' + G.map((g) => '<th style="text-align:center">' + esc(g) + '</th>').join('') + '</tr></thead><tbody>' +
         C.map((c, i) => '<tr><td>' + esc(c.name) + '</td>' + G.map((g) => '<td style="text-align:center"><input type="checkbox" data-c="cadd2" data-n="' + i + '" data-g="' + esc(g) + '"' + ((c.addons || []).includes(g) ? ' checked' : '') + ' style="width:22px;height:22px" aria-label="หมวด ' + esc(c.name) + ' ใช้ ' + esc(g) + '"></td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '<div class="mute">ยังไม่มีกลุ่มส่วนขยาย สร้างกลุ่มในกล่องด้านบนก่อน</div>') + '</section>';
@@ -5514,7 +5516,7 @@ function drawDebts() {
 function dbPop(id, back) {
   if (!back || S.bo.cid !== id) { S.bo.cd = null; S.bo.cpick = {}; S.bo.camt = {}; S.bo.cexp = {}; S.bo.cpall = ''; S.bo.ctab = 'ค้างชำระ'; }
   S.bo.cid = id; S.bo.pop = id;
-  openModal('<div id="cdet" class="cdw"><div class="empty">กำลังโหลด…</div></div>');
+  openModal('<div id="cdet" class="cdw"><div class="empty ld">กำลังโหลด…</div></div>');
   const box = document.querySelector('#modal .box'); if (box) box.classList.add('dbpopbox');
   drawCustDetail(); if (!back || !S.bo.cd) loadCust();
 }
@@ -5633,7 +5635,7 @@ function drawCustDetail(keepFocus) {
     '<div class="cdks">' + kpi('ค้างทั้งหมด', fm(loading ? c.owe : owe)) + kpi('เลยกำหนด', fm(loading ? c.overdue || 0 : od), od || c.overdue ? 'bad' : '') + kpi('บิลค้าง', loading ? '…' : d.unpaid.length) + kpi('ซื้อรวม', fm(c.total), '', c.bills + ' บิล') + (ptOn() ? kpi('แต้ม', f2(c.pts || 0)) : '') + '</div>' +
     '<div class="cdhb"><button class="btn2" data-a="cedit">แก้ไข</button><button class="btn2 cdx" data-a="close" aria-label="ปิด">✕</button></div></div>';
   const tabs = '<div class="chips" style="margin-bottom:8px">' + ['ค้างชำระ', 'ประวัติซื้อ'].map((t) => '<button class="chip' + (t === tab ? ' on' : '') + '" data-a="ctab" data-n="' + t + '">' + t + (t === 'ค้างชำระ' && d.unpaid.length ? ' (' + d.unpaid.length + ')' : '') + '</button>').join('') + '</div>';
-  if (loading) h += '<div class="cdbody"><div class="cdl">' + tabs + '<div class="empty">กำลังโหลด…</div></div></div>';
+  if (loading) h += '<div class="cdbody"><div class="cdl">' + tabs + '<div class="empty ld">กำลังโหลด…</div></div></div>';
   else if (tab === 'ค้างชำระ') {
     const sel = cdSel();
     h += '<div class="cdbody"><div class="cdl">' + tabs +
@@ -5881,7 +5883,7 @@ function boReport() {
   S.bo.rm = S.bo.rm || ms[0].v; S.bo.rt = S.bo.rt || REPS[0];
   S.bo.rcache = S.bo.rcache || {};
   const go = (r) => { S.bo.rcache[S.bo.rm] = r; drawReport(); };
-  if (S.bo.rcache[S.bo.rm]) drawReport(); else { BM('<div class="empty">กำลังคำนวณรายงาน…</div>'); call('boReport', S.pin, S.bo.rm).then(go).catch(boFail); }
+  if (S.bo.rcache[S.bo.rm]) drawReport(); else { BM('<div class="empty ld">กำลังคำนวณรายงาน…</div>'); call('boReport', S.pin, S.bo.rm).then(go).catch(boFail); }
 }
 function drawReport() {
   if (S.view === 'bo' && S.bo.page !== 'รายงาน') return; // คิวบันทึกเสร็จทีหลังตอนอยู่หน้าอื่น: ไม่วาดทับหน้าที่เปิดอยู่
@@ -5992,7 +5994,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-12a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-12b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -6243,7 +6245,7 @@ function imgSecLoad(force) {
 }
 function imgSecHtml() {
   const P = S.bo.imgp || {}, D0 = P.data;
-  if (!D0 || !IMGS.style) return '<section class="card setcard"><div class="empty">กำลังโหลดรูปสินค้า…</div></section>';
+  if (!D0 || !IMGS.style) return '<section class="card setcard"><div class="empty ld">กำลังโหลดรูปสินค้า…</div></section>';
   const st = IMGS.style, L = D0.list, cnt = (s) => L.filter((x) => (x.status || '') === s).length;
   const BGT = [['white', 'ขาว'], ['color', 'สีพื้น'], ['grad', 'ไล่เฉดสี'], ['img', 'รูปพื้นหลัง']];
   const tg = (a, on, lab) => '<label class="imgtg">' + ckBtn(on, a, null, lab) + '<span>' + lab + '</span></label>';
@@ -6363,7 +6365,7 @@ function txDoc(t) {
 function boTaxPage() {
   const X = S.bo.txs || (S.bo.txs = {});
   if (X.doc) { drawTxEdit(); return; }
-  BM('<div class="empty">กำลังโหลด…</div>');
+  BM('<div class="empty ld">กำลังโหลด…</div>');
   call('boTaxList', S.pin).then((l) => { X.list = l; drawTxList(); }).catch(boFail);
 }
 function drawTxList() {
@@ -7486,7 +7488,7 @@ const ACT = {
   cntsave: (d, el) => { const list = Object.keys(S.bo.counts).filter((k) => String(S.bo.counts[k]).trim() !== '').map((k) => ({ key: k, counted: S.bo.counts[k] })); if (!list.length) { toast('ยังไม่ได้ใส่จำนวนที่นับ', true); return; } bgRun('ปรับสต็อก', () => call('boCount', S.pin, list, staff()).then((r) => { toast('ปรับสต็อก ' + r.count + ' รายการแล้ว'); S.bo.counts = {}; loadInit(true); boStock(); }), el); },
   lowonly: (d) => { S.bo.lowOnly = d.n === '1'; drawBoStock(); },
   ut: (d) => { S.bo.ut = d.n; drawBoCusts(); },
-  utabs: (d) => { if (!$('#modal').hidden) closeModal(); S.bo.utabs = d.n; document.querySelectorAll('.bonav .bosub').forEach((b) => b.classList.toggle('on', b.dataset.n === d.n)); if (d.n === 'ค้างชำระ') $('#bomain').innerHTML = '<div class="empty">กำลังโหลด…</div>'; boCusts(); window.scrollTo(0, 0); },
+  utabs: (d) => { if (!$('#modal').hidden) closeModal(); S.bo.utabs = d.n; document.querySelectorAll('.bonav .bosub').forEach((b) => b.classList.toggle('on', b.dataset.n === d.n)); if (d.n === 'ค้างชำระ') $('#bomain').innerHTML = '<div class="empty ld">กำลังโหลด…</div>'; boCusts(); window.scrollTo(0, 0); },
   dbmon: (d) => { const B = S.bo, [y, m] = B.dbm.split('-').map(Number), t = new Date(y, m - 1 + Number(d.n), 1); B.dbm = ymdOf(t).slice(0, 7); B.dbday = null; drawDebts(); },
   dbper: (d) => { const B = S.bo; B.dbp = d.n; B.dbday = null;
     if (d.n === 'c' && !B.dbf && !B.dbt) { const [y, m] = B.dbm.split('-').map(Number); B.dbf = B.dbm + '-01'; B.dbt = B.dbm + '-' + String(new Date(y, m, 0).getDate()).padStart(2, '0'); }
