@@ -560,6 +560,43 @@ main{padding:16px 20px 32px;width:100%}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .kpi b{display:block;font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:500}
 .bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+/* ยอดขายวันนี้ (แบบ A) */
+.tdpage h3{margin:0 0 8px;font-size:16px}
+.tdgrid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}
+.tdleft{display:flex;flex-direction:column;gap:12px}
+.tdcalbox{padding:12px 14px}
+.tdcalh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tdcalh .btn2{min-height:36px;padding:0 12px}
+.tdseg{display:flex;gap:4px;background:#f0f1f3;border-radius:11px;padding:3px;margin-bottom:8px}
+.tdseg button{flex:1;border:0;border-radius:9px;padding:7px 8px;font:inherit;font-size:14px;background:transparent;color:#4b5563;min-height:36px}
+.tdseg button.on{background:#16181d;color:#fff;font-weight:600}.tdseg button:disabled{opacity:.4}
+.tdtabs{max-width:460px;margin-bottom:10px}.tdtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tdcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.tdcal .dw{font-size:12px;color:var(--mute);text-align:center;padding:3px 0}
+.tdcal .cd{border:1px solid #eceef1;border-radius:9px;padding:4px 6px;min-height:46px;background:#fff;font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:var(--ink)}
+.tdcal .cd b{font-size:13px;font-weight:600}.tdcal .cd .v{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600}.tdcal .cd .v.neg{color:var(--bad)}
+.tdcal .cd.on{outline:2.5px solid #16181d;outline-offset:-1px}
+.tdcal .cd.td b{background:var(--acc);color:#fff;border-radius:99px;padding:0 6px;align-self:flex-start}
+.tdcal .cd.fu{opacity:.35;cursor:default}
+.tdmon{padding:12px 16px;background:#f7f9ff;border-color:#d7e2ff;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.tdmon>div{display:flex;justify-content:space-between}
+.tdhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tdhead>b{font-size:18px}.tdhead .mute{font-size:14px;font-weight:400}
+.tdbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tdtop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:12px}
+.tdbigs{display:flex;gap:26px;flex-wrap:wrap}
+.tdlab{font-size:13px}.tdbig{font-size:30px;font-weight:700;line-height:1.15}
+.tdprof{display:flex;gap:16px;align-items:center;border-left:1px solid #eceef1;padding-left:20px}
+.tdring{flex:none;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tdring>div{width:68px;height:68px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tdring b{font-size:18px}.tdring span{font-size:11px;color:var(--mute)}
+.tdpf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+.tdpt td,.tdpt th{padding:7px 8px;font-size:14px}
+.tdpbar{display:flex;gap:6px;align-items:center}.tdpbar .tr{flex:1;height:8px;background:#eef0f2;border-radius:9px;overflow:hidden}.tdpbar i{display:block;height:100%;background:#1d4ed8}.tdpbar .mono{font-size:12px;min-width:34px;text-align:right}
+.tdrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid #eef0f2;font-size:14.5px}
+.tdbot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
+.tdmix{display:flex;gap:10px;align-items:center}.tdmix>span{font-size:22px}
+@media (max-width:1100px){.tdgrid,.tdbot,.tdpf{grid-template-columns:1fr}.tdtop{grid-template-columns:1fr}.tdprof{border-left:0;padding-left:0;border-top:1px solid #eceef1;padding-top:12px}}
+@media (max-width:600px){.tdbig{font-size:24px}.tdbigs{gap:16px}}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}
 .bar span.tr{background:var(--soft);border-radius:6px}
 .cols{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid #d4d7dc}
@@ -1203,7 +1240,7 @@ let FRESH_T = null;
 function freshenLater() {
   clearTimeout(FRESH_T);
   FRESH_T = setTimeout(() => {
-    if (S.view !== 'today') refreshToday(); if (S.view !== 'bills') loadBills(true); if (dw().on && S.view !== 'drawer') loadShift(true);
+    if (S.view === 'today') tdLoad(true); if (S.view !== 'bills') loadBills(true); if (dw().on && S.view !== 'drawer') loadShift(true);
   }, 3000);
 }
 function call(fn) {
@@ -1273,6 +1310,7 @@ function checkVer(now) {
     if (v === D.ver) return;
     D.ver = v; clearCache();
     if (S.view === 'sell' || S.view === 'today' || S.view === 'bills') refreshSell();
+    if (S.view === 'today' && S.td && S.td.pin && $('#modal').hidden) tdLoad(true);
     else if (S.view === 'bo' && S.pin) { const go = $('#modal').hidden && !boBusy(); loadInit(true).then(() => { if (go && $('#modal').hidden && !boBusy()) renderBo(); }); } // ข้อมูลใหม่โหลดเสมอ (เช่น สถานะรูปในคิว) แต่ไม่วาดทับสิ่งที่กำลังทำ
   }).catch(() => { verBusy = false; });
 }
@@ -1527,6 +1565,7 @@ function bmenuDrawerItems() {
 }
 
 function render() {
+  if (S.view !== 'today' && S.td && S.td.pin) tdLock(); // ออกจากหน้ายอดขาย = ล็อก ต้องใส่รหัสใหม่
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === S.view));
   { const mq = $('#mquick'); if (mq) { const toWd = S.view !== 'wd'; mq.dataset.v = toWd ? 'wd' : 'sell'; mq.textContent = toWd ? '🧪 เบิก' : '🛒 ขาย'; mq.classList.toggle('wd', toWd); } }
   { const ob = document.querySelector('#tabs button.on'), ml = $('#mmlab'); if (ml && ob) ml.textContent = ob.textContent; document.body.classList.remove('mmopen'); const mb = $('#mmenu'); if (mb) mb.setAttribute('aria-expanded', 'false'); }
@@ -3860,44 +3899,145 @@ function doVoid(btn) {
     }));
 }
 
-/* ================= ยอดขายวันนี้ ================= */
-function renderToday() {
-  if (!S.today || S.todayDay !== dayKey()) { S.today = daySnap('todaySnap'); S.todayDay = dayKey(); }
-  if (S.today) { drawToday(); freshTag(true); } else $('#view').innerHTML = '<div class="empty">กำลังสรุปยอดวันนี้…</div>';
-  refreshToday();
+/* ================= ยอดขายวันนี้ (ต้องใส่รหัสเจ้าของร้านทุกครั้งที่เข้า) ================= */
+const TD_DOW = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+const TD_MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const tdYmd = (d) => d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+const tdDt = (ymd) => new Date(Number(ymd.slice(0, 4)), Number(ymd.slice(4, 6)) - 1, Number(ymd.slice(6, 8)));
+function tdS() {
+  if (!S.td) S.td = { pin: '', sel: tdYmd(new Date()), ym: tdYmd(new Date()).slice(0, 6), mode: 'sale', tab: 'ov', hide: false, days: {}, cals: {}, busy: {} };
+  return S.td;
 }
-function refreshToday() {
-  if (S.todayLoading) return; S.todayLoading = true;
-  return call('todaySummary').then((t) => {
-    S.todayLoading = false; S.today = t; S.todayDay = dayKey(); daySnapSet('todaySnap', t);
-    if (S.counted === '' && t.closed) S.counted = String(t.closed.counted);
-    if (S.view === 'today') { freshTag(false); if (!typing()) drawToday(); }
-  }).catch((e) => { S.todayLoading = false; if (S.view === 'today') freshTag(false); if (S.view === 'today' && !S.today) fail(e); });
+/** ล็อกหน้า (ออกจากหน้า / กดล็อก): ลืมรหัสและข้อมูลทั้งหมด */
+function tdLock() { const T = tdS(); T.pin = ''; T.days = {}; T.cals = {}; T.busy = {}; T.hide = false; }
+const tdDay = () => { const T = tdS(); return T.days[T.sel] || null; };
+function renderToday() {
+  const T = tdS();
+  if (!T.pin) {
+    $('#view').innerHTML = '<div class="card" style="max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">🔒 ยอดขายวันนี้</h2><div class="mute">ใส่รหัสเจ้าของร้านเพื่อดูยอดขายและกำไร</div>' +
+      '<input class="inp mono" id="tdpin" data-k="tdpin" type="password" inputmode="numeric" autocomplete="off" aria-label="รหัสเจ้าของร้าน" autofocus><button class="btn" data-a="tdlogin">ดูยอดขาย</button></div>';
+    setTimeout(() => { const p = $('#tdpin'); if (p) p.focus(); }, 30);
+    return;
+  }
+  drawToday(); tdLoad(true);
+}
+function tdLogin(el) {
+  const pin = ($('#tdpin') || {}).value ? $('#tdpin').value.trim() : '';
+  if (!pin) { toast('ใส่รหัสเจ้าของร้านก่อน', true); return; }
+  const T = tdS(), now = tdYmd(new Date());
+  el.disabled = true;
+  Promise.all([call('dayReport', pin, now), call('dayCal', pin, now.slice(0, 6))]).then((r) => {
+    if (S.view !== 'today') return;
+    T.pin = pin; T.sel = now; T.ym = now.slice(0, 6); T.tab = 'ov'; T.days = {}; T.cals = {}; T.days[now] = r[0]; T.cals[T.ym] = r[1];
+    if (S.counted === '' && r[0].closed) S.counted = String(r[0].closed.counted);
+    drawToday();
+  }).catch((e) => { el.disabled = false; fail(e); const p = $('#tdpin'); if (p) { p.value = ''; p.focus(); } });
+}
+/** โหลดวันที่เลือก + ปฏิทินเดือนที่เปิด (force = โหลดใหม่แม้มีอยู่แล้ว) */
+function tdLoad(force) {
+  const T = tdS(), pin = T.pin;
+  if (!pin) return;
+  const get = (fn, key, store) => {
+    if (T.busy[fn + key] || (!force && store[key])) return;
+    T.busy[fn + key] = 1; freshTag(true);
+    call(fn, pin, key).then((r) => {
+      delete T.busy[fn + key];
+      if (T.pin !== pin) return;
+      store[key] = r;
+      if (S.view === 'today') { freshTag(Object.keys(T.busy).length > 0); if (!typing()) drawToday(); }
+    }).catch((e) => {
+      delete T.busy[fn + key]; if (S.view === 'today') freshTag(false);
+      if (/รหัสเจ้าของร้าน/.test(String((e && e.message) || e))) { tdLock(); if (S.view === 'today') renderToday(); }
+      fail(e);
+    });
+  };
+  get('dayReport', T.sel, T.days); get('dayCal', T.ym, T.cals);
+}
+const tdK = (n) => { n = Math.abs(n); return n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(Math.round(n)); };
+function tdCal() {
+  const T = tdS(), c = T.cals[T.ym], y = Number(T.ym.slice(0, 4)), m = Number(T.ym.slice(4, 6)) - 1;
+  const today = tdYmd(new Date()), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+  const prof = T.mode === 'profit' && !T.hide, days = (c && c.days) || {};
+  const mx = Math.max.apply(null, Object.keys(days).map((k) => Math.max(0, prof ? days[k].p : days[k].s)).concat([1]));
+  let g = '<div class="tdcal">' + ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'].map((t) => '<div class="dw">' + t + '</div>').join('');
+  for (let i = 0; i < first; i++) g += '<div></div>';
+  for (let d = 1; d <= n; d++) {
+    const key = T.ym + ('0' + d).slice(-2), x = days[d], fut = key > today, v = x ? (prof ? x.p : x.s) : 0;
+    const bg = x && v > 0 ? 'background:rgba(' + (prof ? '37,99,235' : '30,123,52') + ',' + (0.1 + v / mx * 0.55).toFixed(2) + ')' : '';
+    g += '<button class="cd' + (key === T.sel ? ' on' : '') + (key === today ? ' td' : '') + (fut ? ' fu' : '') + '"' + (fut ? ' disabled' : ' data-a="tdday" data-n="' + key + '"') + ' style="' + bg + '" aria-label="วันที่ ' + d + '"><b>' + d + '</b>' + (x ? '<span class="v' + (v < 0 ? ' neg' : '') + '">' + (v < 0 ? '−' : '') + tdK(v) + '</span>' : '') + '</button>';
+  }
+  g += '</div>';
+  const nowYm = today.slice(0, 6);
+  return '<section class="card tdcalbox"><div class="tdcalh"><button class="btn2" data-a="tdmon" data-n="-1" aria-label="เดือนก่อน">◀</button><b>' + TD_MON[m] + ' ' + (y + 543) + '</b><button class="btn2" data-a="tdmon" data-n="1" aria-label="เดือนถัดไป"' + (T.ym >= nowYm ? ' disabled' : '') + '>▶</button></div>' +
+    '<div class="tdseg">' + [['sale', 'ยอดขาย'], ['profit', 'กำไร']].map((x) => '<button class="' + ((T.mode === x[0] && !(x[0] === 'profit' && T.hide)) || (x[0] === 'sale' && T.hide) ? 'on' : '') + '" data-a="tdmode" data-n="' + x[0] + '"' + (x[0] === 'profit' && T.hide ? ' disabled' : '') + '>' + x[1] + '</button>').join('') + '</div>' + g +
+    '<div class="mute" style="font-size:12px;margin-top:8px">' + (!c ? 'กำลังโหลดเดือนนี้…' : prof ? 'สีฟ้าเข้ม = กำไรมาก · กำไรเดือนนี้ <b class="mono" style="color:#1d4ed8">' + fm(c.profit) + '</b>' : 'สีเขียวเข้ม = ขายมาก · ยอดขายเดือนนี้ <b class="mono" style="color:var(--ink)">' + fm(c.sale) + '</b>') + '</div></section>' +
+    (c ? '<section class="card tdmon"><div><span>กำไรเดือนนี้</span><b class="mono" style="color:#1d4ed8">' + (T.hide ? '•••' : fm(c.profit)) + '</b></div><div><span>ยอดขายเดือนนี้</span><b class="mono">' + fm(c.sale) + '</b></div><div><span>ค้างจากบิลเดือนนี้</span><b class="mono" style="color:var(--bad)">' + fm(c.left) + '</b></div></section>' : '');
+}
+function tdRing(pct) {
+  const p = Math.max(0, Math.min(100, pct || 0));
+  return '<div class="tdring" style="background:conic-gradient(#1d4ed8 ' + (p * 3.6) + 'deg,#e5e9f2 0)"><div><b class="mono">' + (pct == null ? '-' : pct + '%') + '</b><span>กำไร</span></div></div>';
+}
+function drawToday() {
+  const T = tdS();
+  if (S.view !== 'today' || !T.pin) return;
+  const t = tdDay(), c = T.cals[T.ym], dt = tdDt(T.sel), isT = T.sel === tdYmd(new Date());
+  const head = '<div class="tdhead"><b>' + TD_DOW[dt.getDay()] + ' ' + dt.getDate() + ' ' + TD_MON[dt.getMonth()] + ' ' + (dt.getFullYear() + 543) + (t && isT ? ' <span class="mute">· ถึง ' + esc(t.time) + '</span>' : '') + '</b>' +
+    '<div class="tdbtns">' + (isT ? '' : '<button class="btn2" data-a="tdday" data-n="' + tdYmd(new Date()) + '">กลับวันนี้</button>') + '<button class="btn2" data-a="tdhide">' + (T.hide ? '👁 แสดงกำไร' : '🙈 ซ่อนกำไร') + '</button><button class="btn2" data-a="printsum"' + (t ? '' : ' disabled') + '>พิมพ์สรุปยอด</button><button class="btn2" data-a="tdlock" title="ล็อกหน้านี้ ต้องใส่รหัสใหม่">🔒 ล็อก</button></div></div>';
+  let right = head;
+  if (!t) right += '<section class="card"><div class="empty">กำลังสรุปยอด…</div></section>';
+  else {
+    const owe = t.owe || 0, got = r2(t.net - owe), oweN = (t.unpaid || []).length, pct = t.net > 0 ? Math.round(t.profit / t.net * 100) : null;
+    let cmp = '';
+    if (c && !T.hide) {
+      const others = Object.keys(c.days).filter((k) => Number(k) !== dt.getDate() && c.days[k].n > 0).map((k) => c.days[k].p);
+      if (others.length >= 2 && t.bills) { const avg = others.reduce((a, b) => a + b, 0) / others.length; if (avg > 0) { const dif = Math.round((t.profit - avg) / avg * 100); cmp = ' · <span style="color:' + (dif >= 0 ? 'var(--ok)' : 'var(--bad)') + '">' + (dif >= 0 ? 'สูงกว่า' : 'ต่ำกว่า') + 'เฉลี่ย ' + Math.abs(dif) + '%</span>'; } }
+    }
+    const big = (lab, v, col) => '<div><div class="mute tdlab">' + lab + '</div><div class="mono tdbig"' + (col ? ' style="color:' + col + '"' : '') + '>' + fm(v) + '</div></div>';
+    right += '<section class="card tdtop"><div><div class="tdbigs">' + big('ยอดขายทั้งหมด · ' + t.bills + ' บิล', t.net) + big('ได้เงินแล้ว', got, 'var(--ok)') + big('ยังค้าง · ' + oweN + ' บิล', owe, 'var(--bad)') + '</div>' +
+      '<div class="mute tdlab" style="margin-top:8px">' + (t.debt && t.debt.total ? '+ รับชำระหนี้ ' + fm(t.debt.total) + ' · ' : '') + 'เงินเข้า' + (isT ? 'วันนี้' : 'วันนั้น') + ' <b class="mono" style="color:var(--ink)">' + fm(got + ((t.debt && t.debt.total) || 0)) + '</b>' + (t.voids ? ' · ยกเลิก ' + t.voids + ' บิล (' + fm(t.voidAmt) + ' ไม่นับรวม)' : '') + '</div></div>' +
+      '<div class="tdprof">' + (T.hide ? '<div class="mute" style="padding:20px 0">กำไรซ่อนอยู่ · กด 👁 แสดงกำไร</div>' : tdRing(pct) + '<div><div class="mute tdlab">กำไร' + (isT ? 'วันนี้' : '') + '</div><div class="mono tdbig" style="color:#1d4ed8">' + fm(t.profit) + '</div><div class="mute tdlab">ต้นทุน ' + fm(r2(t.net - t.profit)) + cmp + '</div></div>') + '</div></section>';
+    right += '<div class="tdseg tdtabs">' + [['ov', 'ภาพรวม'], ['pf', 'กำไร'], ['dw', 'ลิ้นชัก / ปิดยอด']].map((x) => '<button class="' + (T.tab === x[0] ? 'on' : '') + '" data-a="tdtab" data-n="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    right += T.tab === 'pf' ? tdProfTab(t) : T.tab === 'dw' ? tdDrawTab(t, isT) : tdOvTab(t);
+  }
+  const bottom = !t ? '' : '<div class="tdbot"><section class="card"><h3>ยอดขายตามหมวด</h3>' + (t.cats.length ? bars(t.cats, (x) => x.amt, (x) => fm(x.amt)) : '<div class="mute">ยังไม่มีการขาย</div>') + '</section>' +
+    '<section class="card"><h3>ตามระดับราคา</h3>' + ((t.byTier || []).length ? bars(t.byTier.map((x) => ({ name: 'ราคา' + x.name + ' · ' + x.bills + ' บิล', v: x.amt })), (x) => x.v, (x) => fm(x.v)) : '<div class="mute">ยังไม่มีการขาย</div>') +
+    '<h3 style="margin-top:14px">งานผสมสี</h3><div class="tdmix"><span>🎨</span><div><b>' + fq(t.mixJobs) + ' งาน</b> · ' + fq(t.mixLiters) + ' ลิตร' + (t.mixJobs ? '<div class="mute" style="font-size:13px">เฉลี่ย ' + fq(Math.round(t.mixLiters / t.mixJobs * 10) / 10) + ' ลิตร/งาน</div>' : '') + '</div></div>' +
+    '<h3 style="margin-top:14px">ขายดี' + (isT ? 'วันนี้' : '') + '</h3>' + (t.top.length ? t.top.map((x) => '<div class="tdrow"><span>' + esc(x.name) + '</span><span class="mute">' + fq(x.qty) + ' ' + esc(x.unit) + '</span></div>').join('') : '<div class="mute">ยังไม่มีการขาย</div>') + '</section></div>';
+  $('#view').innerHTML = '<div class="tdpage"><div class="tdgrid"><div class="tdleft">' + tdCal() + '</div><div class="tdright">' + right + '</div></div>' + bottom + '</div>';
+  updDiff();
+}
+function tdOvTab(t) {
+  const u = t.unpaid || [];
+  return '<div class="kpis" style="margin-bottom:12px">' + t.byMethod.filter((m) => m.amt || m.bills || ['เงินสด', 'โอน/พร้อมเพย์'].includes(m.name)).map((m) => '<div class="kpi"><span class="mute">' + esc(m.name) + '</span><b' + (/ค้าง|เครดิต/.test(m.name) && m.amt ? ' style="color:var(--bad)"' : '') + '>' + fm(m.amt) + '</b><span class="mute">' + m.bills + ' บิล</span></div>').join('') + '</div>' +
+    '<section class="card"><h3>บิลขายเชื่อ / ค้างชำระ' + (u.length ? ' · ' + u.length + ' บิล' : '') + '</h3>' + (u.length ? u.map((x) => '<div class="tdrow"><span>' + esc(x.cust || 'ลูกค้าทั่วไป') + ' <span class="mute mono" style="font-size:12.5px">' + esc(x.no) + ' · ' + esc(x.time) + '</span></span><span class="mono">' + fm(x.amt) + (x.paid ? ' <span class="pill ok">จ่ายแล้ว</span>' : x.left < x.amt ? ' <span class="mute" style="font-size:12.5px">เหลือ ' + fm(x.left) + '</span>' : '') + '</span></div>').join('') : '<div class="mute">ไม่มีบิลค้างชำระ</div>') +
+    (t.debt && t.debt.count ? '<div class="mute" style="font-size:13px;margin-top:8px">รับชำระหนี้ ' + t.debt.count + ' รายการ · ' + fm(t.debt.total) + (t.debt.cash ? ' (เงินสด ' + fm(t.debt.cash) + ')' : '') + '</div>' : '') + '</section>';
+}
+function tdProfTab(t) {
+  if (tdS().hide) return '<section class="card"><div class="empty">กำไรซ่อนอยู่ · กด 👁 แสดงกำไร</div></section>';
+  const pc = t.pcat || [], a = t.padj || {}, mxp = Math.max.apply(null, pc.map((c) => c.sale > 0 ? c.profit / c.sale : 0).concat([0.01]));
+  const adj = [['ส่วนลด / แลกแต้ม', a.disc], ['เบิกใช้อื่นๆ', a.wdOther], ['ส่วนต่างทุนรับเข้า', a.costVar]].filter((x) => Math.abs(x[1] || 0) >= 0.01);
+  return '<div class="tdpf"><section class="card"><h3>กำไรตามหมวด</h3><div class="scroll"><table class="tbl tdpt"><thead><tr><th>หมวด</th><th class="r">ขาย</th><th class="r">ต้นทุน</th><th class="r">กำไร</th><th style="width:130px">% กำไร</th></tr></thead><tbody>' +
+    (pc.length ? pc.map((c) => { const p = c.sale > 0 ? Math.round(c.profit / c.sale * 100) : 0; return '<tr><td>' + esc(c.name) + '</td><td class="r mono">' + fm(c.sale) + '</td><td class="r mono mute">' + fm(c.cost) + '</td><td class="r mono" style="color:' + (c.profit < 0 ? 'var(--bad)' : '#1d4ed8') + ';font-weight:600">' + fm(c.profit) + '</td><td><div class="tdpbar"><span class="tr"><i style="width:' + Math.max(0, Math.round((c.sale > 0 ? c.profit / c.sale : 0) / mxp * 100)) + '%"></i></span><span class="mono">' + p + '%</span></div></td></tr>'; }).join('') : '<tr><td colspan="5" class="mute">ยังไม่มีการขาย</td></tr>') + '</tbody></table></div>' +
+    (adj.length ? '<div class="mute" style="font-size:13px;margin-top:8px">หัก ' + adj.map((x) => x[0] + ' ' + fm(x[1])).join(' · ') + ' → กำไรรวม <b class="mono" style="color:#1d4ed8">' + fm(t.profit) + '</b></div>' : '') + '</section>' +
+    '<section class="card"><h3>กำไรดี' + (t.isToday ? 'วันนี้' : '') + '</h3>' + ((t.ptop || []).length ? t.ptop.map((x) => '<div class="tdrow"><span>' + esc(x.name) + '</span><b class="mono" style="color:' + (x.profit < 0 ? 'var(--bad)' : '#1d4ed8') + '">' + fm(x.profit) + '</b></div>').join('') : '<div class="mute">ยังไม่มีการขาย</div>') +
+    ((t.missCost || []).length ? '<div class="mute" style="font-size:12.5px;margin-top:8px" title="' + esc(t.missCost.join(', ')) + '">⚠ ไม่มีต้นทุน ' + t.missCost.length + ' รายการ (' + esc(t.missCost.slice(0, 3).join(', ')) + (t.missCost.length > 3 ? ' …' : '') + ') · กำไรจึงสูงเกินจริง ใส่ทุนที่หลังบ้าน</div>' : '') + '</section></div>';
+}
+function tdDrawTab(t, isT) {
+  const sale = r2(t.expectCash - t.float - ((t.debt && t.debt.cash) || 0) - (t.cashIn || 0) + (t.cashOut || 0));
+  let h = '<section class="card"><h3>ตรวจเงินในลิ้นชัก</h3>' + (t.closed ? '<div class="flash" style="margin-bottom:10px">ปิดยอดแล้วเมื่อ ' + esc(t.closed.at) + ' โดย ' + esc(t.closed.by) + ' · นับเงินได้ ' + fm(t.closed.counted) + ' · ส่วนต่าง ' + fm(t.closed.diff) + '</div>' : !isT ? '<div class="mute" style="margin-bottom:10px">วันนั้นไม่ได้ปิดยอด</div>' : '') +
+    '<div class="tot" style="padding-top:0"><span>เงินทอนตั้งต้น' + (t.opened === false ? ' <span class="pill warn">ยังไม่ได้เปิดวัน ใช้ค่าตั้งต้น</span>' : t.opened ? ' (นับตอนเปิดวัน)' : '') + '</span><span class="mono r">' + fm(t.float) + '</span><span>เงินสดจากการขาย</span><span class="mono r">' + fm(sale) + '</span>' + (t.debt && t.debt.cash ? '<span>รับชำระหนี้ (เงินสด)</span><span class="mono r">' + fm(t.debt.cash) + '</span>' : '') + (t.cashIn ? '<span>นำเงินเข้า</span><span class="mono r">+' + fm(t.cashIn) + '</span>' : '') + (t.cashOut ? '<span>เบิกเงินออก</span><span class="mono r">−' + fm(t.cashOut) + '</span>' : '') + '<span><b>ควรมีในลิ้นชัก</b></span><span class="mono r"><b>' + fm(t.expectCash) + '</b></span></div>';
+  if (isT) {
+    h += dw().on ? '<button class="btn2" style="margin-top:12px" data-a="view" data-v="drawer">ปิดกะที่แท็บลิ้นชักเก็บเงิน</button>' :
+      '<label class="lab" style="margin-top:12px">นับเงินได้จริง (บาท)<input class="inp mono" style="font-size:22px;height:52px" data-i="counted" inputmode="decimal" value="' + esc(S.counted) + '"></label><div id="diff" style="margin-top:10px"></div><button class="btnacc" style="margin-top:10px;width:100%" data-a="closeday">' + (t.closed ? 'ปิดยอดอีกครั้ง' : 'ปิดยอดวันนี้') + '</button>';
+  }
+  return h + '</section>';
 }
 function bars(list, val, lab) {
   const mx = Math.max.apply(null, list.map(val).concat([1]));
   return list.map((x) => '<div class="bar"><span>' + esc(x.name) + '</span><span class="tr"><i style="width:' + Math.max(1, Math.round(val(x) / mx * 100)) + '%"></i></span><span class="mono r">' + lab(x) + '</span></div>').join('');
 }
-function drawToday() {
-  const t = S.today;
-  if (S.view !== 'today' || !t) return;
-  setTimeout(() => freshTag(!!S.todayLoading), 0);
-  $('#view').innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px"><div style="flex:1 1 360px"><div class="mute">สรุปยอดขาย ' + esc(t.date) + ' · ถึง ' + esc(t.time) + '</div>' +
-    '<div class="mono" style="font-size:40px;font-weight:700;line-height:1.1">' + fm(t.net) + '</div><div class="mute">' + t.bills + ' บิล' + (t.voids ? ' · ยกเลิก ' + t.voids + ' บิล (' + fm(t.voidAmt) + ' ไม่นับรวม)' : '') + '</div></div>' +
-    '<button class="btn2" data-a="printsum">พิมพ์สรุปยอด</button>' + (dw().on ? '<button class="btn2" data-a="view" data-v="drawer">ปิดกะที่แท็บลิ้นชักเก็บเงิน</button>' : '<button class="btnacc" data-a="closeday">' + (t.closed ? 'ปิดยอดอีกครั้ง' : 'ปิดยอดวันนี้') + '</button>') + '</div>' +
-    (t.closed ? '<div class="flash" style="margin-bottom:14px">ปิดยอดแล้วเมื่อ ' + esc(t.closed.at) + ' โดย ' + esc(t.closed.by) + ' · นับเงินได้ ' + fm(t.closed.counted) + ' · ส่วนต่าง ' + fm(t.closed.diff) + '</div>' : '') +
-    '<div class="kpis" style="margin-bottom:16px">' + t.byMethod.map((m) => '<div class="kpi"><span class="mute">' + esc(m.name) + '</span><b>' + fm(m.amt) + '</b><span class="mute">' + m.bills + ' บิล</span></div>').join('') + '</div>' +
-    '<div class="two"><section class="card main"><h3 style="margin:0 0 8px">ตรวจเงินในลิ้นชัก</h3>' +
-    '<div class="tot" style="padding-top:0"><span>เงินทอนตั้งต้น' + (t.opened === false ? ' <span class="pill warn">ยังไม่ได้เปิดวัน ใช้ค่าตั้งต้น</span>' : t.opened ? ' (นับตอนเปิดวัน)' : '') + '</span><span class="mono r">' + fm(t.float) + '</span><span>เงินสดจากการขาย</span><span class="mono r">' + fm(t.expectCash - t.float - ((t.debt && t.debt.cash) || 0) - (t.cashIn || 0) + (t.cashOut || 0)) + '</span>' + (t.debt && t.debt.cash ? '<span>รับชำระหนี้ (เงินสด)</span><span class="mono r">' + fm(t.debt.cash) + '</span>' : '') + (t.cashIn ? '<span>นำเงินเข้า</span><span class="mono r">+' + fm(t.cashIn) + '</span>' : '') + (t.cashOut ? '<span>เบิกเงินออก</span><span class="mono r">−' + fm(t.cashOut) + '</span>' : '') + '<span><b>ควรมีในลิ้นชัก</b></span><span class="mono r"><b>' + fm(t.expectCash) + '</b></span></div>' +
-    '<label class="lab" style="margin-top:12px">นับเงินได้จริง (บาท)<input class="inp mono" style="font-size:22px;height:52px" data-i="counted" inputmode="decimal" value="' + esc(S.counted) + '"></label><div id="diff" style="margin-top:10px"></div></section>' +
-    '<section class="card side"><h3 style="margin:0 0 8px">ตามระดับราคา</h3>' + ((t.byTier || []).length ? bars(t.byTier.map((x) => ({ name: 'ราคา' + x.name + ' · ' + x.bills + ' บิล', v: x.amt })), (x) => x.v, (x) => fm(x.v)) : '<div class="mute">ยังไม่มีการขาย</div>') +
-    '<h3 style="margin:14px 0 6px">งานผสมสี</h3><div>' + fq(t.mixJobs) + ' งาน · ' + fq(t.mixLiters) + ' ลิตร</div>' +
-    '<h3 style="margin:14px 0 6px">ขายดีวันนี้</h3>' + (t.top.length ? t.top.map((x) => '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eceef1"><span>' + esc(x.name) + '</span><span class="mute">' + fq(x.qty) + ' ' + esc(x.unit) + '</span></div>').join('') : '<div class="mute">ยังไม่มีการขาย</div>') + '</section></div>' +
-    (t.cats.length ? '<section class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">ยอดขายตามหมวด</h3>' + bars(t.cats, (x) => x.amt, (x) => fm(x.amt)) + '</section>' : '');
-  updDiff();
-}
 function updDiff() {
-  const t = S.today, el = $('#diff');
+  const t = tdDay(), el = $('#diff');
   if (!el || !t) return;
   if (String(S.counted).trim() === '') { el.innerHTML = ''; return; }
   const d = r2(nm(S.counted) - t.expectCash);
@@ -3908,17 +4048,18 @@ function closeDay(btn, who) {
   if (dw().on && !isMain()) { toast('ปิดยอดได้ที่เครื่องหลัก (คอมหน้าร้าน) เท่านั้น', true); return; }
   if (!who && dw().on) { needWho('ปิดยอดวันนี้').then((w) => { if (w) closeDay(btn, w); }); return; }
   btn.disabled = true;
-  call('closeDay', nm(S.counted), who ? who.name : staff(), who ? who.pin || '' : '', devTok()).then((t) => { S.today = t; toast('ปิดยอดวันนี้แล้ว · บันทึกลงแท็บ "สรุปรายวัน"'); drawToday(); }).catch((e) => { btn.disabled = false; fail(e); });
+  call('closeDay', nm(S.counted), who ? who.name : staff(), who ? who.pin || '' : '', devTok()).then(() => { toast('ปิดยอดวันนี้แล้ว · บันทึกลงแท็บ "สรุปรายวัน"'); tdLoad(true); }).catch((e) => { btn.disabled = false; fail(e); });
 }
 function printSummary() {
-  const t = S.today;
+  const t = tdDay();
   if (!t) return;
-  let h = rcHead('สรุปยอดขายประจำวัน') + '<div class="row"><span>' + esc(t.date) + '</span><span>ถึง ' + esc(t.time) + '</span></div><hr>' +
+  const isT = t.isToday;
+  let h = rcHead('สรุปยอดขายประจำวัน') + '<div class="row"><span>' + esc(t.date) + '</span><span>' + (isT ? 'ถึง ' + esc(t.time) : 'ทั้งวัน') + '</span></div><hr>' +
     '<div class="row net"><span>ยอดขายสุทธิ</span><span>' + f2(t.net) + '</span></div><div class="row"><span>จำนวนบิล</span><span>' + t.bills + '</span></div>' +
     (t.voids ? '<div class="row"><span>ยกเลิก</span><span>' + t.voids + ' บิล ' + f2(t.voidAmt) + '</span></div>' : '') + '<hr>' +
     t.byMethod.map((m) => '<div class="row"><span>' + esc(m.name) + ' (' + m.bills + ')</span><span>' + f2(m.amt) + '</span></div>').join('') + '<hr>' +
     '<div class="row"><span>เงินทอนตั้งต้น</span><span>' + f2(t.float) + '</span></div><div class="row"><span>ควรมีในลิ้นชัก</span><span>' + f2(t.expectCash) + '</span></div>' +
-    (String(S.counted).trim() !== '' ? '<div class="row"><span>นับได้จริง</span><span>' + f2(nm(S.counted)) + '</span></div><div class="row" style="font-weight:700"><span>ส่วนต่าง</span><span>' + f2(nm(S.counted) - t.expectCash) + '</span></div>' : '') +
+    (isT && String(S.counted).trim() !== '' ? '<div class="row"><span>นับได้จริง</span><span>' + f2(nm(S.counted)) + '</span></div><div class="row" style="font-weight:700"><span>ส่วนต่าง</span><span>' + f2(nm(S.counted) - t.expectCash) + '</span></div>' : '') +
     '<hr><div>งานผสมสี ' + fq(t.mixJobs) + ' งาน · ' + fq(t.mixLiters) + ' ลิตร</div><div>พิมพ์โดย ' + esc(staff()) + '</div>';
   doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + h + '</div>', 'rc');
 }
@@ -5851,7 +5992,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-11d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-12a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -6994,6 +7135,13 @@ const ACT = {
   },
   dovoid: (d, el) => doVoid(el),
   printsum: () => printSummary(),
+  tdlogin: (d, el) => tdLogin(el),
+  tdlock: () => { tdLock(); renderToday(); },
+  tdhide: () => { const T = tdS(); T.hide = !T.hide; drawToday(); },
+  tdtab: (d) => { tdS().tab = d.n; drawToday(); },
+  tdmode: (d) => { tdS().mode = d.n; drawToday(); },
+  tdday: (d) => { const T = tdS(); T.sel = d.n; T.ym = d.n.slice(0, 6); drawToday(); tdLoad(d.n === tdYmd(new Date())); },
+  tdmon: (d) => { const T = tdS(), y = Number(T.ym.slice(0, 4)), m = Number(T.ym.slice(4, 6)) - 1 + Number(d.n), dt = new Date(y, m, 1); T.ym = tdYmd(dt).slice(0, 6); drawToday(); tdLoad(false); },
   closeday: (d, el) => closeDay(el),
   login: (d, el) => { const pin = $('#pin').value.trim(); el.disabled = true; call('boCheck', pin).then(() => { S.pin = pin; S.bo.page = 'ภาพรวม'; S.bo.home = true; brGoApply(); renderBo(); setTimeout(boPrefetch, 1200); setTimeout(imgKeyEnsure, 2500); }).catch((e) => { el.disabled = false; fail(e); }); },
   logout: () => { if (START_VIEW === 'bo') { try { window.top.close(); } catch (e) {} try { window.close(); } catch (e) {} } S.pin = ''; S.bo = { page: 'ภาพรวม' }; Object.keys(SWR).forEach((k) => delete SWR[k]); renderBo(); },
@@ -7747,6 +7895,7 @@ document.addEventListener('keydown', (e) => {
   if (k === 'cash') { e.preventDefault(); confirmSale(); }
   else if (k === 'subnew') { e.preventDefault(); ACT.subnew(null, e.target); }
   else if (k === 'pin') { e.preventDefault(); const b = document.querySelector('[data-a="login"]'); if (b) b.click(); }
+  else if (k === 'tdpin') { e.preventDefault(); const b = document.querySelector('[data-a="tdlogin"]'); if (b && !b.disabled) b.click(); }
   else if (k === 'custq') {
     e.preventDefault();
     const v = e.target.value.trim().toLowerCase();
