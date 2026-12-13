@@ -1309,7 +1309,7 @@ function call(fn) {
   return rpc(fn, args).then((r) => {
     perfLog(fn, performance.now() - t0, fn === 'getInit' && r && r.perf ? { srv: r.perf } : null);
     if (ck) CACHE[ck] = JSON.stringify(r);
-    else if (WRITES[fn]) { WARM.lastWrite = Date.now(); dataChanged(r && r.ver); try { if (BC) BC.postMessage(fn); } catch (e) {} if (/^(saveSale|voidBill|withdraw|withdrawDelete|shiftCash|shiftOpen|shiftClose|closeDay|custPay|drawerCash)$/.test(fn)) freshenLater(); }
+    else if (WRITES[fn]) { WARM.lastWrite = Date.now(); if (fn !== 'saveSale') { Object.keys(ORD_C).forEach((k) => { delete ORD_C[k]; }); cdDrop(); } dataChanged(r && r.ver); try { if (BC) BC.postMessage(fn); } catch (e) {} if (/^(saveSale|voidBill|withdraw|withdrawDelete|shiftCash|shiftOpen|shiftClose|closeDay|custPay|drawerCash)$/.test(fn)) freshenLater(); }
     return r;
   }, (e) => { perfLog(fn, performance.now() - t0, { err: 1 }); throw (e && e.message ? e : new Error(String(e))); });
 }
@@ -2656,6 +2656,7 @@ function pickCust(id, how) {
   S.custId = id; S.custOpen = false; S.redeem = 0; S.custQ = '';
   const c = cust(); S.tier = defTier(c);
   drawCart(); drawGrid();
+  if (c) setTimeout(() => ordPrefetch(c.id), 50); // โหลดข้อมูลลูกค้าล่วงหน้า กด "ดูข้อมูลลูกค้า" แล้วขึ้นทันที
   if (c && how) toast('เลือกลูกค้า ' + c.name + ' (' + how + ')' + (ptOn() ? ' · แต้ม ' + f2(c.pts || 0) : ''));
 }
 /** หน้าขาย: เพิ่มลูกค้าใหม่ · เอาคำที่พิมพ์ค้นไว้มาใส่ให้ (ตัวเลข = เบอร์ · อย่างอื่น = ชื่อ) */
@@ -2849,11 +2850,21 @@ function drawOrders() {
   O._lastTab = tab;
   updOrdPay();
 }
+/* ข้อมูลลูกค้าหน้าขาย: โหลดล่วงหน้าตอนเลือกลูกค้า + จำไว้ · เปิดแล้วแสดงทันที แล้วค่อยอัปเดตตามหลัง */
+const ORD_C = {};
+function ordFetch(cid) {
+  const x = ORD_C[cid] || (ORD_C[cid] = {});
+  if (x.p) return x.p;
+  const p = x.p = call('custOrders', cid).then((d) => { if (ORD_C[cid] === x) { x.d = d; x.at = Date.now(); } x.p = null; return d; }).catch((e) => { x.p = null; throw e; });
+  return p;
+}
+function ordDrop(cid) { if (cid) delete ORD_C[cid]; }
+function ordPrefetch(cid) { const x = cid && ORD_C[cid]; if (!cid || (x && (x.p || Date.now() - (x.at || 0) < 30000))) return; ordFetch(cid).catch(() => {}); }
 function openOrders() {
   const c = cust();
   if (!c) return;
-  if (!$('#modal .box.cvbox')) { openModal('<div class="cvw"><div class="cvh"><div class="cvav">' + esc(cvAv(c.name)) + '</div><div class="cvn"><h2>' + esc(c.name) + '</h2><div class="mute">กำลังโหลด…</div></div><div class="cvhb"><button class="btn2 cvx" data-a="close" aria-label="ปิด">✕</button></div></div></div>'); const b = $('#modal .box'); if (b) b.classList.add('cvbox'); }
-  return call('custOrders', c.id).then((d) => {
+  if (!$('#modal .box.cvbox')) { openModal('<div class="cvw"><div class="cvh"><div class="cvav">' + esc(cvAv(c.name)) + '</div><div class="cvn"><h2>' + esc(c.name) + '</h2><div class="mute">' + esc([c.owe ? 'ค้าง ' + fm(c.owe) : 'ไม่มียอดค้าง', ptOn() ? 'แต้ม ' + f2(c.pts || 0) : '', (tierOf(c) || {}).n || ''].filter(Boolean).join(' · ')) + '</div></div><div class="cvhb"><button class="btn2 cvx" data-a="close" aria-label="ปิด">✕</button></div></div><div class="empty ld" style="margin:40px 0">กำลังโหลดบิลค้างและประวัติซื้อ…</div></div>'); const b = $('#modal .box'); if (b) b.classList.add('cvbox'); }
+  const show = (d) => {
     if (!S.custId || S.custId !== c.id || !$('#modal .box.cvbox')) return;
     c.owe = d.owe; c.pts = d.pts;
     const prev = S.ord && S.ord.cid === c.id ? S.ord : null;
@@ -2862,7 +2873,17 @@ function openOrders() {
     S.ord = { cid: c.id, d: d, tab: tab, sel: {}, method: prev ? prev.method : 'เงินสด', view: '', bills: {}, q: prev ? prev.q : '', mon: prev ? prev.mon : '', st: prev ? prev.st : '' };
     S.ordDraw = (t) => { S.ordTab = t; S.ord.tab = t; S.ord.view = ''; drawOrders(); };
     drawOrders(); drawCart();
-  }).catch((e) => { closeModal(); fail(e); });
+  };
+  const x = ORD_C[c.id];
+  if (x && x.d) {
+    show(x.d);
+    if (!x.p && Date.now() - x.at > 5000) ordFetch(c.id).then((d) => { // อัปเดตตามหลัง: เปลี่ยนเฉพาะเมื่อข้อมูลต่างจริง และไม่ได้ทำรายการค้างอยู่
+      const O = S.ord; if (!O || O.cid !== c.id || O.view || !$('#modal .box.cvbox') || JSON.stringify(O.d) === JSON.stringify(d)) return;
+      const sel = O.sel; O.d = d; c.owe = d.owe; c.pts = d.pts; O.sel = {}; Object.keys(sel || {}).forEach((k) => { if (d.unpaid.some((b) => b.no === k)) O.sel[k] = sel[k]; }); drawOrders(); drawCart();
+    }).catch(() => {});
+    return Promise.resolve();
+  }
+  return ordFetch(c.id).then(show).catch((e) => { closeModal(); fail(e); });
 }
 function openRedeem() {
   const c = cust(), t = totals();
@@ -3035,6 +3056,7 @@ function sendPend() {
   call('saveSale', x.payload).then((r) => {
     PEND_BUSY = false;
     LS.set('pendSales', pendList().filter((y) => y.payload.uid !== x.payload.uid));
+    ordDrop(x.payload.custId);
     if (!r.dup) {
       Object.keys(r.stocks || {}).forEach((k) => { const p = prodBy(k); if (p) p.stock = r.stocks[k]; });
       Object.keys(r.subs || {}).forEach((k) => { const p = prodBy(k); if (p && p.sub) { if (r.subs[k].st) p.sub.st = r.subs[k].st; if (r.subs[k].pr) p.sub.pr = r.subs[k].pr; } });
@@ -3115,7 +3137,7 @@ function confirmSale(who) {
   const fast = !P.br && !t.redeem && t.lines.every((l) => l.type !== 'p' || l.p);
   const no = fast ? nextLocalNo() : '';
   if (no) {
-    payload.no = no; payload.ts = Date.now(); payload.uid = no + '-' + Math.random().toString(36).slice(2, 9);
+    payload.no = no; payload.ts = Date.now(); payload.uid = no + '-' + Math.random().toString(36).slice(2, 9); ordDrop(payload.custId);
     const b = localBill(t, Object.assign({}, payload, { pt: pt }), no, dw().on && isMain() && who ? who.name : payload.staff);
     if (pt && pt.ptsBal != null) { const c = cust(); if (c) c.pts = pt.ptsBal; } // บิลถัดไปของลูกค้าคนเดิมจะได้แต้มคงเหลือถูก
     { const c = cust(); if (c && c.type !== 'สาขา') c.tot = r2(nm(c.tot) + t.net); } // ยอดซื้อสะสม (ระดับสมาชิก) ของบิลถัดไป
@@ -3128,7 +3150,7 @@ function confirmSale(who) {
   const btn = $('#confirm'); if (btn) btn.textContent = 'กำลังบันทึก…';
   if (fast) ensureDevCode();
   call('saveSale', payload).then((r) => {
-    S.saving = false;
+    S.saving = false; ordDrop(payload.custId);
     Object.keys(r.stocks || {}).forEach((k) => { const p = prodBy(k); if (p) p.stock = r.stocks[k]; });
     Object.keys(r.subs || {}).forEach((k) => { const p = prodBy(k); if (p && p.sub) { if (r.subs[k].st) p.sub.st = r.subs[k].st; if (r.subs[k].pr) p.sub.pr = r.subs[k].pr; } });
     const c = cust();
@@ -5521,6 +5543,7 @@ const utabList = () => ['รายชื่อ', 'ค้างชำระ'].con
 function utabNavHtml() { const t = S.bo.utabs || 'รายชื่อ'; return utabList().map((x) => '<button class="bosub' + (x === t ? ' on' : '') + '" data-a="utabs" data-n="' + esc(x) + '">' + esc(x) + '</button>').join(''); }
 const utabChips = () => '<div class="chips ctabs">' + utabList().map((x) => '<button class="chip' + (x === (S.bo.utabs || 'รายชื่อ') ? ' on' : '') + '" data-a="utabs" data-n="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>';
 function boCusts() {
+  cdDrop();
   if (S.bo.utabs === 'บัตรสมาชิก') { boCardsPage(); return; }
   if (S.bo.utabs === 'ค้างชำระ') {
     Promise.all([call('boCustomers', S.pin), call('boDebts', S.pin)]).then(([l, d]) => { S.bo.custs = l; S.bo.debts = d; drawDebts(); if (S.bo.cid && $('#cdet')) loadCust(); }).catch(boFail);
@@ -5590,8 +5613,24 @@ function dbPop(id, back) {
   const box = document.querySelector('#modal .box'); if (box) box.classList.add('dbpopbox');
   drawCustDetail(); if (!back || !S.bo.cd) loadCust();
 }
+/* ป๊อปอัพลูกค้าหลังบ้าน: จำไว้ + โหลดล่วงหน้าตอนชี้ที่แถว · เปิดแล้วแสดงทันที แล้วอัปเดตตามหลัง */
+const CD_C = {};
+function cdFetch(id) {
+  const x = CD_C[id] || (CD_C[id] = {});
+  if (x.p) return x.p;
+  const p = x.p = call('boCustomer', S.pin, id).then((d) => { if (CD_C[id] === x) { x.d = d; x.at = Date.now(); } x.p = null; return d; }).catch((e) => { x.p = null; throw e; });
+  return p;
+}
+function cdDrop(id) { if (id) delete CD_C[id]; else Object.keys(CD_C).forEach((k) => { delete CD_C[k]; }); }
+function cdPrefetch(id) { const x = id && CD_C[id]; if (!id || !S.pin || (x && (x.p || Date.now() - (x.at || 0) < 30000))) return; cdFetch(id).catch(() => {}); }
 function loadCust() {
-  call('boCustomer', S.pin, S.bo.cid).then((d) => { S.bo.cd = d; S.bo.cpick = {}; S.bo.camt = {}; S.bo.cpall = ''; drawCustDetail(); }).catch(boFail);
+  const id = S.bo.cid, x = CD_C[id], use = (d) => { if (S.bo.cid !== id) return; S.bo.cd = d; S.bo.cpick = {}; S.bo.camt = {}; S.bo.cpall = ''; drawCustDetail(); };
+  if (x && x.d) {
+    use(x.d);
+    if (!x.p && Date.now() - x.at > 5000) cdFetch(id).then((d) => { const B = S.bo; if (B.cid !== id || !$('#cdet') || JSON.stringify(B.cd) === JSON.stringify(d) || Object.keys(B.cpick || {}).some((k) => B.cpick[k])) return; use(d); }).catch(() => {});
+    return;
+  }
+  cdFetch(id).then(use).catch(boFail);
 }
 const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 /** ยอดซื้อของลูกค้าในช่วงที่เลือก (ปี / เดือน) → [ยอด, จำนวนบิล] */
@@ -6072,7 +6111,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-13b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-13c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7251,7 +7290,7 @@ function drawBoPoints() {
     '<div class="ptwarn">• หมวดที่คิดจาก <b>กำไร</b> แต่สินค้าไม่มีทุน → ไม่ได้แต้ม (กันแต้มเกิน) · เตือนให้ใส่ทุน<br>• หมวดใหม่ที่เพิ่มทีหลัง → ใช้ค่าเริ่มต้น (ยอดซื้อ ' + fq(sPct) + '%)<br>• บิลที่มีหมวดคิดจากกำไร พิมพ์บิลทันทีโดยไม่พิมพ์แต้ม · ระบบคิดแต้มให้หลังบันทึก · หมวดยอดซื้อพิมพ์แต้มในบิลได้ทันที</div></div></div>' +
     '<div class="ptrow3"><div class="sc"><h3><span class="n">2</span>การแลกแต้ม</h3><div class="g2"><label class="lab" style="margin:0">ขั้นต่ำที่แลกได้<input class="inp mono" data-i="ptmin" inputmode="decimal" placeholder="0 = ไม่กำหนด" value="' + esc(C.minR) + '"></label><label class="lab" style="margin:0">สูงสุดต่อบิล (%)<input class="inp mono" data-i="ptmax" inputmode="decimal" value="' + esc(C.maxP) + '"></label></div></div>' +
     '<div class="sc"><h3><span class="n">3</span>ระดับสมาชิก <span style="margin-left:auto">' + ptSw(T.on, 'pttier') + '</span></h3><button class="ptchips" data-a="pttedit"' + (T.on ? '' : ' style="opacity:.45"') + '>' + T.list.map((x, i) => '<span class="tb tb' + Math.min(3, i) + '">' + TIER_ST[Math.min(3, i)].e + ' ' + esc(x.n) + ' ' + fm(x.min) + ' ×' + fq(x.x) + '</span>').join('') + '</button><div class="mute" style="font-size:12.5px;margin-top:6px">กดเพื่อแก้เกณฑ์</div></div>' +
-    '<div class="sc"><h3><span class="n">4</span>บัตรสมาชิก + หน้าสแกน QR <span style="margin-left:auto">' + ptSw(C.card, 'ptcard') + '</span></h3><div class="mute" style="font-size:13px">เมนูบัตรสมาชิก · QR "สิทธิ์สมาชิก" · หน้าโปรชื่อย่อ</div></div></div>' +
+    '<div class="sc"><h3><span class="n">4</span>บัตรสมาชิก + หน้าสแกน QR <span style="margin-left:auto">' + ptSw(C.card, 'ptcard') + '</span></h3><div class="mute" style="font-size:13px">เมนูบัตรสมาชิก · QR "สิทธิ์สมาชิก" · หน้าสมาชิก (ระดับ · ชื่อ · แต้ม · โปร)</div></div></div>' +
     '<button class="btn ptsave" data-a="ptsave">บันทึกการตั้งค่า' + (C.dirty ? ' •' : '') + '</button>');
 }
 function ptTierModal() {
@@ -7732,14 +7771,14 @@ const ACT = {
   ovoidgo: (d, el) => { const why = ($('#ovr') || {}).value.trim(), pin = ($('#ovpin') || {}).value.trim();
     if (!why) { toast('ใส่เหตุผลก่อน', true); return; } if (!pin) { toast('ใส่รหัสเจ้าของร้าน', true); return; }
     el.disabled = true;
-    call('voidBill', d.n, pin, why, staff()).then(() => { toast('ยกเลิกบิล ' + d.n + ' แล้ว'); closeModal(); openOrders(); loadInit(true); }).catch((e) => { el.disabled = false; fail(e); }); },
+    call('voidBill', d.n, pin, why, staff()).then(() => { toast('ยกเลิกบิล ' + d.n + ' แล้ว'); ordDrop(S.custId); closeModal(); openOrders(); loadInit(true); }).catch((e) => { el.disabled = false; fail(e); }); },
   orback: () => { closeModal(); openOrders(); },
   ortgo: (d, el) => { const R = S.ord.rt, pin = ($('#ortpin') || {}).value.trim(), picks = Object.keys(R.pick).filter((k) => R.pick[k] > 0).map((k) => ({ row: Number(k), qty: R.pick[k] }));
     if (!picks.length) { toast('ติ๊กสินค้าที่จะคืนก่อน', true); return; } if (!String(R.reason || '').trim()) { toast('ใส่เหตุผลก่อน', true); return; } if (!pin) { toast('ใส่รหัสเจ้าของร้าน', true); return; }
     const b = ordBill(R.no), bad = picks.find((p) => { const i = b.items.find((x) => x.row === p.row); return !i || p.qty > r2(nm(i.qty) - nm(i.ret)) + 0.0001; });
     if (bad) { toast('จำนวนที่คืนเกินที่ซื้อ', true); return; }
     el.disabled = true;
-    call('returnBill', R.no, pin, picks, R.reason.trim(), staff()).then((r) => { toast('คืนสินค้าแล้ว · ยอดค้างลด ' + fm(r.credit || 0) + (r.credit && !r.left ? ' · บิลนี้ปิดแล้ว' : '')); closeModal(); openOrders(); loadInit(true); }).catch((e) => { el.disabled = false; fail(e); }); },
+    call('returnBill', R.no, pin, picks, R.reason.trim(), staff()).then((r) => { toast('คืนสินค้าแล้ว · ยอดค้างลด ' + fm(r.credit || 0) + (r.credit && !r.left ? ' · บิลนี้ปิดแล้ว' : '')); ordDrop(S.custId); closeModal(); openOrders(); loadInit(true); }).catch((e) => { el.disabled = false; fail(e); }); },
   cvsel: (d) => { const O = S.ord; if (!O) return; O.view = d.n; drawOrders(); },
   cvre: (d) => { const O = S.ord; if (!O) return; const b = cvAll().find((x) => x.no === d.n); if (b) cvAdd(b.items || []); },
   cvadd1: (d) => { const O = S.ord; if (!O || !O.freq) return; const x = O.freq[+d.n]; if (x) cvAdd([{ code: x.code, name: x.name, detail: x.detail, qty: 1 }]); },
@@ -7753,7 +7792,7 @@ const ACT = {
     if (bad) { toast('ยอดของบิล ' + bad.no + ' ต้องมากกว่า 0 และไม่เกินยอดค้าง', true); return; }
     if (!d.who && dw().on) { if (isMain()) d = Object.assign({}, d, { who: { name: 'เครื่องหลัก', pin: '' } }); else { needWho('รับชำระ ' + fm(tot)).then((w) => { if (w) ACT.opay(Object.assign({}, d, { who: w }), el); }); return; } }
     el.disabled = true; el.textContent = 'กำลังบันทึก…';
-    call('custPay', c.id, items, O.method, d.who ? d.who.name : staff(), d.who ? d.who.pin || '' : '', devTok()).then((r) => { if (O.method === 'เงินสด') { r.received = got; r.change = r2(got - r.total); } toast('รับชำระ ' + fm(r.total) + ' แล้ว' + (r.change ? ' · ทอน ' + fm(r.change) : '') + (r.pts ? ' · ได้แต้ม ' + f2(r.pts) : '')); printPayment(r, O.method === 'เงินสด'); O.sel = {}; O.cash = ''; openOrders(); }).catch((e) => { el.disabled = false; el.textContent = 'รับชำระ'; fail(e); }); },
+    call('custPay', c.id, items, O.method, d.who ? d.who.name : staff(), d.who ? d.who.pin || '' : '', devTok()).then((r) => { if (O.method === 'เงินสด') { r.received = got; r.change = r2(got - r.total); } toast('รับชำระ ' + fm(r.total) + ' แล้ว' + (r.change ? ' · ทอน ' + fm(r.change) : '') + (r.pts ? ' · ได้แต้ม ' + f2(r.pts) : '')); printPayment(r, O.method === 'เงินสด'); O.sel = {}; O.cash = ''; ordDrop(c.id); openOrders(); }).catch((e) => { el.disabled = false; el.textContent = 'รับชำระ'; fail(e); }); },
   ciredeem: () => { const c = cust(); if (!c) return; if (!ptOn()) { toast('ระบบแต้มปิดอยู่ เปิดได้ที่หลังบ้าน → แต้มสะสม', true); return; } if (!(c.pts > 0)) { toast(c.name + ' ยังไม่มีแต้ม', true); return; } if (!totals().count) { toast('เพิ่มสินค้าลงบิลก่อน แล้วค่อยใช้แต้ม', true); return; } openRedeem(); },
   cisave: (d, el) => { const c = cust(); el.disabled = true; call('custSave', { id: c.id, name: $('#ci_name').value, phone: $('#ci_phone').value, plate: $('#ci_plate').value, note: $('#ci_note').value, card: $('#ci_card').value.trim() }).then((r) => { Object.assign(c, r); closeModal(); toast('บันทึกข้อมูลลูกค้าแล้ว'); drawCart(); }).catch((e) => { el.disabled = false; fail(e); }); },
   billprint: (d, el) => { el.disabled = true; call('getBill', d.n).then((b) => { el.disabled = false; printReceipt(b, false); toast('กำลังพิมพ์บิล ' + b.no); }).catch((e) => { el.disabled = false; fail(e); }); },
@@ -7767,7 +7806,7 @@ const ACT = {
       .catch((e) => { el.disabled = false; el.textContent = 'บันทึกและเลือก'; fail(e); });
   },
   custpick: (d) => pickCust(d.n),
-  custpick0: (d) => { S.custId = d.n; S.custOpen = false; S.redeem = 0; const c = cust(); S.tier = defTier(c); drawCart(); drawGrid(); },
+  custpick0: (d) => { S.custId = d.n; S.custOpen = false; S.redeem = 0; const c = cust(); S.tier = defTier(c); drawCart(); drawGrid(); if (c) setTimeout(() => ordPrefetch(c.id), 50); },
   inc: (d) => { const l = S.cart[Number(d.n)]; if (!l) return; if (l.type === 'p') { const p = prodBy(l.key); if (strict() && p && !p.sub && p.stock !== '' && cartQty(l.key) + 1 > p.stock) { toast(p.name + ' เหลือในสต็อก ' + fq(p.stock), true); return; } } l.qty++; drawCart(); drawGrid(); },
   opadd: (d) => { const p = prodBy(d.k), price = nm($('#op_price').value), qty = nm($('#op_qty').value); if (!(price > 0)) { toast('ใส่ราคาก่อน', true); return; } if (!(qty > 0)) { toast('จำนวนไม่ถูกต้อง', true); return; } S.cart.push({ type: 'p', key: d.k, qty: qty, price: price }); closeModal(); drawGrid(); drawCart(); },
   rmline: (d) => { const i = Number(d.n), l = S.cart[i]; if (!l) return; SW.open = null; if (S.qd || S.pad) { S.qd = null; S.pad = null; closeModal(); }
@@ -8517,6 +8556,7 @@ const CHG = {
   rm: (el) => { S.bo.rm = el.value; boReport(); }
 };
 let DRAG = null;
+document.addEventListener('pointerover', (e) => { const r = e.target.closest && e.target.closest('tr[data-a="csel"],[data-a="dbpop"],[data-a="dbcust"]'); if (r && r.dataset.n && S.view === 'bo') { clearTimeout(S.cdHover); S.cdHover = setTimeout(() => cdPrefetch(r.dataset.n), 120); } });
 document.addEventListener('dragstart', (e) => { const r = e.target.closest && e.target.closest('.srow'); if (!r) return; DRAG = Number(r.dataset.i); r.classList.add('drag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(DRAG)); } catch (x) {} });
 document.addEventListener('dragover', (e) => { const r = e.target.closest && e.target.closest('.srow'); if (!r || DRAG == null) return; e.preventDefault(); document.querySelectorAll('.srow.over').forEach((x) => x.classList.remove('over')); r.classList.add('over'); });
 document.addEventListener('dragend', () => { DRAG = null; document.querySelectorAll('.srow.drag,.srow.over').forEach((x) => x.classList.remove('drag', 'over')); });
