@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1014">
+<title>สิทธิ์สมาชิก</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=IBM+Plex+Mono:wght@700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style id="base">
+body{margin:0;background:#0f1014;color:#fff;font:15px/1.5 'IBM Plex Sans Thai',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding-bottom:20px}
+.wait{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:.8;text-align:center;padding:24px}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#8B6CF0;animation:b 1s infinite ease-in-out}
+.dots i:nth-child(2){background:#F0444A;animation-delay:.15s}.dots i:nth-child(3){background:#FFA62B;animation-delay:.3s}
+@keyframes b{0%,80%,100%{transform:scale(.5);opacity:.5}40%{transform:scale(1);opacity:1}}
+.wait button{font:600 15px Prompt,sans-serif;background:#fff;color:#0f1014;border:0;border-radius:12px;padding:10px 22px;cursor:pointer}
+</style>
+<style id="mcss"></style>
+</head>
+<body>
+<main id="m"><div class="wait"><div class="dots"><i></i><i></i><i></i></div><div>กำลังโหลดสิทธิ์สมาชิก…</div></div></main>
+<script>
+(function () {
+  // หน้าสมาชิกของร้าน: สแกน QR บนบัตร → ดึงข้อมูลสดจากระบบร้าน (Apps Script) มาแสดง
+  var API = 'https://script.google.com/macros/s/AKfycbwEF-U16lxUh_SrHHWznT_JJmJqcS6rVWNG_Kt0gRXuG8oSCkwgO8ecpkJss8rt0PLFkg/exec';
+  var q = new URLSearchParams(location.search), tok = (q.get('c') || q.get('m') || '').slice(0, 40), key = 'mem_' + API.slice(-12) + '_' + tok;
+  var M = document.getElementById('m');
+  function show(d) {
+    document.title = d.title || 'สิทธิ์สมาชิก';
+    document.getElementById('mcss').textContent = d.css || '';
+    M.innerHTML = d.html || '';
+    try { new Function(d.js || '')(); } catch (e) {}
+  }
+  function fail(msg) {
+    if (M.querySelector('.hd')) return; // มีข้อมูลเก่าแสดงอยู่แล้ว ไม่ต้องทับ
+    M.innerHTML = '<div class="wait"><div style="font:700 18px Prompt,sans-serif">โหลดไม่สำเร็จ</div><div>' + msg + '</div><button id="rt">ลองใหม่</button></div>';
+    document.getElementById('rt').onclick = function () { M.innerHTML = '<div class="wait"><div class="dots"><i></i><i></i><i></i></div><div>กำลังโหลด…</div></div>'; load(); };
+  }
+  function load() {
+    fetch(API, { method: 'POST', body: JSON.stringify({ fn: 'memberData', args: [tok] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow', cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var o = JSON.parse(t);
+        if (!o.ok) throw new Error(o.e || 'ระบบร้านตอบกลับผิดพลาด');
+        show(o.r);
+        try { localStorage.setItem(key, JSON.stringify(o.r)); } catch (e) {}
+      })
+      .catch(function () { fail('ตรวจสอบอินเทอร์เน็ต แล้วกดลองใหม่'); });
+  }
+  if (!tok) { fail('ไม่พบรหัสบัตร · ลองสแกน QR บนบัตรใหม่'); return; }
+  try { var old = localStorage.getItem(key); if (old) show(JSON.parse(old)); } catch (e) {} // เคยเปิดแล้ว: แสดงทันที แล้วอัปเดตตามหลัง
+  load();
+})();
+</script>
+</body>
+</html>

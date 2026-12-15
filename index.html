@@ -1185,9 +1185,9 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .kside{display:flex;flex-direction:column;gap:10px}.kside .btn,.kside .btn2{width:100%}.kinfo{border:1px solid #e2e4e8;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}.krow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.krow>span:first-child{color:#4b5563}
 .tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tile4{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e4e8;border-radius:14px;background:#fff;padding:10px 14px;font:inherit;cursor:pointer;color:var(--ink)}.tile4.on{border:2px solid #16181d;padding:9px 13px}.tile4 b{font-size:22px;font-weight:500}.tile4 small{font-size:13px;color:var(--mute);margin-left:4px}
 /* โปรโมชั่น */
-.prgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.prpv{position:sticky;top:10px}
+.prgd{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.prpv{position:sticky;top:10px}
 .prphone{width:390px;zoom:.85;height:1000px;border-radius:40px;border:10px solid #15171c;background:#0f1014;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}.prphone iframe{width:100%;height:100%;border:0;display:block;background:#0f1014}
-.prow{display:grid;grid-template-columns:56px minmax(0,1fr) 100px 130px 112px 84px 64px;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid #f0f1f3;cursor:pointer}.prow:hover{background:#fafafb}.prow.h{font-size:13px;color:#6b7280;padding:6px 12px;cursor:default}.prow.h:hover{background:none}.prow.dim{opacity:.5}.prow>div{min-width:0}.prow>div:nth-child(4),.prow>div:nth-child(5){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prrw{display:grid;grid-template-columns:56px minmax(0,1fr) 100px 130px 112px 84px 64px;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid #f0f1f3;cursor:pointer}.prrw:hover{background:#fafafb}.prrw.h{font-size:13px;color:#6b7280;padding:6px 12px;cursor:default}.prrw.h:hover{background:none}.prrw.dim{opacity:.5}.prrw>div{min-width:0}.prrw>div:nth-child(4),.prrw>div:nth-child(5){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pic{width:56px;height:44px;border-radius:10px;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .lab2{font-size:13px;color:#4b5563;display:flex;flex-direction:column;gap:4px}.lab2>b{color:var(--ink);font-size:14px}
 .seg2{display:inline-flex;background:#f0f1f3;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap;align-self:flex-start}.seg2 button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:8px;color:#4b5563;border:0;background:transparent;cursor:pointer}.seg2 button.on{background:#16181d;color:#fff;font-weight:600}
@@ -1201,7 +1201,7 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .prcd{position:absolute;left:20px;bottom:20px;display:flex;gap:8px;align-items:center}.prcd div{background:rgba(0,0,0,.3);border-radius:12px;padding:6px 10px;text-align:center;min-width:52px}.prcd b{display:block;font:700 22px "IBM Plex Mono",monospace}.prcd span{font-size:11px;opacity:.8}.prcd em{font-style:normal;font-size:12px;opacity:.9;margin-left:4px}
 .proi{width:160px;background:#1b1d24;border:1px solid #2a2d36;border-radius:16px;padding:10px;color:#fff}.prob{height:80px;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.prot{font-weight:600;font-size:14px;margin-top:8px;line-height:1.3}.prsm{font-size:12.5px;opacity:.65}.prpr{font-weight:700;font-size:17px;color:#ff8a80;margin-top:2px}.prpr s{font-size:12px;opacity:.5;color:#fff;font-weight:400}.prtg{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;background:#3a2e10;color:#f7d774;border-radius:99px;padding:2px 9px}
 .prps .prp1,.prps .prp2,.prps .prpl,.prhd b,.prot,.prpr,.prtg{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
-@media (max-width:1100px){.prgrid,.prform{grid-template-columns:1fr}.prpv{position:static}.prow{grid-template-columns:48px minmax(0,1fr) 90px 64px;}.prow>:nth-child(3),.prow>:nth-child(5){display:none}}
+@media (max-width:1100px){.prgd,.prform{grid-template-columns:1fr}.prpv{position:static}.prrw{grid-template-columns:48px minmax(0,1fr) 90px 64px;}.prrw>:nth-child(3),.prrw>:nth-child(5){display:none}}
 .chipsep{width:1px;align-self:stretch;margin:8px 6px;background:#d4d7dc}
 .kcard img[src],.kbig[src],.kdz img[src]{background:transparent}
 .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1d6b3f;margin:0 4px 1px 6px}
@@ -2146,9 +2146,32 @@ function qtyDlg(key, i) {
   const q = $('#qd_qty'); if (q) { q.focus(); q.select(); }
   updQd();
 }
+/** แก้รายการสีผสม / สีขึ้นเบอร์ / แก้สี ในบิล: จำนวน + ความคิดเห็น (สูตรและราคาคงเดิม) */
+function mixDlg(i) {
+  const l = S.cart[i]; if (!l) return;
+  S.qd = { mix: true, id: l.id, i: i, qty: l.qty, note: l.note || '', price: l.price };
+  openModal('<div class="pad2 qd">' +
+    '<div class="p2head"><button class="qbtn" data-a="close" aria-label="ปิด">✕</button><div style="flex:1;min-width:0"><b>' + esc(l.name) + '</b><div class="mute">' + esc(l.detail || '') + (l.detail ? ' · ' : '') + fm(l.price) + ' / รายการ</div></div></div>' +
+    '<div class="qdlab mute">จำนวน</div>' +
+    '<div class="qdrow"><button class="qdb" data-a="qdk" data-n="-1" aria-label="ลดจำนวน">−</button><input id="qd_qty" class="mono" data-i="qdqty" inputmode="decimal" autocomplete="off" aria-label="จำนวน" value="' + esc(String(S.qd.qty)) + '"><button class="qdb" data-a="qdk" data-n="1" aria-label="เพิ่มจำนวน">+</button></div>' +
+    '<label class="lab">ความคิดเห็น<input class="inp" id="qd_note" data-i="qdnote" value="' + esc(S.qd.note) + '" placeholder="ใส่ข้อคิดเห็น (แสดงในบิล) เช่น ทำให้เข้มขึ้นนิด"></label>' +
+    '<div class="mute" style="font-size:12.5px">ต้องการเปลี่ยนสูตร/ขนาด: ลบรายการนี้แล้วผสมใหม่</div>' +
+    '<div class="qdtot"><span class="mute">รวม</span><b class="mono" id="qd_tot"></b></div>' +
+    '<div class="qdact"><button class="qddel" data-a="rmline" data-n="' + i + '">' + ICON.del + 'ลบรายการ</button><button class="p2ok" data-a="qdok">บันทึก</button></div></div>');
+  const box = document.querySelector('#modal .box'); if (box) box.classList.add('qdbox');
+  const q = $('#qd_qty'); if (q) { q.focus(); q.select(); }
+  updQd();
+}
 function updQd() { const el = $('#qd_tot'); if (el && S.qd) el.textContent = fm(r2(S.qd.price * nm(S.qd.qty))); }
 function qdOk() {
   const Q = S.qd; if (!Q) return;
+  if (Q.mix) {
+    const l = S.cart[Q.i], n = r2(nm(Q.qty)), note = String(Q.note || '').trim();
+    if (!l || l.id !== Q.id) { S.qd = null; closeModal(); return; }
+    if (!(n > 0)) { S.cart.splice(Q.i, 1); S.qd = null; closeModal(); toast('ลบ ' + l.name + ' ออกจากบิลแล้ว'); drawGrid(); drawCart(); return; }
+    l.qty = n; if (note) l.note = note.slice(0, 200); else delete l.note;
+    S.qd = null; closeModal(); drawCart(); return;
+  }
   const p = prodBy(Q.key); if (!p) return;
   const n = r2(nm(Q.qty)), note = String(Q.note || '').trim();
   const l = Q.i != null ? S.cart[Q.i] : null;
@@ -2165,7 +2188,8 @@ function qdOk() {
 const DBL_MS = 400;
 /** เปิดหน้าต่างแก้รายการในบิล (ปริมาตร → แป้นเดิม · นับชิ้น → จำนวน + ความคิดเห็น) */
 function lineEdit(i) {
-  const l = S.cart[i]; if (!l || l.type !== 'p') return false;
+  const l = S.cart[i]; if (!l) return false;
+  if (l.type !== 'p') { S.lopen = null; drawCart(); mixDlg(i); return true; }
   const p = prodBy(l.key); if (!p) return false;
   S.lopen = null; drawCart();
   if (l.vol != null || needPad(p)) editPad(i); else qtyDlg(l.key, i);
@@ -2505,7 +2529,7 @@ function drawCart() {
     const adtxt = (l.addons || []).length ? '+ ' + addTxt(l.addons) : '';
     const sub = l.type === 'p' ? (l.p ? esc([adtxt, sp ? sp.u : su ? fq(su.x) + ' ' + l.p.sub.base : sv ? '' : isUnits(l.p) ? l.p.sub.base : l.p.unit, l.note].filter(Boolean).join(' · ')) + (l.price > 0 ? ' @' + f2(l.price) : ' <b style="color:var(--bad)">ยังไม่มีราคา</b>') : '') : esc(l.detail) + ' · ' + f2(l.price);
     const qtx = sv ? fq(l.qty) : fq(l.qty) + (sp ? '' : su ? ' ' + su.n : '');
-    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span>' + (l.type !== 'p' && l.detail ? '<span class="lsd">' + esc(l.detail) + '</span>' : '') + '<span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.type === 'p' && l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
+    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span>' + (l.type !== 'p' && l.detail ? '<span class="lsd">' + esc(l.detail) + '</span>' : '') + '<span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
       '<div class="line"><div class="lnm"><div style="font-weight:600;font-size:16px">' + nameH + '</div><div class="mute" style="font-size:13px">' + sub + '</div></div>' +
       '<button class="qbtn" data-a="dec" data-n="' + i + '" aria-label="ลดจำนวน">−</button><input class="qin mono" data-i="qty" data-c="qty" data-n="' + i + '" inputmode="decimal" aria-label="จำนวน" value="' + fq(l.qty).replace(/,/g, '') + '"><button class="qbtn" data-a="inc" data-n="' + i + '" aria-label="เพิ่มจำนวน">+</button>' +
       '<span class="mono r lamt" id="la' + i + '">' + fm(l.price * l.qty) + '</span><button class="qbtn ldel" data-a="rmline" data-n="' + i + '" aria-label="ลบรายการนี้" title="ลบรายการนี้">' + ICON.del + '</button></div></div>';
@@ -3011,7 +3035,7 @@ function localBill(t, pl, no, staffName) {
   let due = '';
   if (credit) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); d.setDate(d.getDate() + (nm(c && c.credit) || nm(D.settings['เครดิตอู่ตั้งต้น (วัน)']) || 30)); due = thDT(d, false); }
   const items = t.lines.map((l) => {
-    if (l.type !== 'p') return { name: l.name, detail: l.detail || '', price: l.price, qty: l.qty, amount: r2(l.price * l.qty) };
+    if (l.type !== 'p') return { name: l.name, detail: [l.detail, l.note].filter(Boolean).join(' · '), price: l.price, qty: l.qty, amount: r2(l.price * l.qty) };
     const p = l.p || {};
     const name = (p.name || '') + (l.vol != null ? ' × ' + fq(l.vol) + (volUnitName(p, l) ? ' (' + volUnitName(p, l) + ')' : '') : l.part != null && isParts(p) ? ' · ' + p.sub.parts[l.part].n + ' (แยก)' : l.unit != null && isUnits(p) ? ' · ' + p.sub.units[l.unit].n : '');
     const detail = [(l.addons || []).length ? addTxt(l.addons) : '', l.note || ''].filter(Boolean).join(' · ');
@@ -3127,7 +3151,7 @@ function confirmSale(who) {
   if (dw().on && !(dw().shift)) { toast('ยังไม่ได้เปิดกะ ไปที่แท็บ "ลิ้นชักเก็บเงิน" แล้วเปิดกะที่เครื่องหลักก่อน', true); return; }
   if (!who && dw().on) { if (isMain()) who = { name: 'เครื่องหลัก', pin: '' }; else { needWho('รับเงิน ' + fm(t.net)).then((w) => { if (w) confirmSale(w); }); return; } }
   const payload = {
-    items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : { type: 'mix', name: l.name, detail: l.detail, price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }),
+    items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : { type: 'mix', name: l.name, detail: [l.detail, l.note].filter(Boolean).join(' · '), price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }),
     custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
   };
   if (P.br) payload.items.forEach((x, i) => { x.bprice = nm(P.br[i]); });
@@ -4162,7 +4186,7 @@ function printSummary() {
 const BOLAB = { 'ลูกค้า / อู่': 'ลูกค้า / อู่ / ลูกหนี้' };
 const boLab = (p) => BOLAB[p] || p;
 const BOPAGES = ['ภาพรวม', 'สินค้าและราคา', 'หมวดสินค้า', 'สต็อก / รับสินค้าเข้า', 'ลูกค้า / อู่', 'แต้มสะสม', 'โปรโมชั่น', 'พนักงาน', 'ลิ้นชัก / พนักงาน', 'ใบกำกับภาษี', 'รายงาน', 'ตั้งค่า'];
-const PT_KEYS = ['ระดับราคา', 'ระบบแต้ม', 'แต้มจากกำไรสินค้า (%)', 'แต้มจากยอดซื้อ (%)', 'แลกแต้มขั้นต่ำ (แต้ม)', 'แลกแต้มได้สูงสุดต่อบิล (%)', 'แต้มรายหมวด', 'ระดับสมาชิก', 'บัตรสมาชิก', 'LINE ร้าน', 'ลิงก์แผนที่ร้าน', 'เวลาเปิดร้าน', 'วันหยุดร้าน', 'บรรทัดล่างหน้าสมาชิก'];
+const PT_KEYS = ['ระดับราคา', 'ระบบแต้ม', 'แต้มจากกำไรสินค้า (%)', 'แต้มจากยอดซื้อ (%)', 'แลกแต้มขั้นต่ำ (แต้ม)', 'แลกแต้มได้สูงสุดต่อบิล (%)', 'แต้มรายหมวด', 'ระดับสมาชิก', 'บัตรสมาชิก', 'LINE ร้าน', 'ลิงก์แผนที่ร้าน', 'เวลาเปิดร้าน', 'วันหยุดร้าน', 'บรรทัดล่างหน้าสมาชิก', 'ลิงก์หน้าสมาชิก (QR)'];
 function renderBo() {
   if (!S.pin) {
     $('#view').innerHTML = '<div class="card" style="max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0">หลังบ้าน</h2><div class="mute">สำหรับเจ้าของร้าน ใส่รหัสเจ้าของร้าน (ตั้งไว้ในแท็บ "ตั้งค่า" ของชีต)</div>' +
@@ -6111,7 +6135,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-13c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-15b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -6743,7 +6767,7 @@ function prCardDark(p) {
 function boPromo() {
   const t = S.bo.prtab || 'list';
   if (t === 'ai') { boPromoAI(); return; }
-  call('boPromos', S.pin).then((r) => { S.bo.pr = r; drawPromoTab(); prPreview(); }).catch(boFail);
+  call('boPromos', S.pin, ghMemberUrl()).then((r) => { S.bo.pr = r; drawPromoTab(); prPreview(); }).catch(boFail);
 }
 const prTabs = () => '<div class="chips">' + [['list', 'รายการโปร'], ['info', 'ข้อมูลหน้าสมาชิก'], ['ai', '✨ ให้ AI ช่วยคิด']].map((x) => '<button class="chip' + ((S.bo.prtab || 'list') === x[0] ? ' on' : '') + '" data-a="prtab" data-n="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
 const prHead = () => '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="flex:1;margin:0">โปรโมชั่น</h2><button class="btn2" data-a="prview">👁 ดูหน้าสมาชิก</button><button class="btn" data-a="prnew">+ เพิ่มโปร</button></div>' + prTabs();
@@ -6754,7 +6778,7 @@ function drawPromoTab() {
   if ((B.prtab || 'list') === 'info') {
     const I = B.prinfo = B.prinfo || Object.assign({}, R.info);
     const inp = (k, lab, ph) => '<label class="lab2">' + lab + '<input class="inp" data-i="prinf" data-n="' + k + '" value="' + esc(I[k] || '') + '" placeholder="' + esc(ph || '') + '"></label>';
-    BM(prHead() + '<div class="prgrid"><div class="sc" style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0"><span class="n">3</span>ปุ่มติดต่อ + เวลาเปิดร้าน <span class="mute" style="font-weight:400;font-size:13px">ขึ้นท้ายหน้าสมาชิก · ช่องไหนว่าง = ไม่แสดงปุ่มนั้น</span></h3>' +
+    BM(prHead() + '<div class="prgd"><div class="sc" style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0"><span class="n">3</span>ปุ่มติดต่อ + เวลาเปิดร้าน <span class="mute" style="font-weight:400;font-size:13px">ขึ้นท้ายหน้าสมาชิก · ช่องไหนว่าง = ไม่แสดงปุ่มนั้น</span></h3>' +
       '<div class="g2">' + inp('tel', '📞 เบอร์โทร (ใช้จาก ตั้งค่า → เบอร์โทร)', 'เช่น 056-123456') + inp('line', '💬 LINE (ไอดี หรือลิงก์ lin.ee)', 'เช่น @srithonpaint') + '</div>' + inp('map', '📍 ลิงก์แผนที่ Google Maps', 'https://maps.app.goo.gl/…') +
       '<div class="g2">' + inp('hours', 'เวลาเปิด', 'เช่น เปิดทุกวัน 08:00–18:00') + inp('off', 'วันหยุด', 'เช่น ปิดวันอาทิตย์') + '</div>' + inp('foot', 'บรรทัดล่างสุด', 'เช่น ' + (R.info.shop || 'ร้าน') + ' · ร้านผสมสีรถยนต์') +
       '<div class="ptex" style="font-size:13.5px;line-height:1.8"><b>หน้านี้โชว์อะไรให้ลูกค้า (ไม่โชว์อย่างอื่น)</b><br>• ระดับ (GOLD MEMBER) · เลขบัตร · ชื่อสมาชิก · แต้มสะสม<br>• <span class="mute">ไม่โชว์ ยอดซื้อสะสม / อีกเท่าไหร่เลื่อนระดับ / ตัวคูณแต้ม</span><br>• บัตรที่ยังไม่ใส่ให้ลูกค้า → โชว์แต่โปร (ไม่มีกล่องสมาชิก)<br>• บัตรที่ถอด/เปลี่ยนแล้ว → "บัตรนี้ถูกยกเลิก"</div>' +
@@ -6770,10 +6794,10 @@ function drawPromoTab() {
       '<span class="mute">สีพื้นโปสเตอร์: ' + (/^img:/.test(pst.bg) ? 'รูปที่อัปโหลด' : ({ g1: 'รุ้งศรีทน', g2: 'ส้มแดง', g3: 'ฟ้าม่วง', g4: 'เขียว' })[pst.bg] || 'รุ้งศรีทน') + ' (เปลี่ยนเป็นรูปที่อัปโหลดเองได้)</span><span class="mute">หมดเขตแล้ว → ระบบเอาโปสเตอร์ลงเอง · ขึ้นโปรถัดไปที่ติ๊ก "โปสเตอร์"' + (next ? ' (ถัดไป: ' + esc(next.t) + ' เริ่ม ' + prYmd(next.from) + ')' : '') + '</span></div></div>' :
       '<div class="ptex" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1">ยังไม่มีโปสเตอร์ตอนนี้ · ตอนเพิ่มโปรให้ติ๊ก <b>"ตั้งเป็นโปสเตอร์ประจำเดือน"</b>' + (next ? '<br>ถัดไป: ' + esc(next.t) + ' (เริ่ม ' + prYmd(next.from) + ')' : '') + '</span>' + (L.some((p) => p.st === 'ใช้อยู่') ? '<button class="btn2 sm" data-a="prposter">เลือกโปรเป็นโปสเตอร์</button>' : '') + '</div>') + '</div>';
   const listSec = '<div class="sc"><h3><span class="n">2</span>โปรทั้งหมด <span class="mute" style="font-weight:400;font-size:13px">เปิดสวิตช์ "หน้าสมาชิก" = ขึ้นในหัวข้อ "โปรอื่นๆ"</span><span style="margin-left:auto" class="chips">' + [['all', 'ทั้งหมด ' + L.length], ['ใช้อยู่', 'ใช้อยู่ ' + cnt('ใช้อยู่')], ['ยังไม่เริ่ม', 'ยังไม่เริ่ม ' + cnt('ยังไม่เริ่ม')], ['หมดเขต', 'หมดเขต ' + cnt('หมดเขต')]].map((x) => '<button class="chip' + (f === x[0] ? ' on' : '') + '" data-a="prf" data-n="' + x[0] + '">' + x[1] + '</button>').join('') + '</span></h3>' +
-    (shown.length ? '<div class="prow h"><span>รูป</span><span>โปร</span><span>ประเภท</span><span>ราคา</span><span>ช่วงเวลา</span><span>สถานะ</span><span>หน้าสมาชิก</span></div>' + shown.map((p) => { const ic = prIcon(p);
-      return '<div class="prow' + (p.st === 'หมดเขต' ? ' dim' : '') + '" data-a="predit" data-n="' + esc(p.id) + '"><div class="pic" style="background:' + ic.bg + '">' + ic.html + '</div><div style="min-width:0"><b>' + esc(p.t) + '</b>' + (p.poster ? ' <span class="pill" style="font-size:11px">โปสเตอร์</span>' : '') + '<div class="mute" style="font-size:13px">' + esc(p.sub || p.cond || '') + '</div></div><div>' + prTypeP(p.type) + '</div><div class="mono" style="font-size:14px">' + prPrice(p) + '</div><div style="font-size:13px">' + (p.from ? prYmd(p.from) : 'วันนี้') + ' – ' + (p.to ? prYmd(p.to) : 'ไม่กำหนด') + '</div><div>' + prStP(p.st) + '</div><div>' + ptSw(p.show, 'prshow', p.id) + '</div></div>'; }).join('') :
+    (shown.length ? '<div class="prrw h"><span>รูป</span><span>โปร</span><span>ประเภท</span><span>ราคา</span><span>ช่วงเวลา</span><span>สถานะ</span><span>หน้าสมาชิก</span></div>' + shown.map((p) => { const ic = prIcon(p);
+      return '<div class="prrw' + (p.st === 'หมดเขต' ? ' dim' : '') + '" data-a="predit" data-n="' + esc(p.id) + '"><div class="pic" style="background:' + ic.bg + '">' + ic.html + '</div><div style="min-width:0"><b>' + esc(p.t) + '</b>' + (p.poster ? ' <span class="pill" style="font-size:11px">โปสเตอร์</span>' : '') + '<div class="mute" style="font-size:13px">' + esc(p.sub || p.cond || '') + '</div></div><div>' + prTypeP(p.type) + '</div><div class="mono" style="font-size:14px">' + prPrice(p) + '</div><div style="font-size:13px">' + (p.from ? prYmd(p.from) : 'วันนี้') + ' – ' + (p.to ? prYmd(p.to) : 'ไม่กำหนด') + '</div><div>' + prStP(p.st) + '</div><div>' + ptSw(p.show, 'prshow', p.id) + '</div></div>'; }).join('') :
       '<div class="empty">' + (L.length ? 'ไม่มีโปรในกลุ่มนี้' : 'ยังไม่มีโปร · กด "+ เพิ่มโปร"') + '</div>') + '</div>';
-  BM(prHead() + '<div class="prgrid"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' + posterSec + listSec + '</div>' + prPhone('ลูกค้าเห็นแบบนี้ (ตัวอย่างสด)') + '</div>');
+  BM(prHead() + '<div class="prgd"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">' + posterSec + listSec + '</div>' + prPhone('ลูกค้าเห็นแบบนี้ (ตัวอย่างสด)') + '</div>');
   prFrame();
 }
 /** ตัวอย่างหน้าสมาชิกจริงจากเซิร์ฟเวอร์ (iframe แยก CSS) */
@@ -7019,7 +7043,7 @@ const cardOpt = (c) => ({ no: c.no, url: (S.bo.cards && S.bo.cards.base || '') +
 const CARD_TH = {};
 /** รูปย่อบัตร (data URL) เก็บแคชไว้ */
 function cardThumb(c, w) {
-  const key = c.no + '|' + c.tok + '|' + c.design + '|' + (w || 280);
+  const key = c.no + '|' + c.tok + '|' + c.design + '|' + (w || 280) + '|' + ((S.bo.cards && S.bo.cards.base) || '');
   if (CARD_TH[key]) return Promise.resolve(CARD_TH[key]);
   return Promise.all([cardFonts(), cardBg(c.design)]).then(([, im]) => {
     const dpr = Math.min(2, window.devicePixelRatio || 1), k = (w || 280) * dpr / CARD_W, cv = document.createElement('canvas');
@@ -7130,7 +7154,9 @@ function cardDownload(list, fmt, bleed, btn) {
 }
 
 /* ----- หลังบ้าน → ลูกค้า → บัตรสมาชิก (คลังรูปบัตร) ----- */
-function boCardsLoad() { return call('boCards', S.pin).then((r) => { S.bo.cards = r; return r; }); }
+/** หน้านี้เปิดจาก GitHub → บอกเซิร์ฟเวอร์ว่าหน้าสมาชิก (m.html) อยู่ที่ไหน ใช้ใส่ใน QR */
+const ghMemberUrl = () => window.SRT_API && /\.github\.io$/i.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'm.html' : '';
+function boCardsLoad() { return call('boCards', S.pin, ghMemberUrl()).then((r) => { S.bo.cards = r; return r; }); }
 function boCardsPage() {
   if (!memCardOn()) { S.bo.utabs = 'รายชื่อ'; boCusts(); return; }
   Promise.all([boCardsLoad(), S.bo.custs ? null : call('boCustomers', S.pin).then((l) => { S.bo.custs = l; })]).then(drawBoCards).catch(boFail);
@@ -7145,6 +7171,7 @@ function drawBoCards() {
   B.kmax = B.kmax || 60; const shown = list.slice(0, B.kmax);
   const chip = (k, t, n) => '<button class="chip' + (f === k ? ' on' : '') + '" data-a="kf" data-n="' + k + '">' + t + ' ' + n + '</button>';
   BM('<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">บัตรสมาชิก</h2><button class="btn2" data-a="kmulti">' + (multi ? '✕ ปิดเลือกหลายใบ' : '☑ เลือกหลายใบ') + '</button><button class="btn" data-a="knew">+ สร้างบัตร</button></div>' + utabChips() +
+    '<div class="mute" style="font-size:13px;overflow-wrap:anywhere">QR บนบัตรพาไปที่: <b style="color:var(--ink)">' + esc(String((B.cards && B.cards.base) || '').replace(/^https:\/\//, '').replace(/[?&][mc]=$/, '') || 'ยังไม่รู้ลิงก์ (Deploy ก่อน)') + '</b>' + (/github\.io/.test((B.cards && B.cards.base) || '') ? ' · หน้าร้านบน GitHub' : (B.cards && B.cards.base ? ' · เปิดหลังบ้านจากแอปบน GitHub 1 ครั้ง ลิงก์จะเปลี่ยนเป็นหน้า GitHub' : '')) + '</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input class="inp" style="flex:0 1 320px;width:auto" data-i="kq" placeholder="ค้นเลขบัตร หรือชื่อลูกค้า" aria-label="ค้นบัตร" value="' + esc(B.kq || '') + '"><div class="chips">' + chip('all', 'ทั้งหมด', all.length) + chip('free', 'ว่าง', free) + chip('used', 'ใส่ให้ลูกค้าแล้ว', used) + '</div></div>' +
     (multi ? '<div class="kbar"><span class="kck on">✓</span><b style="flex:1">เลือกแล้ว ' + nsel + ' ใบ</b><button class="kbb" data-a="kall">เลือกทั้งหมด</button><button class="kbb" data-a="knone">ยกเลิกเลือก</button><button class="kbb on" data-a="kdl"' + (nsel ? '' : ' disabled') + '>⬇ ดาวน์โหลด ' + nsel + ' ใบ</button></div>' : '') +
     (list.length ? '<div class="kgrid">' + shown.map((c) => { const on = multi && B.ksel[c.no];
