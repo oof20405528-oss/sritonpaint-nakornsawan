@@ -1202,6 +1202,9 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .proi{width:160px;background:#1b1d24;border:1px solid #2a2d36;border-radius:16px;padding:10px;color:#fff}.prob{height:80px;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}.prot{font-weight:600;font-size:14px;margin-top:8px;line-height:1.3}.prsm{font-size:12.5px;opacity:.65}.prpr{font-weight:700;font-size:17px;color:#ff8a80;margin-top:2px}.prpr s{font-size:12px;opacity:.5;color:#fff;font-weight:400}.prtg{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;background:#3a2e10;color:#f7d774;border-radius:99px;padding:2px 9px}
 .prps .prp1,.prps .prp2,.prps .prpl,.prhd b,.prot,.prpr,.prtg{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
 @media (max-width:1100px){.prgd,.prform{grid-template-columns:1fr}.prpv{position:static}.prrw{grid-template-columns:48px minmax(0,1fr) 90px 64px;}.prrw>:nth-child(3),.prrw>:nth-child(5){display:none}}
+.edban .btn2{flex:none;width:auto}
+.edban{display:flex;align-items:center;gap:10px;background:#fff7e0;border:1px solid #f1d39a;border-radius:12px;padding:8px 12px;margin:6px 0}
+.payrow td:first-child{white-space:nowrap}
 .chipsep{width:1px;align-self:stretch;margin:8px 6px;background:#d4d7dc}
 .kcard img[src],.kbig[src],.kdz img[src]{background:transparent}
 .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1d6b3f;margin:0 4px 1px 6px}
@@ -1408,7 +1411,7 @@ const START_VIEW = window.SRT_VIEW || 'sell';
 const S = {
   view: START_VIEW === 'bo' ? 'bo' : START_VIEW === 'mix' ? 'wd' : 'sell', cat: 'ทั้งหมด', catsOpen: !(window.matchMedia && matchMedia('(max-width:760px)').matches), q: '', cart: [], custId: '', custOpen: false, custQ: '', tier: '6', disc: { t: 'baht', v: '' }, discOpen: false, redeem: 0,
   mix: { brand: 'ทั้งหมด', q: '', pick: null, manual: false, code: '', name: '', type: 'สีพื้น', size: 1, sizeCustom: '', price: '', priceEdited: false, note: '' },
-  held: LS.get('held', []), heldOpen: false, lastBill: null, pay: null, saving: false,
+  held: LS.get('held', []), heldOpen: false, edit: LS.get('billEdit', null), lastBill: null, pay: null, saving: false,
   bills: { range: 'today', q: '', list: [], sel: null, loading: false, cache: {}, rt: {}, rtr: '' },
   today: null, counted: '', pin: '', bo: { page: 'ภาพรวม' }
 };
@@ -2520,6 +2523,7 @@ function drawCart() {
   if (S.custOpen) {
     h += '<div class="picker"><input class="inp" style="border:0;border-radius:0" data-i="custq" data-k="custq" aria-label="ค้นหาลูกค้า" placeholder="ค้นชื่อ เบอร์โทร ทะเบียน หรือสแกนบัตรสมาชิก" value="' + esc(S.custQ) + '" autofocus><button class="custnew" data-a="custnew">+ เพิ่มลูกค้าใหม่</button><div id="custlist"></div></div>';
   }
+  if (S.edit) h += '<div class="edban"><span style="flex:1;min-width:0">✏️ <b>กำลังแก้บิล ' + esc(S.edit.no) + '</b><span class="mute" style="display:block;font-size:12.5px">กดรับเงินตามปกติ · บิลเดิมจะถูกยกเลิกตอนยืนยันบิลใหม่</span></span><button class="btn2 sm" data-a="editcancel">เลิกแก้</button></div>';
   if (isBrC(c)) h += brBanHtml(c); else if (c) h += cvBanHtml(c);
   h += '<div class="blines">';
   if (!t.lines.length) h += '<div class="empty" style="padding:24px 0">กดสินค้าเพื่อเพิ่มลงบิล' + (S.custId ? '<div style="margin-top:10px"><button class="btn2 sm" style="color:var(--bad)" data-a="bmdel">' + ICON.del.replace('<svg', '<svg style="width:16px;height:16px;fill:currentColor;vertical-align:-3px"') + ' ลบบิลนี้</button></div>' : '') + '</div>';
@@ -2663,7 +2667,7 @@ function billMenuHtml(t) {
     bmenuDrawerItems() +
     '<button role="menuitem" data-a="pset">' + ICON.print + 'การพิมพ์ของเครื่องนี้ <span class="mute" style="font-size:12px">· ' + (pMode() === 'send' ? 'ส่งไปคอมหน้าร้าน' : pMode() === 'host' ? 'รับงานพิมพ์' : 'พิมพ์เอง') + '</span></button></div>';
 }
-function clearBill() { S.discBy = null; S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; }
+function clearBill() { if (S.edit) { S.edit = null; LS.set('billEdit', null); } S.discBy = null; S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; }
 function quoteObj() {
   const t = totals(), c = cust(), now = new Date(), p2 = (n) => String(n).padStart(2, '0');
   return {
@@ -2830,12 +2834,17 @@ function cvDetail(b, unpaid) {
     (its.length ? '<button class="btn cvre" data-a="cvre" data-n="' + esc(b.no) + '"' + (can ? '' : ' disabled') + '>↺ ใส่รายการบิลนี้ลงบิลปัจจุบัน</button>' + (can ? '' : '<div class="mute" style="font-size:12px;margin-top:4px">บิลนี้มีแต่สีผสม/แบ่งหน่วย ต้องเพิ่มเองจากหน้าขาย</div>') : '') +
     (b.method !== 'ยอดยกมา' || /^LV/.test(b.no) ? '<button class="btn2" style="width:100%;margin-top:8px" data-a="billprint" data-n="' + esc(b.no) + '">🖨 พิมพ์ซ้ำ</button>' : '');
 }
+/** ตารางประวัติรับชำระหนี้ของลูกค้า (หน้าขาย + หลังบ้าน) · กดพิมพ์ใบรับชำระซ้ำได้ */
+function payHistHtml(P) {
+  if (!P || !P.length) return '<div class="empty">ยังไม่เคยรับชำระหนี้</div>';
+  return '<table class="tbl"><thead><tr><th>วันที่</th><th>บิลที่จ่าย</th><th>วิธีรับ</th><th class="r">ยอด</th><th></th></tr></thead><tbody>' + P.map((p) => '<tr><td style="white-space:nowrap">' + esc(p.date) + '</td><td>' + p.items.map((i) => '<span class="mono">' + esc(i.no) + '</span>' + (p.items.length > 1 ? ' <span class="mute">' + fm(i.amt) + '</span>' : '') + (i.left ? ' <span class="mute">(เหลือ ' + fm(i.left) + ')</span>' : '')).join('<br>') + '</td><td>' + esc(p.method) + '</td><td class="r mono">' + fm(p.total) + '</td><td class="r"><button class="btn2 sm" data-a="payreprint" data-n="' + esc(p.id) + '">พิมพ์ซ้ำ</button></td></tr>').join('') + '</tbody></table>';
+}
 function drawOrders() {
   const O = S.ord, d = O.d, c = cust(), tab = O.tab;
   if (!c) return;
   const od = r2(d.unpaid.filter((b) => b.overdue).reduce((a, b) => a + b.left, 0));
   const kpi = (lab, v, cls, sub) => '<div class="cvk' + (cls ? ' ' + cls : '') + '"><span>' + lab + '</span><b class="mono">' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>';
-  const tabs = [['ค้างชำระ', 'บิลค้าง' + (d.unpaid.length ? ' (' + d.unpaid.length + ')' : '')], ['ประวัติซื้อ', 'ประวัติซื้อ (' + (d.unpaid.length + d.paid.length) + ')'], ['ซื้อบ่อย', 'สินค้าที่ซื้อบ่อย']].concat(ptOn() ? [['แต้ม', 'แต้ม']] : []).concat([['ข้อมูล', 'ข้อมูลติดต่อ']]);
+  const tabs = [['ค้างชำระ', 'บิลค้าง' + (d.unpaid.length ? ' (' + d.unpaid.length + ')' : '')], ['ประวัติซื้อ', 'ประวัติซื้อ (' + (d.unpaid.length + d.paid.length) + ')']].concat((d.pays || []).length ? [['ประวัติชำระ', 'ประวัติชำระ (' + d.pays.length + ')']] : []).concat([['ซื้อบ่อย', 'สินค้าที่ซื้อบ่อย']]).concat(ptOn() ? [['แต้ม', 'แต้ม']] : []).concat([['ข้อมูล', 'ข้อมูลติดต่อ']]);
   let h = '<div class="cvw"><div class="cvh"><div class="cvav">' + esc(cvAv(c.name)) + '</div><div class="cvn"><h2>' + esc(c.name) + '</h2><div class="mute">' + esc([c.type, c.type === 'อู่' ? 'เครดิต ' + (c.credit || nm(D.settings['เครดิตอู่ตั้งต้น (วัน)']) || 30) + ' วัน' : '', c.limit ? 'วงเงิน ' + fm(c.limit) : '', c.phone].filter(Boolean).join(' · ')) + '</div></div>' +
     '<div class="cvks">' + kpi('ค้างชำระ', fm(d.owe), d.owe ? 'bad' : '', d.unpaid.length + ' บิล') + kpi('เลยกำหนด', fm(od), od ? 'bad' : '') + kpi('ซื้อรวม', fm(d.total || 0), '', (d.count || 0) + ' บิล') + kpi('ซื้อล่าสุด', d.last ? esc(d.last.slice(0, 5)) : '-', '', d.last ? esc(d.last.slice(6, 10)) : '') + (ptOn() ? kpi('แต้ม', f2(d.pts)) : '') + '</div>' +
     '<div class="cvhb"><button class="btn2" data-a="custinfo">แก้ไข</button><button class="btn2 cvx" data-a="close" aria-label="ปิด">✕</button></div></div>' +
@@ -2852,6 +2861,8 @@ function drawOrders() {
     h += '<div class="cvl"><div class="cvf"><input class="inp" data-i="cvq" placeholder="ค้นในประวัติ เช่น CLEAR หรือเลขบิล" value="' + esc(O.q || '') + '" aria-label="ค้นในประวัติ"><select class="inp" data-c="cvmon" aria-label="เดือน"><option value="">ทุกเดือน</option>' + mons.map((k) => '<option value="' + k + '"' + (O.mon === k ? ' selected' : '') + '>' + cvMonLab(k) + '</option>').join('') + '</select><select class="inp" data-c="cvst" aria-label="สถานะ"><option value="">ทุกสถานะ</option><option value="ค้าง"' + (O.st === 'ค้าง' ? ' selected' : '') + '>ค้างชำระ</option><option value="จ่าย"' + (O.st === 'จ่าย' ? ' selected' : '') + '>ชำระแล้ว</option></select></div>' +
       (list.length ? list.map((b) => '<button class="cvrow' + (sel && sel.no === b.no ? ' on' : '') + '" data-a="cvsel" data-n="' + esc(b.no) + '"><span class="cvri"><span><b class="mono">' + esc(b.no) + '</b> <span class="mute">' + esc(b.date) + '</span></span><span class="mute cvit">' + esc((b.items || []).map((i) => i.name + (i.qty !== 1 ? ' x' + fq(i.qty) : '')).join(', ') || (b.method === 'ยอดยกมา' ? 'ยอดค้างยกมา' : '')) + '</span></span><span class="r"><b class="mono">' + fm(b.net) + '</b><span class="pill ' + (b.unp ? 'bad' : 'ok') + '">' + (b.unp ? 'ค้าง ' + fm(b.left) : 'ชำระแล้ว' + (b.method && !/เครดิต|ค้าง|ยกมา/.test(b.method) ? ' · ' + esc(b.method === 'โอน/พร้อมเพย์' ? 'โอน' : b.method) : '')) + '</span></span></button>').join('') : '<div class="empty">' + (all.length ? 'ไม่พบบิลที่ค้นหา' : 'ยังไม่มีประวัติซื้อ') + '</div>') +
       (d.paid.length >= 120 ? '<div class="mute" style="font-size:12px;padding:8px 2px">แสดงบิลที่จ่ายแล้วล่าสุด 120 บิล · ดูทั้งหมดที่หลังบ้าน</div>' : '') + '</div><div class="cvr">' + cvDetail(sel, sel && sel.unp) + '</div>';
+  } else if (tab === 'ประวัติชำระ') {
+    h += '<div class="cvl cvfull">' + payHistHtml(d.pays) + '</div>';
   } else if (tab === 'ซื้อบ่อย') {
     const F = O.freq = cvFreq();
     h += '<div class="cvl cvfull">' + (F.length ? '<table class="cvt cvft"><thead><tr><th>สินค้า</th><th class="r">ซื้อ</th><th class="r">รวม</th><th class="r">ราคาล่าสุด</th><th class="r">ซื้อล่าสุด</th><th></th></tr></thead><tbody>' + F.map((x, i) => { const ok = cvMatch(x); return '<tr><td>' + esc(x.name) + (x.detail ? '<div class="mute" style="font-size:11.5px">' + esc(x.detail) + '</div>' : '') + '</td><td class="r">' + x.n + ' ครั้ง</td><td class="r mono">' + fq(x.qty) + '</td><td class="r mono">' + (x.price != null ? fm(x.price) : '') + '</td><td class="r mute">' + esc(String(x.date || '').slice(0, 10)) + '</td><td class="r">' + (ok ? '<button class="btn2 sm" data-a="cvadd1" data-n="' + i + '">+ ใส่บิล</button>' : '<span class="mute" style="font-size:12px">เพิ่มเองจากหน้าขาย</span>') + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">ยังไม่มีประวัติซื้อ</div>') + '</div>';
@@ -3081,6 +3092,7 @@ function sendPend() {
     PEND_BUSY = false;
     LS.set('pendSales', pendList().filter((y) => y.payload.uid !== x.payload.uid));
     ordDrop(x.payload.custId);
+    if (r && r.replaced) { S.bills.cache = {}; if (r.replaceErr) toast('บันทึกบิลใหม่แล้ว แต่ยกเลิกบิลเดิม ' + r.replaced + ' ไม่สำเร็จ: ' + r.replaceErr + ' · ยกเลิกเองที่ประวัติบิล', true); }
     if (!r.dup) {
       Object.keys(r.stocks || {}).forEach((k) => { const p = prodBy(k); if (p) p.stock = r.stocks[k]; });
       Object.keys(r.subs || {}).forEach((k) => { const p = prodBy(k); if (p && p.sub) { if (r.subs[k].st) p.sub.st = r.subs[k].st; if (r.subs[k].pr) p.sub.pr = r.subs[k].pr; } });
@@ -3121,6 +3133,7 @@ function pendModal() {
 }
 function saleDone(b) {
   S.lastBill = b; document.body.classList.remove('sheet');
+  if (S.edit) { b.replaced = S.edit.no; S.edit = null; LS.set('billEdit', null); S.bills.cache = {}; }
   S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; S.discBy = null;
   const br = b.branch, auto = bool(D.settings['พิมพ์ใบเสร็จอัตโนมัติ']) || !!br;
   openModal('<div style="text-align:center;display:flex;flex-direction:column;gap:10px"><div style="color:var(--ok);font-weight:600">' + (b.local ? 'บิล ' + esc(b.no) : (br ? 'บันทึกใบส่งของ ' : 'บันทึกบิล ') + esc(b.no) + ' แล้ว') + (auto ? (br ? ' · กำลังพิมพ์ใบส่งของ' : ' · กำลังพิมพ์ใบเสร็จ') : '') + '</div>' +
@@ -3155,6 +3168,8 @@ function confirmSale(who) {
     custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
   };
   if (P.br) payload.items.forEach((x, i) => { x.bprice = nm(P.br[i]); });
+  try { payload.cart = JSON.parse(JSON.stringify(S.cart, (k, v) => (k === 'p' ? undefined : v))); } catch (e) {} // เก็บตะกร้าไว้กับบิล → "ดึงบิลมาแก้" ได้ครบ
+  if (S.edit && S.edit.no) payload.replace = { no: S.edit.no, tok: S.edit.tok }; // บิลที่ดึงมาแก้: บันทึกแล้วยกเลิกบิลเดิม
   // ทางเร็ว: ออกเลขที่เครื่อง พิมพ์ทันที บันทึกตามหลัง (ยกเว้นบิลที่ต้องรู้แต้มจากเซิร์ฟเวอร์)
   // ลูกค้าสะสมแต้ม: คิดแต้มในเครื่อง (ถ้าคิดได้) แล้วพิมพ์ทันทีเหมือนบิลอื่น · แลกแต้มยังรอเซิร์ฟเวอร์ กันแลกซ้ำจาก 2 เครื่อง
   const pt = !P.br && !t.redeem && ptOn() && S.custId ? ptLocal(t, P.method === 'เครดิตอู่' || P.method === 'ค้างชำระ') : null;
@@ -3175,6 +3190,7 @@ function confirmSale(who) {
   if (fast) ensureDevCode();
   call('saveSale', payload).then((r) => {
     S.saving = false; ordDrop(payload.custId);
+    if (r && r.replaced) { S.bills.cache = {}; if (r.replaceErr) toast('บันทึกบิลใหม่แล้ว แต่ยกเลิกบิลเดิม ' + r.replaced + ' ไม่สำเร็จ: ' + r.replaceErr + ' · ยกเลิกเองที่ประวัติบิล', true); }
     Object.keys(r.stocks || {}).forEach((k) => { const p = prodBy(k); if (p) p.stock = r.stocks[k]; });
     Object.keys(r.subs || {}).forEach((k) => { const p = prodBy(k); if (p && p.sub) { if (r.subs[k].st) p.sub.st = r.subs[k].st; if (r.subs[k].pr) p.sub.pr = r.subs[k].pr; } });
     const c = cust();
@@ -3905,12 +3921,13 @@ function loadBills(silent) {
   const range = S.bills.range;
   S.bills.loading = true;
   if (!silent && !S.bills.list.length && $('#blist')) $('#blist').innerHTML = '<div class="empty ld">กำลังโหลดบิล…</div>';
+  call('listPays', { range: range }).then((p) => { S.bills.paysBy = S.bills.paysBy || {}; S.bills.paysBy[range] = p; if (S.bills.range === range) { S.bills.pays = p; if (S.view === 'bills' && !typing()) drawBills(); } }).catch(() => {});
   return call('listBills', { range: range }).then((l) => {
     S.bills.cache[range] = l;
     S.bills.loading = false; if (range === 'today') daySnapSet('billsSnap', l); if (S.view === 'bills') freshTag(false);
     if (S.bills.range !== range) return;
     S.bills.list = l;
-    if (!l.find((b) => b.no === S.bills.sel)) S.bills.sel = l[0] ? l[0].no : null;
+    if (String(S.bills.sel || '').indexOf('PAY:') !== 0 && !l.find((b) => b.no === S.bills.sel)) S.bills.sel = l[0] ? l[0].no : null;
     if (S.view === 'bills' && !typing()) drawBills();
   }).catch((e) => { S.bills.loading = false; if (S.view === 'bills') freshTag(false); if (!silent || !S.bills.list.length) fail(e); });
 }
@@ -3919,13 +3936,29 @@ function billsShown() {
   return S.bills.list.filter((b) => !q || (b.no + ' ' + b.cust + ' ' + b.items.map((i) => i.name + ' ' + i.detail).join(' ')).toLowerCase().includes(q));
 }
 const stPill = (s) => '<span class="pill ' + (s === 'ยกเลิก' ? 'bad' : s === 'ค้างชำระ' ? 'warn' : 'ok') + '">' + esc(s === 'ยกเลิก' ? 'ยกเลิกแล้ว' : s) + '</span>';
+/** การรับชำระหนี้ในช่วงที่ดู (ค้นได้ด้วยชื่อลูกค้า / เลขบิล) */
+function paysShown() {
+  const q = S.bills.q.trim().toLowerCase(), P = (S.bills.paysBy && S.bills.paysBy[S.bills.range]) || [];
+  return P.filter((p) => !q || (p.cust + ' ' + p.items.map((i) => i.no).join(' ') + ' รับชำระ').toLowerCase().includes(q));
+}
+const payRowHtml = (p) => '<tr class="click payrow' + ('PAY:' + p.id === S.bills.sel ? ' sel' : '') + '" data-a="bsel" data-n="' + esc('PAY:' + p.id) + '"><td>💰 <b>รับชำระ</b></td><td>' + esc(p.date) + '</td><td>' + esc(p.cust) + '</td><td>' + esc(p.method) + '</td><td><span class="pill" style="background:#e8f1fd;color:#1d4ed8">' + p.items.length + ' บิล</span></td><td class="r mono">' + fm(p.total) + '</td></tr>';
+function payDetailHtml(p) {
+  return '<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px">💰 รับชำระหนี้</b><span class="pill" style="background:#e8f1fd;color:#1d4ed8">' + esc(p.method) + '</span></div>' +
+    '<div class="mute">' + esc(p.date) + (p.staff ? ' · ' + esc(p.staff) : '') + '</div><div class="cust" style="margin:8px 0">' + esc(p.cust) + '</div>' +
+    p.items.map((i) => '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #d4d7dc"><span>บิล <b class="mono">' + esc(i.no) + '</b>' + (i.left ? '<span class="mute" style="display:block;font-size:13px">จ่ายบางส่วน · คงค้าง ' + fm(i.left) + '</span>' : '<span class="mute" style="display:block;font-size:13px">ชำระครบ</span>') + '</span><span class="mono">' + fm(i.amt) + '</span></div>').join('') +
+    '<div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:8px 0"><span>รับชำระ</span><span class="mono">' + fm(p.total) + '</span></div>' + (p.note ? '<div class="mute">' + esc(p.note) + '</div>' : '') +
+    '<button class="btn" style="width:100%;margin-top:8px" data-a="payreprint" data-n="' + esc(p.id) + '">พิมพ์ใบรับชำระซ้ำ</button>';
+}
 function drawBills() {
-  const list = billsShown();
+  const list = billsShown(), pays = paysShown();
   const valid = list.filter((b) => b.status !== 'ยกเลิก');
-  $('#blist').innerHTML = '<div class="mute" style="padding:8px 10px">' + valid.length + ' บิล · ' + fm(valid.reduce((a, b) => a + b.net, 0)) + (list.length - valid.length ? ' · ยกเลิก ' + (list.length - valid.length) + ' บิล' : '') + '</div>' +
-    (list.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>เลขที่</th><th>เวลา</th><th>ลูกค้า</th><th>ชำระ</th><th>สถานะ</th><th class="r">ยอด</th></tr></thead><tbody>' +
-      list.map((b) => '<tr class="click' + (b.no === S.bills.sel ? ' sel' : '') + (b.status === 'ยกเลิก' ? ' void' : '') + '" data-a="bsel" data-n="' + esc(b.no) + '"><td class="mono">' + esc(b.no) + '</td><td>' + esc(b.date) + '</td><td>' + esc(b.cust) + '</td><td>' + esc(b.method) + '</td><td>' + stPill(b.status) + '</td><td class="mono r">' + fm(b.net) + '</td></tr>').join('') +
+  const rows = list.map((b) => ({ ts: b.ts || 0, b: b })).concat(pays.map((p) => ({ ts: p.ts, p: p }))).sort((x, y) => y.ts - x.ts);
+  $('#blist').innerHTML = '<div class="mute" style="padding:8px 10px">' + valid.length + ' บิล · ' + fm(valid.reduce((a, b) => a + b.net, 0)) + (list.length - valid.length ? ' · ยกเลิก ' + (list.length - valid.length) + ' บิล' : '') + (pays.length ? ' · รับชำระหนี้ ' + pays.length + ' ครั้ง ' + fm(pays.reduce((a, p) => a + p.total, 0)) : '') + '</div>' +
+    (rows.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>เลขที่</th><th>เวลา</th><th>ลูกค้า</th><th>ชำระ</th><th>สถานะ</th><th class="r">ยอด</th></tr></thead><tbody>' +
+      rows.map((x) => x.p ? payRowHtml(x.p) : x.b).map((b) => typeof b === 'string' ? b : '<tr class="click' + (b.no === S.bills.sel ? ' sel' : '') + (b.status === 'ยกเลิก' ? ' void' : '') + '" data-a="bsel" data-n="' + esc(b.no) + '"><td class="mono">' + esc(b.no) + '</td><td>' + esc(b.date) + '</td><td>' + esc(b.cust) + '</td><td>' + esc(b.method) + '</td><td>' + stPill(b.status) + '</td><td class="mono r">' + fm(b.net) + '</td></tr>').join('') +
       '</tbody></table></div>' : '<div class="empty">ไม่มีบิลในช่วงนี้</div>');
+  const selPay = String(S.bills.sel || '').indexOf('PAY:') === 0 ? pays.concat((S.bills.paysBy && S.bills.paysBy[S.bills.range]) || []).find((p) => 'PAY:' + p.id === S.bills.sel) : null;
+  if (selPay) { $('#bdet').innerHTML = payDetailHtml(selPay); return; }
   const b = S.bills.list.find((x) => x.no === S.bills.sel);
   $('#bdet').innerHTML = !b ? '<div class="empty">เลือกบิลเพื่อดูรายละเอียด</div>' :
     '<div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:18px">' + esc(b.no) + '</b>' + stPill(b.status) + '</div>' +
@@ -3937,6 +3970,8 @@ function drawBills() {
     (b.note ? '<div class="mute">' + esc(b.note) + '</div>' : '') +
     rtPanelHtml(b) +
     '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="btn" data-a="breprint">พิมพ์ใบเสร็จซ้ำ</button>' +
+    (b.status !== 'ยกเลิก' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) && !(b.status === 'ค้างชำระ' && b.paid > 0) ? '<button class="btn2" data-a="bedit">✏️ ดึงมาแก้ที่หน้าขาย</button>' : '') +
+    (b.status === 'ชำระแล้ว' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) ? '<button class="btn2" data-a="bcredit">เปลี่ยนเป็นค้างชำระ</button>' : '') +
     (b.status !== 'ยกเลิก' && !b.items.some((i) => i.ret) ? '<button class="btn2" style="color:var(--bad);border-color:#f0c4bb" data-a="bvoid">ยกเลิกบิล (ต้องใช้รหัสเจ้าของร้าน)</button>' : '') + '</div>';
 }
 /* --- หลังบ้าน: กดบิลในภาพรวม → ดูรายละเอียด / พิมพ์ซ้ำ / ยกเลิก --- */
@@ -5772,9 +5807,10 @@ function drawCustDetail(keepFocus) {
   let h = '<div class="cdh"><div class="cdn"><h2>' + esc(c.name) + '</h2>' + (ct || (kOn && c.card) ? '<div style="display:flex;align-items:center;gap:6px;margin:2px 0">' + tierBadge(ct) + (kOn && c.card ? '<b class="mono" style="font-size:13px">บัตร ' + esc(c.card) + '</b>' : '') + '</div>' : '') + '<div class="mute">' + esc([c.type, c.phone, c.plate ? 'ทะเบียน ' + c.plate : '', c.type === 'อู่' ? 'เครดิต ' + c.credit + ' วัน · วงเงิน ' + fm(c.limit) : ''].filter(Boolean).join(' · ')) + '</div>' + (custAddr(c) || c.tax || c.email ? '<div class="mute" style="font-size:12.5px">' + esc([custAddr(c), c.tax ? 'เลขผู้เสียภาษี ' + c.tax : '', c.email].filter(Boolean).join(' · ')) + '</div>' : '') + '</div>' +
     '<div class="cdks">' + kpi('ค้างทั้งหมด', fm(loading ? c.owe : owe)) + kpi('เลยกำหนด', fm(loading ? c.overdue || 0 : od), od || c.overdue ? 'bad' : '') + kpi('บิลค้าง', loading ? '…' : d.unpaid.length) + kpi('ซื้อรวม', fm(c.total), '', c.bills + ' บิล') + (ptOn() ? kpi('แต้ม', f2(c.pts || 0)) : '') + '</div>' +
     '<div class="cdhb"><button class="btn2" data-a="cedit">แก้ไข</button><button class="btn2 cdx" data-a="close" aria-label="ปิด">✕</button></div></div>';
-  const tabL = ['ค้างชำระ', 'ประวัติซื้อ'].concat(kOn || ct ? ['บัตรสมาชิก'] : []), tab2 = tabL.indexOf(tab) >= 0 ? tab : 'ค้างชำระ';
+  const tabL = ['ค้างชำระ', 'ประวัติซื้อ'].concat(B.cd && (B.cd.pays || []).length ? ['ประวัติชำระ'] : []).concat(kOn || ct ? ['บัตรสมาชิก'] : []), tab2 = tabL.indexOf(tab) >= 0 ? tab : 'ค้างชำระ';
   const tabs = '<div class="chips" style="margin-bottom:8px">' + tabL.map((t) => '<button class="chip' + (t === tab2 ? ' on' : '') + '" data-a="ctab" data-n="' + t + '">' + t + (t === 'ค้างชำระ' && d.unpaid.length ? ' (' + d.unpaid.length + ')' : '') + '</button>').join('') + '</div>';
   if (tab2 === 'บัตรสมาชิก') h += '<div class="cdbody"><div class="cdl">' + tabs + custCardTab(c) + '</div></div>';
+  else if (tab2 === 'ประวัติชำระ') h += '<div class="cdbody"><div class="cdl">' + tabs + payHistHtml(B.cd.pays) + '</div></div>';
   else if (loading) h += '<div class="cdbody"><div class="cdl">' + tabs + '<div class="empty ld">กำลังโหลด…</div></div></div>';
   else if (tab2 === 'ค้างชำระ') {
     const sel = cdSel();
@@ -6135,7 +6171,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-15b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-16a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -6935,7 +6971,7 @@ function tierBan(c, inner) {
   const t = tierOf(c); if (!t) return null;
   const s = tierSt(t);
   return '<div class="cvban tban' + (c.owe ? ' bad' : '') + '" style="background:' + (c.owe ? '#fde8e6' : s.bg) + ';display:grid;grid-template-columns:46px 1fr;gap:0 10px;align-items:start"><div class="tmd" style="background:' + s.md + (s.ec ? ';color:' + s.ec : '') + '">' + s.e + '</div><div style="min-width:0">' + inner +
-    '<div style="margin-top:4px;font-size:12.5px;color:' + s.tc + ';font-weight:600">' + esc(t.n.toUpperCase()) + ' MEMBER · ได้แต้ม x' + fq(t.x) + ' ทุกบิล</div></div></div>';
+    '<div style="margin-top:4px;font-size:12.5px;color:' + s.tc + ';font-weight:600">' + esc(t.n.toUpperCase()) + (/MEMBER$/i.test(t.n) ? '' : ' MEMBER') + ' · ได้แต้ม x' + fq(t.x) + ' ทุกบิล</div></div></div>';
 }
 
 /* ----- วาดบัตรสมาชิก (canvas) · หน่วยฐาน 856×540 = 85.6×54 มม. ----- */
@@ -7619,6 +7655,51 @@ const ACT = {
     if (new Set(L.map((x) => x.n)).size !== L.length) { toast('ชื่อระดับซ้ำกัน', true); return; }
     C.tiers.list = L; C.dirty = true; closeModal(); drawBoPoints();
   },
+  /* ประวัติบิล: ดึงมาแก้ · เปลี่ยนเป็นค้างชำระ · พิมพ์ใบรับชำระซ้ำ */
+  bedit: () => {
+    const b = curBill(); if (!b) return;
+    if (S.edit) { toast('กำลังแก้บิล ' + S.edit.no + ' อยู่ · ขายให้เสร็จหรือกด "เลิกแก้" ก่อน', true); return; }
+    if (S.cart.length) { toast('บิลปัจจุบันที่หน้าขายยังมีสินค้า · กดพักบิลหรือขายให้เสร็จก่อน', true); return; }
+    openModal('<h2>ดึงบิล ' + esc(b.no) + ' มาแก้?</h2><div class="mute">สินค้าในบิลจะไปอยู่ที่หน้าขาย แก้แล้วกดรับเงินตามปกติ · <b>บิลเดิมจะถูกยกเลิกตอนยืนยันบิลใหม่</b> (ถ้าเปลี่ยนใจ กด "เลิกแก้" บิลเดิมยังอยู่ครบ)</div>' +
+      '<label class="lab">รหัสเจ้าของร้าน<input class="inp mono" id="bepin" type="password" inputmode="numeric" autocomplete="off" autofocus></label>' +
+      '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ไม่ทำ</button><button class="btn" style="flex:1" data-a="beditgo">ดึงมาแก้</button></div>');
+  },
+  beditgo: (d, el) => {
+    const b = curBill(), pin = ($('#bepin') || {}).value || ''; if (!b) return;
+    if (!pin.trim()) { toast('ใส่รหัสเจ้าของร้าน', true); return; }
+    el.disabled = true; el.textContent = 'กำลังดึงบิล…';
+    call('billEditStart', b.no, pin.trim()).then((r) => {
+      let i = 0; const ids = Date.now();
+      S.cart = (r.cart || []).map((l) => Object.assign({}, l, l.type === 'p' ? {} : { id: ids + (i++) }));
+      S.custId = r.custId && (D.custs || []).some((c) => c.id === r.custId) ? r.custId : '';
+      S.tier = tierId(r.tier || r.tierName || ''); S.disc = r.disc && r.disc.t ? { t: r.disc.t, v: r.disc.v === 0 ? '' : String(r.disc.v || '') } : { t: 'baht', v: '' }; S.redeem = 0;
+      S.edit = { no: r.no, tok: r.tok, net: r.net }; LS.set('billEdit', S.edit);
+      closeModal(); S.view = 'sell'; render();
+      if (r.skipped && r.skipped.length) openModal('<h2>ดึงบิล ' + esc(r.no) + ' มาแล้ว</h2><div>บิลนี้เป็นบิลรุ่นเก่า มีรายการที่ดึงมาไม่ได้ <b>ต้องเพิ่มเองอีกครั้ง</b>:</div><ul style="margin:0;padding-left:20px">' + r.skipped.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><button class="btn" data-a="close">เข้าใจแล้ว</button>');
+      else toast('ดึงบิล ' + r.no + ' มาแก้แล้ว · ยอดเดิม ' + fm(r.net));
+    }).catch((e) => { el.disabled = false; el.textContent = 'ดึงมาแก้'; fail(e); });
+  },
+  editcancel: () => { const no = S.edit && S.edit.no; clearBill(); drawGrid(); drawCart(); toast('เลิกแก้บิล ' + (no || '') + ' แล้ว · บิลเดิมยังอยู่ครบ'); },
+  bcredit: () => {
+    const b = curBill(); if (!b) return;
+    const need = !b.custId, cs = (D.custs || []).filter((c) => c.type !== 'สาขา');
+    S.bills.crc = '';
+    openModal('<h2>เปลี่ยนบิล ' + esc(b.no) + ' เป็นค้างชำระ?</h2><div class="mute">ยอด ' + fm(b.net) + ' จะไปเป็นยอดค้างของลูกค้า · ' + (b.method === 'เงินสด' || b.method === 'แบ่งจ่าย' ? 'เงินสดของบิลนี้ถูกหักออกจากยอดลิ้นชัก · ' : '') + 'แต้มของบิลนี้ได้เมื่อลูกค้ามาจ่ายครบ</div>' +
+      (need ? '<label class="lab">ลูกค้าที่ค้าง (บิลนี้ยังไม่มีชื่อลูกค้า)<input class="inp" id="crcust" list="crcl" placeholder="พิมพ์ชื่อหรือเบอร์ลูกค้า" autocomplete="off"></label><datalist id="crcl">' + cs.map((c) => '<option value="' + esc(c.name) + (c.phone ? ' · ' + esc(c.phone) : '') + '">').join('') + '</datalist>' : '<div class="cust">ลูกค้า: ' + esc(b.cust) + '</div>') +
+      '<label class="lab">รหัสเจ้าของร้าน<input class="inp mono" id="crpin" type="password" inputmode="numeric" autocomplete="off"></label>' +
+      '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ไม่เปลี่ยน</button><button class="btn" style="flex:1" data-a="bcreditgo">เปลี่ยนเป็นค้างชำระ</button></div>');
+    const f = $(need ? '#crcust' : '#crpin'); if (f) f.focus();
+  },
+  bcreditgo: (d, el) => {
+    const b = curBill(), pin = ($('#crpin') || {}).value || ''; if (!b) return;
+    let cid = b.custId;
+    if (!cid) { const v = (($('#crcust') || {}).value || '').trim(), nmv = v.split(' · ')[0], c = (D.custs || []).filter((x) => x.type !== 'สาขา').find((x) => x.name === nmv || (x.phone && v.includes(x.phone))); if (!c) { toast('เลือกลูกค้าจากรายชื่อก่อน', true); return; } cid = c.id; }
+    if (!pin.trim()) { toast('ใส่รหัสเจ้าของร้าน', true); return; }
+    el.disabled = true; el.textContent = 'กำลังเปลี่ยน…';
+    call('billToCredit', b.no, pin.trim(), cid, staff()).then((r) => { closeModal(); toast('บิล ' + r.no + ' เป็นค้างชำระของ ' + r.cust + ' แล้ว · ครบกำหนด ' + r.due); ordDrop(cid); S.bills.cache = {}; loadBills(true); loadInit(true); })
+      .catch((e) => { el.disabled = false; el.textContent = 'เปลี่ยนเป็นค้างชำระ'; fail(e); });
+  },
+  payreprint: (d) => { const P = ((S.bills.paysBy && S.bills.paysBy[S.bills.range]) || []).concat((S.ord && S.ord.d && S.ord.d.pays) || [], (S.bo.cd && S.bo.cd.pays) || []).find((p) => p.id === d.n); if (!P) return; printPayment(Object.assign({}, P, { re: true }), false); },
   /* โปรโมชั่น */
   prtab: (d) => { S.bo.prtab = d.n; S.bo.prinfo = null; if (d.n === 'ai') { $('#bomain').innerHTML = '<div class="empty ld">กำลังโหลด…</div>'; boPromoAI(); } else if (S.bo.pr) { drawPromoTab(); prPreview(); } else boPromo(); },
   prf: (d) => { S.bo.prf = d.n; drawPromoTab(); },
@@ -7855,10 +7936,10 @@ const ACT = {
   overno: () => { S.pay.ask = false; updChange(); },
   quick: (d) => { S.pay.cash = d.n; const c = $('#cash'); if (c) c.value = d.n; updChange(); },
   confirm: () => confirmSale(),
-  hold: () => { const t = totals(); if (!t.count) return; const c = cust(); S.held.push({ cart: S.cart, custId: S.custId, tier: S.tier, disc: S.disc, label: (c ? c.name : 'ลูกค้าทั่วไป') + ' · ' + fq(t.count) + ' ชิ้น', total: t.net, ts: Date.now(), staff: staff() }); LS.set('held', S.held); S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; toast('พักบิลไว้แล้ว'); drawCart(); drawGrid(); },
+  hold: () => { const t = totals(); if (!t.count) return; const c = cust(); S.held.push({ cart: S.cart, custId: S.custId, tier: S.tier, disc: S.disc, edit: S.edit || null, label: (S.edit ? '✏️ แก้บิล ' + S.edit.no + ' · ' : '') + (c ? c.name : 'ลูกค้าทั่วไป') + ' · ' + fq(t.count) + ' ชิ้น', total: t.net, ts: Date.now(), staff: staff() }); LS.set('held', S.held); S.edit = null; LS.set('billEdit', null); S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; toast('พักบิลไว้แล้ว'); drawCart(); drawGrid(); },
   heldtoggle: () => { S.heldDelAsk = null; openHeld(); },
   helddel: (d) => { const x = S.held[Number(d.n)]; if (!x) return; if (!S.heldDelAsk || S.heldDelAsk !== d.n) { S.heldDelAsk = d.n; openHeld(); return; } S.held.splice(Number(d.n), 1); S.heldDelAsk = null; LS.set('held', S.held); toast('ลบบิลที่พักไว้แล้ว'); drawCart(); if (S.held.length) openHeld(); else closeModal(); },
-  unhold: (d) => { if (S.cart.length) { toast('บิลปัจจุบันยังมีสินค้า กดพักบิลหรือขายให้เสร็จก่อน', true); return; } const h = S.held.splice(Number(d.n), 1)[0]; LS.set('held', S.held); Object.assign(S, { cart: h.cart, custId: h.custId, tier: tierId(h.tier), disc: h.disc, heldOpen: false }); if (!$('#modal').hidden) closeModal(); toast('เปิดบิลที่พักไว้แล้ว'); drawCart(); drawGrid(); },
+  unhold: (d) => { if (S.cart.length) { toast('บิลปัจจุบันยังมีสินค้า กดพักบิลหรือขายให้เสร็จก่อน', true); return; } const h = S.held.splice(Number(d.n), 1)[0]; LS.set('held', S.held); Object.assign(S, { cart: h.cart, custId: h.custId, tier: tierId(h.tier), disc: h.disc, heldOpen: false, edit: h.edit || null }); LS.set('billEdit', S.edit); if (!$('#modal').hidden) closeModal(); toast('เปิดบิลที่พักไว้แล้ว'); drawCart(); drawGrid(); },
   reprintlast: () => { if (S.lastBill) printReceipt(S.lastBill, true); },
   brange: (d) => {
     S.bills.range = d.n; S.bills.rt = {}; const c = S.bills.cache[d.n];
@@ -8365,7 +8446,7 @@ const ACT = {
   testprint: () => doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + rcHead('ทดสอบเครื่องพิมพ์') + '<hr><div class="c">ถ้าเห็นใบนี้ออกมาเอง แปลว่าตั้งค่าถูกแล้ว</div><div class="c">' + esc(new Date().toLocaleString('th-TH')) + '</div></div>', 'rc')
 };
 function printPayment(r, kick) {
-  doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + rcHead('ใบรับเงิน (ชำระหนี้)') + '<div class="row"><span>' + esc(r.date) + '</span><span>' + esc(staff()) + '</span></div><div>ลูกค้า: ' + esc(r.cust) + '</div><hr>' +
+  doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + rcHead('ใบรับเงิน (ชำระหนี้)' + (r.re ? ' (พิมพ์ซ้ำ)' : '')) + '<div class="row"><span>' + esc(r.date) + '</span><span>' + esc(r.staff || staff()) + '</span></div><div>ลูกค้า: ' + esc(r.cust) + '</div><hr>' +
     (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div><div>วิธีรับ: ' + esc(r.method) + '</div>' + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>' + (kick ? '<i data-qzcash></i>' : ''), 'rc');
 }
 const INP = {
