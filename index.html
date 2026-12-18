@@ -616,6 +616,8 @@ main{padding:16px 20px 32px;width:100%}
 @media (min-width:901px){body:not(.vbo) #bgst{top:auto;right:auto;bottom:14px;left:14px;align-items:flex-start;flex-direction:column-reverse}}
 body.vbo #bgst{top:auto;bottom:16px;right:16px;flex-direction:column-reverse}
 body.vbo.pedit #bgst{bottom:92px;z-index:65}
+body.vbo.pvsel #bgst{bottom:84px}
+@media (max-width:760px){body.vbo.pvsel #bgst{bottom:118px}}
 @media (max-width:900px){body.vbo #bgst{right:10px;bottom:12px}}
 .bqpill{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.22);cursor:pointer;max-width:min(440px,92vw);text-align:left}
 .bqpill.run{background:#1d4ed8}.bqpill.ok{background:#15803d}.bqpill.err{background:#b91c1c}
@@ -721,6 +723,7 @@ body.pedit #modal{z-index:70}body.pedit #toast{z-index:75}
 .csubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 8px}
 .subchip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 4px 0 4px;border:1px solid #d4d7dc;border-radius:999px;background:#fff;font-size:14px}
 .subchip b{font-weight:600;padding-right:2px}
+.subgrip{cursor:grab;touch-action:none;user-select:none;color:#9aa3af;font-size:15px;padding:2px 2px 2px 0;line-height:1}.subchip.drag{opacity:.5}.subchip.over{box-shadow:-3px 0 0 var(--acc)}.subchip.over.aft{box-shadow:3px 0 0 var(--acc)}
 .subimg{width:30px;height:30px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:14px}
 .subimg img{width:100%;height:100%;object-fit:cover}
 .subx{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--bad);font-size:18px;line-height:1;cursor:pointer}
@@ -1211,6 +1214,129 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 @media (max-width:560px){.ptseg button{padding:4px 7px;font-size:12.5px}.sc .ct td,.sc .ct th{padding:6px 3px}.sc .ct td:nth-child(3) .mute{display:none}.ptr{width:52px}.ptsave{width:100%}}
 @media (max-width:900px){.ptcols,.ptrow3,.ptoffw,.kcust{grid-template-columns:1fr}.kdzs{grid-template-columns:1fr 1fr}.kg4{grid-template-columns:1fr 1fr}.tiles4{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+/* ---- สินค้าและราคา (แบบ C) ---- */
+.pv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+.pvside{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:10px;max-height:calc(100vh - 40px);overflow:auto}
+.pvi{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:transparent;padding:9px 12px;border-radius:9px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.pvi:hover{background:var(--soft)}.pvi.on{background:var(--ink);color:#fff}.pvi small{color:var(--mute);font-size:12.5px;flex:none}.pvi.on small{color:#c9cdd3}
+.pvi .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.pvside hr{border:0;border-top:1px solid var(--line);margin:6px 4px;width:auto}
+.pvmain{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pvtop{display:flex;gap:8px}.pvtop .inp{flex:1;width:auto}
+.btn2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pvsubs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pvsubs small{opacity:.7}
+.pvl{padding:0!important;overflow:hidden}
+.pvr{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #f0f1f3;cursor:pointer}
+.pvr:last-child{border-bottom:0}.pvr:hover{background:#fafbfc}.pvr.cur{box-shadow:inset 3px 0 var(--acc)}.pvr.on,.pvr.on:hover{background:#fff7ed}.pvr.off .pvn>b{color:var(--mute)}
+.pvr .pmth{width:48px;height:48px;border-radius:11px;flex:none}
+.pv0{background:var(--soft);display:flex;align-items:center;justify-content:center}
+.pvn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pvn>b{font-weight:600;font-size:15.5px;line-height:1.3}
+.pvm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
+.pvsd{color:var(--ink);font-size:12px}.pvc{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pvp{display:flex;gap:6px;flex:none}
+.pvb{display:flex;flex-direction:column;align-items:flex-end;background:var(--soft);border-radius:9px;padding:3px 8px 4px;width:88px;cursor:text;margin:0}
+.pvb small{font-size:11px;color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pvb .cellin{width:100%;border:0;background:transparent;text-align:right;font:600 15px "IBM Plex Mono",monospace;padding:0;color:inherit;outline:0}
+.pvb .cellin.chg{color:var(--acc)}.pvb:focus-within{box-shadow:0 0 0 2px var(--acc)}
+.pvb.m{background:var(--ink);color:#fff}.pvb.m small{color:#c9cdd3}.pvb.m .cellin::placeholder{color:#8a8f99}.pvb.m .cellin.chg{color:#fdba74}
+.pvb b{font:600 15px "IBM Plex Mono",monospace}
+.pvs{width:70px;text-align:center;display:flex;flex-direction:column;flex:none}.pvs b{font-size:15px}.pvs small{font-size:11px;color:var(--mute)}
+.pvt{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:56px}.pvt small{font-size:10.5px;color:var(--mute);white-space:nowrap}
+.tgl.sm{transform:scale(.85)}
+.pvnote{background:var(--warns);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:14px}
+.pvbulk{position:sticky;bottom:10px;z-index:20;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pvbh{display:flex;align-items:center;gap:12px;flex:1 1 auto}
+.pvbulk .linkbtn{color:#cbd5e1}
+.pvbb{display:flex;gap:6px;flex-wrap:wrap}
+.pvbt{background:#2a2d34;border:1px solid #3a3e46;color:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.pvbt.hi{background:#fff;color:var(--ink);font-weight:600}.pvbt.del{color:#fca5a5}.pvbt:disabled{opacity:.45;cursor:default}
+.pvbx{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;margin-left:auto;padding:2px 6px}
+.bgrpl{display:flex;flex-direction:column;max-height:50vh;overflow:auto}
+.bgrpo{display:flex;align-items:center;gap:12px;padding:12px 6px;border:0;border-bottom:1px solid #f0f1f3;background:#fff;font:inherit;font-size:15.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.bgrpo:hover{background:var(--soft)}.bgrpo i{width:30px;height:30px;border-radius:8px;background:var(--soft);flex:none}.bgrpo small{margin-left:auto}
+.pvchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 8px;padding:0 2px}.pvchips .chip{flex:none;white-space:nowrap}.pvchips .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pvchips small{opacity:.65;margin-left:2px}
+@media (max-width:760px){
+.pvsubs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}.pvsubs .chip{flex:none;white-space:nowrap}.pvsubs>span{flex:none}
+.pvl .pvr{align-items:flex-start;gap:11px;padding:11px 12px}
+.pvl .pvr>.ck{margin-top:12px;flex:none}
+.pvmb{display:flex;align-items:center;gap:5px;margin-top:5px}
+.pvmb .pvb{width:auto;min-width:56px;padding:2px 7px;cursor:inherit}.pvmb .pvb b{font-size:13.5px}.pvmb .pvb small{font-size:10px}
+.pvmb .pvs{width:auto;margin-left:auto;margin-right:4px}
+.pvmb .pvp{flex:0 1 auto;overflow:hidden}
+.pvbulk{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom))}
+.pvbb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+.pvbh{flex:1 1 100%}
+.pml.pvl{margin-bottom:96px}
+}
+</style>
+<style>
+/* ---- ฟอร์มสินค้า (แบบ A) ---- */
+#modal .box.pfbox{width:min(1120px,96vw);max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.pfm{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.pform.pf2{flex-direction:column}
+.pfm .pform.pf2{display:flex;flex-direction:column;gap:0;min-height:0;flex:1 1 auto;overflow:hidden}
+.pf2 .pfhead{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;position:static;padding:12px 16px 12px 22px;margin:0;border-bottom:1px solid var(--line);background:#fff}
+.pfttl{font-size:18px;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfgrid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:16px 22px 18px;overflow:auto;flex:1 1 auto;min-height:0}
+.pfl{display:flex;flex-direction:column;gap:12px}
+.pfl .pimgb>span:first-child{display:none}.pfl .pimgw{max-width:none}.pfl .pimgbt .btn2{flex:1;justify-content:center;font-size:13.5px;padding:7px 8px}
+.pfr{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pfsec{font-weight:700;font-size:15px;margin-top:6px}.pfsec small{font-weight:400;font-size:12.5px;color:var(--mute);margin-left:6px}
+.pfg1,.pfg2,.pfg3,.pfg4{display:grid;gap:12px}.pfg1{grid-template-columns:minmax(0,1fr)}.pfg2{grid-template-columns:1fr 1fr}.pfg3{grid-template-columns:1fr 1fr 1fr}.pfg4{grid-template-columns:repeat(4,1fr)}
+.pf2 .lab .inp{width:100%}
+.pfll{display:flex;align-items:center;gap:6px}.pfauto{font-size:11px;background:var(--oks);color:var(--ok);border-radius:6px;padding:0 7px;font-weight:600;margin-left:auto}
+.pfro{background:var(--soft);color:var(--mute);display:flex;align-items:center}
+.pfnone{font-size:13px;background:var(--soft);padding:9px 11px;border-radius:10px;font-weight:400}
+.pfseg{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
+.pfseg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:9px;font:inherit;font-size:14.5px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.pfseg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pfbox2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfc}
+.pfsw{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}.pfsw>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pfprof{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:10px 14px;color:var(--ok)}.pfprof:empty{display:none}
+.pfprof small{display:block;color:var(--mute);font-size:12.5px}.pfprof b{font:700 24px "IBM Plex Mono",monospace}.pfprof>span{margin-left:6px;font-weight:600}
+.pfprof .pfps{font-size:12.5px;margin-top:4px;color:var(--mute)}.pfprof.bad{border-color:#fecaca;background:#fef2f2;color:var(--bad)}
+.pfmain{color:var(--ink);font-weight:600}.pfmain input{border:2px solid var(--ink);font-weight:700}.pfmain small{font-size:12px;font-weight:600;min-height:14px}
+.pf2 .pfact{display:flex;gap:10px;align-items:center;padding:12px 22px;border-top:1px solid var(--line);background:#fafbfc;position:static;margin:0}
+.pf2 .pfact .btn{min-width:220px}.pf2 .pfact .btn2{min-width:110px}.pfsp{flex:1}.pf2 .pfdel{color:var(--bad);border-color:#fecaca;min-width:0}
+.chrow{display:grid;grid-template-columns:130px 84px minmax(0,1fr) 30px;gap:8px;align-items:center;margin-bottom:8px}
+.chrow:first-child{grid-template-columns:130px minmax(0,1fr) 30px}.chrow:first-child .inp{grid-column:2 / 3;font-weight:600}
+.chrow .inp{width:100%}.chrow .chper{text-align:center}.chl{font-size:14px}
+.chft{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.ctbl{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ctr{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(84px,1fr) repeat(var(--nt,2),minmax(84px,1fr)) 86px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid #f0f1f3}
+.ctr.cth{background:var(--soft);font-size:12px;color:var(--mute);font-weight:600;border:0;padding:7px 12px}.ctr.cth .b{color:var(--ink)}
+.ctr .r{text-align:right}.ctr .c{text-align:center}.ctr .cu b{display:block;font-size:15px}.ctr .cu small{font-size:12px}
+.ctr .cc{display:flex;flex-direction:column;align-items:flex-end}.ctr .cc small{font-size:11px}.ctr .cc .inp{text-align:right}
+.ctr .cp{display:flex;flex-direction:column;gap:2px;margin:0}.ctr .cp .inp{width:100%;text-align:right}.ctr .cp small{font-size:11.5px;min-height:14px;text-align:left}
+.ctr .cp.b .inp{border:2px solid var(--ink);font-weight:700}
+.ctl{display:none;font-style:normal}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #c3c7cd;background:#fff;padding:0;cursor:pointer;vertical-align:middle}.rd.on{border:6px solid var(--ink)}
+.pftot{border-radius:10px;background:var(--soft);padding:7px 12px;display:flex;flex-direction:column;justify-content:center}.pftot small{font-size:12px}.pftot b{font-size:16px}
+#stuw{align-items:end}
+.pfdelm{display:none;color:var(--bad);margin:8px auto 0}.pfadd{font-size:14px}.pfadd summary{cursor:pointer;color:#1d4ed8;font-weight:600}
+@media (max-width:760px){
+body.pedit .bo .pform.pf2{padding:0 0 96px;gap:0}
+.pf2 .pfhead{flex-direction:row;padding:6px 8px;position:sticky;top:0;z-index:3}
+.pfttl{font-size:16px}
+.pfgrid{display:flex;flex-direction:column;gap:12px;padding:12px 14px;overflow:visible}
+.pfl{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:start}
+.pfl #pimgbox{grid-row:span 2}.pfl .pimgb{gap:6px}.pfl .pimgbt{flex-direction:column;align-items:stretch;gap:6px}.pfl .pimgbt .btn2{width:100%;font-size:13px;padding:6px}
+.pfl .pimgmsg,.pfl .pimgst{font-size:11.5px}
+.pfl .pfsw{padding:8px 12px;font-size:14px}.pfl .pfprof{padding:8px 12px}.pfl .pfprof b{font-size:19px}
+.pfg3{grid-template-columns:1fr 1fr}.pfg3>:first-child:nth-last-child(3)~:last-child{grid-column:1 / -1}
+.pfg4{grid-template-columns:1fr 1fr 1fr}.pfg4 .pftot{grid-column:1 / -1}
+.pfseg button{font-size:13px;padding:8px 2px}
+.chrow{grid-template-columns:76px 64px minmax(0,1fr) 26px;gap:6px}.chrow:first-child{grid-template-columns:76px minmax(0,1fr) 26px}.chl{font-size:13px}
+.ctbl{border:0;display:flex;flex-direction:column;gap:10px}.ctr.cth{display:none}
+.ctr{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:10px 12px;gap:8px}
+.ctr .cu{grid-column:1 / 2}.ctr .cc{grid-column:2 / 3;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px}.ctr .cc .inp{width:96px}
+.ctr .c{grid-column:1 / -1;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ctl{display:inline;font-size:12px;color:var(--mute)}.ctr .cp .ctl{text-align:left}
+body.pedit .bo .pform .pfact{display:flex}.pf2 .pfact .pfdel{display:none}.pfdelm{display:block}
+.pf2 .pfact .btn{min-width:0;flex:2}.pf2 .pfact .btn2{min-width:0;flex:1}.pf2 .pfact .pfsp{display:none}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1276,7 +1402,7 @@ const MIXTYPES = ['สีพื้น', 'เมทัลลิก', 'มุก',
 
 /* ฟังก์ชันที่แค่อ่าน: เก็บผลไว้ใช้ซ้ำจนกว่าข้อมูลจะเปลี่ยน (หลังบ้านเปิดหน้าไวขึ้น) */
 /** คำสั่งที่เขียนข้อมูล (หลังเรียกต้องล้างแคชและเช็กเวอร์ชันใหม่) · ที่เหลือเป็นคำสั่งอ่านอย่างเดียว */
-const WRITES = {}; ['custAdd', 'returnBill', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
+const WRITES = {}; ['custAdd', 'returnBill', 'boBulkGroup', 'boFillCodes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
 const READS = { boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
 const CACHE = {};
 let BC = null; try { BC = new BroadcastChannel(LSP + 'data'); BC.onmessage = () => checkVer(true); } catch (e) { BC = null; }
@@ -4333,7 +4459,15 @@ function boProducts() {
   call('boProducts', S.pin).then((r) => { S.bo.prods = r.products; S.bo.pcats = r.cats; S.bo.subForms = r.subForms || {}; if (r.tiers) D.tiers = r.tiers; if (S.bo.pk === undefined) S.bo.pk = r.products[0] ? r.products[0].key : ''; if (!S.bo.pf) S.bo.pf = null; drawBoProducts(); }).catch(boFail);
 }
 function prodForm(p) { const f = prodForm0(p); f._o = JSON.parse(JSON.stringify(f)); return f; }
-function prodForm0(p) { return p ? { code: p.code, name: p.name, cat: p.cat, unit: p.unit, cost: p.cost ? String(isUnits(p) ? r2(p.cost * chainX(chainOf(p.sub))) : p.cost) : '', price: String(p.price || ''), ws: p.wsRaw === '' || p.wsRaw == null || !p.wsRaw ? '' : String(p.wsRaw), xp: Object.assign({}, p.xp || {}), sub: { folder: p.group || '', own: isParts(p) ? ownCopy(p.sub) : { type: 'none' }, chain: chainOf(p.sub), st: ((p.sub && p.sub.st) || []).map((v) => (v === '' ? '' : String(v))), pr: chainPr(p.sub), mode: 'set', q: '' }, stock: p.stock === '' ? '' : String(p.stock), reorder: String(p.reorder || ''), img: p.imgRaw || '', barcode: p.barcode || '', active: p.active, mode: p.mode || 'จำนวน', round: p.round || '', exp: p.exp ? String(p.exp) : '', orig: p.key } : { code: '', name: '', cat: S.bo.pcats[0] || '', unit: '', cost: '', price: '', ws: '', xp: {}, sub: { folder: '', own: { type: 'none' }, chain: null, st: [], pr: [], mode: 'set', q: '' }, stock: '', reorder: '', img: '', barcode: '', active: true, mode: 'จำนวน', round: '', exp: '', orig: '' }; }
+/** รหัสสินค้าถัดไป (เหมือน nextCode_ ฝั่งเซิร์ฟเวอร์): เลขมากสุดของรหัสตัวเลขล้วน + 1 · more = รหัสที่จองไว้แล้ว */
+function nextCode(more) {
+  const P = (S.bo && S.bo.prods) || D.products || [], used = {}; let mx = 10000, w = 5;
+  P.forEach((p) => { const c = String(p.code || ''); used[c] = 1; used[p.key] = 1; if (/^\d{1,9}$/.test(c)) { if (Number(c) > mx) mx = Number(c); if (c.length > w) w = c.length; } });
+  Object.values((S.bo && S.bo.saving) || {}).concat((more || []).map((c) => ({ code: c }))).forEach((f) => { const c = String((f && f.code) || ''); used[c] = 1; if (/^\d{1,9}$/.test(c) && Number(c) > mx) mx = Number(c); });
+  let n = mx + 1, c = String(n).padStart(w, '0'); while (used[c]) { n++; c = String(n).padStart(w, '0'); }
+  return c;
+}
+function prodForm0(p) { return p ? { code: p.code, name: p.name, cat: p.cat, unit: p.unit, cost: p.cost ? String(isUnits(p) ? r2(p.cost * chainX(chainOf(p.sub))) : p.cost) : '', price: String(p.price || ''), ws: p.wsRaw === '' || p.wsRaw == null || !p.wsRaw ? '' : String(p.wsRaw), xp: Object.assign({}, p.xp || {}), sub: { folder: p.group || '', own: isParts(p) ? ownCopy(p.sub) : { type: 'none' }, chain: chainOf(p.sub), st: ((p.sub && p.sub.st) || []).map((v) => (v === '' ? '' : String(v))), pr: chainPr(p.sub), mode: 'set', q: '' }, stock: p.stock === '' ? '' : String(p.stock), reorder: String(p.reorder || ''), img: p.imgRaw || '', barcode: p.barcode || '', active: p.active, mode: p.mode || 'จำนวน', round: p.round || '', exp: p.exp ? String(p.exp) : '', orig: p.key } : { code: nextCode(), autoCode: nextCode(), name: '', cat: (S.bo.pcat && S.bo.pcat !== 'ทุกหมวด' && S.bo.pcats.includes(S.bo.pcat) ? S.bo.pcat : S.bo.pcats[0]) || '', unit: '', cost: '', price: '', ws: '', xp: {}, sub: { folder: '', own: { type: 'none' }, chain: null, st: [], pr: [], mode: 'set', q: '' }, stock: '', reorder: '', img: '', barcode: '', active: true, mode: 'จำนวน', round: '', exp: '', orig: '' }; }
 /* แบ่งหน่วยจากใหญ่ไปเล็ก: chain = {top, steps:[{per, n}], def: ชื่อหน่วยที่ขายเมื่อแตะการ์ด} · ข้างในเก็บเป็นหน่วยเล็กสุด + หน่วยใหญ่ (x = กี่หน่วยเล็ก) */
 function chainOf(sb) {
   if (!sb || sb.type !== 'แบ่งหน่วย') return null;
@@ -4357,13 +4491,6 @@ function chainPr(sb) {
 }
 /** แถว r ของตาราง (0 = หน่วยใหญ่สุด) → 'b' (หน่วยเล็กสุด = ราคาปลีกหลัก) หรือ index ของ units */
 function chainPid(f, r) { const ch = f.sub.chain, lv = chainLv(ch); if (r === lv.length - 1) return 'b'; const o = ownFromChain(ch); const j = o ? o.units.findIndex((u) => u.n === lv[r].n && u.x === lv[r].x) : -1; return String(j); }
-function chainTblHtml(f) {
-  const lv = chainLv(f.sub.chain), T = tiers();
-  return lv.map((l, r) => { const id = chainPid(f, r);
-    return '<div class="ucard"><div class="uhd"><b>' + esc(l.n || '?') + '</b>' + (r < lv.length - 1 ? '<span class="mute">= ' + fq(l.x) + ' ' + esc(lv[lv.length - 1].n || '') + '</span>' : '<span class="mute">หน่วยเล็กสุด</span>') + '<span class="uct">ทุน <b class="mono" id="chc' + r + '">-</b></span></div><div class="ugrid">' +
-      T.map((t) => { const v = id === 'b' ? (t.id === '6' ? f.price : t.id === '7' ? f.ws : f.xp[t.id]) : (f.sub.pr[Number(id)] || {})[t.id];
-        return '<label><span>' + esc(t.name) + '</span><input class="inp mono" data-i="chp" data-n="' + id + '" data-t="' + esc(t.id) + '" inputmode="decimal" value="' + esc(v == null ? '' : v) + '" aria-label="ราคา' + esc(t.name) + 'ต่อ' + esc(l.n) + '"><small id="chg' + r + '_' + esc(t.id) + '"></small></label>'; }).join('') + '</div></div>'; }).join('');
-}
 function chainRowsUpd(f) {
   const ch = f.sub && f.sub.chain; if (!ch || !$('#chtblw')) return;
   const lv = chainLv(ch), c = nm(f.cost), T = tiers();
@@ -4398,21 +4525,6 @@ function cxModal() {
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="cxok">ยืนยัน</button></div>');
 }
 function chainDefHtml(ch) { const lv = chainLv(ch); return lv.filter((l) => l.n).map((l) => '<button class="chip' + (l.n === ch.def || (!lv.some((x) => x.n === ch.def) && l === lv[lv.length - 1]) ? ' on' : '') + '" data-a="chdef" data-n="' + esc(l.n) + '">' + esc(l.n) + '</button>').join(''); }
-function chainHtml(f) {
-  const ch = f.sub.chain;
-  if (kfOf(f) && kfOf(f).type === 'แยกส่วน') return '';
-  if (!ch) return '<div style="grid-column:1/-1;margin-top:-4px"><button class="linkbtn" data-a="chon">+ แบ่งหน่วยย่อย (เช่น ลัง → แพค → ม้วน)</button></div>';
-  const lv = chainLv(ch), cTop = nm(f.cost);
-  return '<div class="lab chainbox" style="grid-column:1/-1"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">แบ่งหน่วย (จากใหญ่ไปเล็ก)</b><button class="linkbtn" style="color:var(--bad)" data-a="choff">ยกเลิกแบ่งหน่วย</button></div>' +
-    ch.steps.map((st, k) => '<div style="display:flex;gap:6px;align-items:center"><span>1</span>' +
-      (k ? '<b style="width:72px;flex:none;overflow:hidden;text-overflow:ellipsis" class="chprev" data-k="' + k + '">' + esc(ch.steps[k - 1].n || '…') + '</b>' : '<input class="inp" style="width:72px;flex:none" data-i="ch" data-f="top" value="' + esc(ch.top) + '" placeholder="เช่น ลัง" aria-label="หน่วยใหญ่สุด">') +
-      '<span>=</span><input class="inp mono" style="width:56px;flex:none" data-i="ch" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="10" aria-label="จำนวนหน่วยย่อย">' +
-      '<input class="inp" style="flex:1;min-width:60px;width:auto" data-i="ch" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น แพค" list="unitlist" aria-label="หน่วยย่อย">' +
-      (k === ch.steps.length - 1 && ch.steps.length > 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="chdel" aria-label="ลบขั้นนี้">×</button>' : '') + '</div>').join('') +
-    '<div id="chwarn">' + chainWarn(ch) + '</div><div><button class="linkbtn" data-a="chadd">+ แบ่งย่อยอีกขั้น</button></div>' +
-
-    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="mute" style="font-size:13px">แตะสินค้าในหน้าขายแล้วขายเป็น</span><div class="chips" id="chdefs">' + chainDefHtml(ch) + '</div></div></div>';
-}
 function ownCopy(sb) { if (!sb || (sb.type !== 'แยกส่วน' && sb.type !== 'แบ่งหน่วย')) return { type: 'none' }; return sb.type === 'แยกส่วน' ? { type: sb.type, name: sb.name || '', parts: sb.parts.map((x) => ({ n: x.n, q: x.q, u: x.u || '' })) } : { type: sb.type, name: sb.name || '', base: sb.base, units: sb.units.map((u) => ({ n: u.n, x: u.x })) }; }
 function ownShape(o) { return !o || o.type === 'none' ? '' : o.type + ':' + (o.type === 'แยกส่วน' ? (o.parts || []).length : (o.units || []).length); }
 const OWN0 = { 'แยกส่วน': (u) => ({ type: 'แยกส่วน', parts: [{ n: 'เนื้อ', q: 1, u: u || 'กป' }, { n: 'ตัวเร่ง', q: 1, u: 'กป' }] }), 'แบ่งหน่วย': (u) => ({ type: 'แบ่งหน่วย', base: u || 'ม้วน', units: [{ n: 'แถว', x: 5 }] }) };
@@ -4435,25 +4547,85 @@ function ownEditHtml(o, pre, noTabs) {
 function ownInp(o, el) { const k = Number(el.dataset.k), f = el.dataset.f, v = el.value; if (f === 'base') o.base = v; else if (f === 'un') o.units[k].n = v; else if (f === 'ux') o.units[k].x = v; else o.parts[k][f] = v; }
 function ownAdd(o) { if (o.type === 'แยกส่วน') o.parts.push({ n: '', q: 1, u: 'กป' }); else if (o.type === 'แบ่งหน่วย') o.units.push({ n: '', x: '' }); }
 function ownDel(o, k) { if (o.type === 'แยกส่วน') o.parts.splice(k, 1); else if (o.type === 'แบ่งหน่วย') o.units.splice(k, 1); }
-/** แบบฟอร์มแก้/เพิ่มสินค้า (ใช้ทั้งในป๊อปอัพบนคอมและแผงข้างบนมือถือ) */
+/** ช่องตั้งหน่วย (แบ่งหน่วย): หน่วยใหญ่สุด แล้ว "1 ลัง มี 10 แพค" ทีละขั้น */
+function chainHtml(f) {
+  const ch = f.sub.chain; if (!ch) return '';
+  return '<div class="chainbox pfbox2"><div class="chrow"><span class="chl mute">หน่วยใหญ่สุด</span><input class="inp" data-i="ch" data-f="top" value="' + esc(ch.top) + '" placeholder="เช่น ลัง" aria-label="หน่วยใหญ่สุด"></div>' +
+    ch.steps.map((st, k) => '<div class="chrow"><span class="chl">1 <b class="chprev" data-k="' + k + '">' + esc((k ? ch.steps[k - 1].n : ch.top) || '…') + '</b> มี</span><input class="inp mono chper" data-i="ch" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="10" aria-label="จำนวนหน่วยย่อย">' +
+      '<input class="inp" data-i="ch" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น แพค" list="unitlist" aria-label="หน่วยย่อย">' +
+      (k === ch.steps.length - 1 && ch.steps.length > 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="chdel" aria-label="ลบขั้นนี้">×</button>' : '<span class="chx"></span>') + '</div>').join('') +
+    '<div id="chwarn">' + chainWarn(ch) + '</div><div class="chft"><button class="linkbtn" data-a="chadd">+ แบ่งย่อยอีกขั้น</button><span class="mute" id="chsum">' + chainSum(ch) + '</span></div></div>';
+}
+function chainSum(ch) { const lv = chainLv(ch).filter((l) => l.n); return lv.length > 1 ? 'สรุป: 1 ' + esc(lv[0].n) + ' = ' + lv.slice(1).map((l) => fq(r2(lv[0].x / l.x)) + ' ' + esc(l.n)).join(' = ') : ''; }
+/** ตารางราคาแต่ละหน่วย: แถวละหน่วย · ทุนใส่ช่องเดียวที่หน่วยใหญ่สุด · เลือกหน่วยที่หน้าขายเลือกไว้ก่อน */
+function chainTblHtml(f) {
+  const ch = f.sub.chain, lv = chainLv(ch), T = tiers(), small = lv[lv.length - 1].n || '';
+  const defOf = (l, r) => l.n === ch.def || (!lv.some((x) => x.n === ch.def) && r === lv.length - 1);
+  return '<div class="ctbl" style="--nt:' + T.length + '"><div class="ctr cth"><span>หน่วย</span><span class="r">ทุน</span>' + T.map((t) => '<span class="r' + (t.id === '6' ? ' b' : '') + '">' + esc(t.name) + '</span>').join('') + '<span class="c">เลือกไว้ก่อน</span></div>' +
+    lv.map((l, r) => { const id = chainPid(f, r);
+      return '<div class="ctr"><span class="cu"><b>' + esc(l.n || '?') + '</b><small class="mute">' + (r < lv.length - 1 ? '= ' + fq(l.x) + ' ' + esc(small) : 'หน่วยเล็กสุด') + '</small></span>' +
+        '<span class="r cc"><em class="ctl">ทุน</em>' + (r ? '<b class="mono mute" id="chc' + r + '">-</b><small class="mute">คิดให้</small>' : '<input class="inp mono" data-i="pf" data-n="cost" inputmode="decimal" value="' + esc(f.cost) + '" placeholder="ทุน" aria-label="ต้นทุนต่อ' + esc(l.n) + '">') + '</span>' +
+        T.map((t) => { const v = id === 'b' ? (t.id === '6' ? f.price : t.id === '7' ? f.ws : f.xp[t.id]) : (f.sub.pr[Number(id)] || {})[t.id];
+          return '<label class="r cp' + (t.id === '6' ? ' b' : '') + '"><em class="ctl">' + esc(t.name) + '</em><input class="inp mono" data-i="chp" data-n="' + id + '" data-t="' + esc(t.id) + '" inputmode="decimal" value="' + esc(v == null ? '' : v) + '" aria-label="ราคา' + esc(t.name) + 'ต่อ' + esc(l.n) + '"><small id="chg' + r + '_' + esc(t.id) + '"></small></label>'; }).join('') +
+        '<span class="c"><button class="rd' + (defOf(l, r) ? ' on' : '') + '" data-a="chdef" data-n="' + esc(l.n) + '" role="radio" aria-checked="' + defOf(l, r) + '" aria-label="หน้าขายเลือก ' + esc(l.n) + ' ไว้ก่อน"></button><em class="ctl">เลือกไว้ก่อน</em></span></div>'; }).join('') + '</div>';
+}
+/** สต็อกของสินค้าแบ่งหน่วย: ใส่เป็นทีละหน่วย (ลัง/แพค/ม้วน) ระบบรวมเป็นหน่วยเล็กสุด */
+function chainStockTotal(f) { const wasU = !!(f._o && f._o.sub && f._o.sub.chain); return f.stock === '' ? '' : wasU ? nm(f.stock) : r2(nm(f.stock) * chainX(f.sub.chain)); }
+function chainStockHtml(f) {
+  const ch = f.sub.chain, lv = chainLv(ch), tot = chainStockTotal(f);
+  let rest = tot === '' ? 0 : nm(tot); const qs = lv.map((l, i) => { if (tot === '') return ''; if (i === lv.length - 1) return String(r2(rest)); const q = Math.floor(rest / l.x + 1e-9); rest = r2(rest - q * l.x); return String(q); });
+  return '<div class="pfg' + Math.min(lv.length + 1, 4) + '" id="stuw">' + lv.map((l, i) => '<label class="lab">' + esc(l.n || '?') + '<input class="inp mono" data-i="stu" data-r="' + i + '" inputmode="decimal" value="' + esc(qs[i]) + '" placeholder="' + (tot === '' ? 'ไม่นับ' : '0') + '"></label>').join('') +
+    '<div class="pftot"><small class="mute">รวมทั้งหมด</small><b class="mono" id="stutot">' + (tot === '' ? 'ไม่นับสต็อก' : fq(tot) + ' ' + esc(lv[lv.length - 1].n)) + '</b></div></div>';
+}
+/** สต็อกสินค้าแยกส่วน / แบ่งหน่วยที่ตั้งไว้แล้ว: ยอดตอนนี้ + ลงสต็อกเพิ่ม */
+function kStockHtml(f, k) {
+  const P = k.type === 'แยกส่วน', m = f.sub.mode == null ? 'set' : String(f.sub.mode);
+  const modes = P ? [['set', 'ชุด']].concat(k.parts.map((x, i) => [String(i), x.n])) : [['set', k.base]].concat(k.units.map((u, i) => [String(i), u.n]));
+  const cur = P ? (k.parts.every((x, i) => f.sub.st[i] == null || f.sub.st[i] === '') ? 'ยังไม่นับ' : k.parts.map((x, i) => esc(x.n) + ' ' + fq(nm(f.sub.st[i])) + (x.u ? ' ' + esc(x.u) : '')).join(' · ')) : '';
+  return (P ? '<div class="pfbox2"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>สต็อกตอนนี้</b><span class="mono">' + cur + '</span></div>' +
+      '<div class="pfg3" style="margin-top:8px">' + k.parts.map((x, i) => '<label class="lab">' + esc(x.n) + (x.u ? ' (' + esc(x.u) + ')' : '') + '<input class="inp mono" data-i="pk" data-n="' + i + '" inputmode="decimal" value="' + esc(f.sub.st[i] == null ? '' : f.sub.st[i]) + '" placeholder="ว่าง = ไม่นับ"></label>').join('') + '</div></div>' : '') +
+    (f.orig ? '<details class="pfadd"' + (nm(f.sub.q) > 0 ? ' open' : '') + '><summary>+ ลงสต็อกเพิ่ม (รับของเข้า)</summary><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><div class="chips">' + modes.map((o) => '<button class="chip' + (m === o[0] ? ' on' : '') + '" data-a="pkmode" data-n="' + o[0] + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
+      '<input class="inp mono" style="width:100px" data-i="pkq" inputmode="decimal" value="' + esc(f.sub.q || '') + '" placeholder="จำนวน" aria-label="จำนวนที่ลงสต็อก"></div><div class="mute" id="pkprev" style="font-size:13px;margin-top:4px">' + subPrev(f, k) + '</div></details>' : '');
+}
+function partsPriceHtml(f, k, T) {
+  return '<details class="pfadd"' + (S.bo.kopen ? ' open' : '') + '><summary>ราคาแยกขาย (' + esc(k.parts.map((x) => x.n).join(' / ')) + ')</summary><div class="mute" style="font-size:13px;margin:4px 0">ว่าง = ให้พนักงานใส่ตอนขาย แล้วระบบจำไว้ · ราคาชุดใช้ราคาด้านบน</div>' +
+    '<div class="scroll"><table class="tbl"><tr><th>ระดับราคา</th>' + k.parts.map((x) => '<th>' + esc(x.n) + '</th>').join('') + '</tr>' + T.map((t) => '<tr><td>' + esc(t.name) + '</td>' + k.parts.map((x, i) => '<td><input class="inp mono" style="width:96px" data-i="pkp" data-j="' + i + '" data-n="' + esc(t.id) + '" inputmode="decimal" value="' + esc((f.sub.pr[i] || {})[t.id] || '') + '" aria-label="ราคา' + esc(x.n) + ' ' + esc(t.name) + '"></td>').join('') + '</tr>').join('') + '</table></div></details>';
+}
+function pfModeOf(f) { const o = f.sub && f.sub.own; return f.mode === 'ปริมาตร' ? 'ปริมาตร' : f.sub && f.sub.chain ? 'แบ่งหน่วย' : o && o.type === 'แยกส่วน' ? 'แยกส่วน' : 'ทีละชิ้น'; }
+/** แบบฟอร์มแก้/เพิ่มสินค้า (ป๊อปอัพบนคอม 2 ฝั่ง · เต็มจอบนมือถือ) */
 function pformHtml(f, kf, kcur, T) {
-  const B = S.bo;
-  return     '<section class="card side pform" style="display:flex;flex-direction:column;gap:10px"><div class="pfhead"><button data-a="pfclose" aria-label="กลับไปรายการสินค้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' + (isMob() ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M6 6l12 12M18 6L6 18"/>') + '</svg></button><span style="flex:1;min-width:0"><span class="mute" style="font-size:12px;display:block">' + (f.orig ? 'แก้ไขสินค้า' : 'เพิ่มสินค้าใหม่') + '</span><b style="font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(f.name || 'สินค้าใหม่') + '</b></span></div><h3 style="margin:0">' + (f.orig ? 'แก้ไขสินค้า' : 'เพิ่มสินค้าใหม่') + '</h3>' +
-    '<div id="pimgbox">' + pimgHtml(f) + '</div>' +
-    '<label class="lab">ชื่อสินค้า<input class="inp" data-i="pf" data-n="name" value="' + esc(f.name) + '"></label>' +
-    '<div class="g2"><label class="lab">รหัส / บาร์โค้ด<input class="inp" data-i="pf" data-n="code" value="' + esc(f.code) + '"></label><label class="lab">หน่วย<input class="inp" data-i="pf" data-n="unit" list="unitlist" value="' + esc(f.unit) + '" placeholder="เช่น 1 ลิตร, แผ่น"><datalist id="unitlist">' + unitList().map((u) => '<option value="' + esc(u.u) + '">').join('') + '</datalist></label>' + chainHtml(f) +
-    '<label class="lab">ต้นทุน' + (f.sub.chain ? ' / ' + esc(f.sub.chain.top) : '') + '<input class="inp mono" data-i="pf" data-n="cost" inputmode="decimal" value="' + esc(f.cost) + '"></label>' + (f.sub.chain ? '<div class="lab" style="grid-column:1/-1;gap:6px"><b>ราคาขายแต่ละหน่วย</b><div id="chtblw">' + chainTblHtml(f) + '</div></div>' : '<label class="lab">ราคา' + esc(T[0].name) + ' (0 = ใส่ราคาตอนขาย)<input class="inp mono" data-i="pf" data-n="price" inputmode="decimal" value="' + esc(f.price) + '"></label>') +
-    (f.sub.chain ? [] : T.slice(1)).map((t) => t.id === '7' ? '<label class="lab">ราคา' + esc(t.name) + '<input class="inp mono" data-i="pf" data-n="ws" inputmode="decimal" value="' + esc(f.ws) + '" placeholder="ว่าง = เท่าราคา' + esc(T[0].name) + '"></label>' :
-      '<label class="lab">ราคา' + esc(t.name) + '<input class="inp mono" data-i="pfx" data-n="' + esc(t.id) + '" inputmode="decimal" value="' + esc(f.xp[t.id] == null ? '' : f.xp[t.id]) + '" placeholder="ว่าง = เท่าราคา' + esc(T[0].name) + '"></label>').join('') +
-    '<label class="lab">หมวด<select class="inp" data-c="pf" data-n="cat">' + B.pcats.map((c) => '<option' + (c === f.cat ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' +
-    (kcur ? '' : '<label class="lab">สต็อก<input class="inp mono" data-i="pf" data-n="stock" inputmode="decimal" value="' + esc(f.stock) + '" placeholder="ว่าง = ไม่นับสต็อก"></label>') + '<label class="lab">จุดสั่งซื้อ' + (kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '"></label>' +
-    '<label class="lab">ขายแบบ<select class="inp" data-c="pf" data-n="mode"><option' + (f.mode !== 'ปริมาตร' ? ' selected' : '') + '>จำนวน</option><option' + (f.mode === 'ปริมาตร' ? ' selected' : '') + '>ปริมาตร</option></select></label>' +
-    '<label class="lab">อายุสินค้า (วัน)<input class="inp mono" data-i="pf" data-n="exp" inputmode="numeric" value="' + esc(f.exp || '') + '" placeholder="ว่าง = ไม่มีวันหมดอายุ"></label>' +
-    (f.mode === 'ปริมาตร' ? '<label class="lab" style="grid-column:1/-1">ปัดราคา (ขายแบบปริมาตร)<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select><span class="mute" style="font-size:12px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</span></label>' : '') + '</div>' +
-    subFormHtml(f, kf, kcur, T) +
-    '<label class="lab">บาร์โค้ด (ไม่บังคับ)<input class="inp mono" data-i="pf" data-n="barcode" value="' + esc(f.barcode) + '"></label>' +
-    '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-c="pf" data-n="active"' + (f.active ? ' checked' : '') + ' style="width:20px;height:20px"> เปิดขายบนหน้าขาย</label>' +
-    '<div id="pprofit" class="mute"></div><div class="pfact" style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="preset">รีเซ็ต</button><button class="btn" style="flex:2" data-a="psave">บันทึก</button></div></section>';
+  const B = S.bo, md = pfModeOf(f), k = kfOf(f), P = k && k.type === 'แยกส่วน', U = !!(f.sub && f.sub.chain);
+  const plain = (kf || []).filter((x) => x.type === 'ธรรมดา');
+  const counting = P ? k.parts.some((x, i) => f.sub.st[i] != null && f.sub.st[i] !== '') : f.stock !== '';
+  const fold = plain.length ? '<label class="lab">หมวดย่อย (ปุ่มบนหน้าขาย)<select class="inp" data-c="pfold"><option value="">— ไม่อยู่ในหมวดย่อย —</option>' + plain.map((x) => '<option' + (x.name === f.sub.folder ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>' :
+    '<div class="lab">หมวดย่อย (ปุ่มบนหน้าขาย)<div class="mute pfnone">หมวดนี้ยังไม่มีหมวดย่อย · เพิ่มที่ <button class="linkbtn" data-a="bopage" data-n="หมวดสินค้า">หมวดสินค้า</button></div></div>';
+  const prices = U ? '<div id="chtblw">' + chainTblHtml(f) + '</div>' :
+    '<div class="pfg3"><label class="lab">ต้นทุน' + (P ? ' / ชุด' : '') + '<input class="inp mono" data-i="pf" data-n="cost" inputmode="decimal" value="' + esc(f.cost) + '"></label>' +
+    '<label class="lab pfmain">ราคา' + esc(T[0].name) + (md === 'ปริมาตร' ? ' (ต่อ 1)' : '') + '<input class="inp mono" data-i="pf" data-n="price" inputmode="decimal" value="' + esc(f.price) + '" placeholder="0 = ใส่ราคาตอนขาย"><small id="pprof2"></small></label>' +
+    T.slice(1).map((t) => '<label class="lab">ราคา' + esc(t.name) + '<input class="inp mono" data-i="' + (t.id === '7' ? 'pf' : 'pfx') + '" data-n="' + (t.id === '7' ? 'ws' : esc(t.id)) + '" inputmode="decimal" value="' + esc(t.id === '7' ? f.ws : f.xp[t.id] == null ? '' : f.xp[t.id]) + '" placeholder="= ราคา' + esc(T[0].name) + '"></label>').join('') + '</div>' + (P ? partsPriceHtml(f, k, T) : '');
+  const stock = U ? chainStockHtml(f) + (k && f.orig ? kStockHtml(f, k) : '') :
+    P ? kStockHtml(f, k) : '<div class="pfg1"><label class="lab">สต็อก' + (f.unit ? ' (' + esc(f.unit) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="stock" inputmode="decimal" value="' + esc(f.stock) + '" placeholder="ว่าง = ไม่นับสต็อก"></label></div>';
+  return '<section class="card side pform pf2"><div class="pfhead"><button data-a="pfclose" aria-label="กลับไปรายการสินค้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' + (isMob() ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M6 6l12 12M18 6L6 18"/>') + '</svg></button><span style="flex:1;min-width:0"><span class="mute" style="font-size:12px;display:block">' + (f.orig ? 'แก้ไขสินค้า' : 'เพิ่มสินค้าใหม่') + '</span><b class="pfttl">' + esc(f.name || 'สินค้าใหม่') + '</b></span></div>' +
+    '<div class="pfgrid"><div class="pfl"><div id="pimgbox">' + pimgHtml(f) + '</div>' +
+      '<div class="pfsw"><div><span>แสดงบนหน้าขาย</span><button class="tgl' + (f.active ? ' on' : '') + '" data-a="pfact" role="switch" aria-checked="' + !!f.active + '" aria-label="แสดงบนหน้าขาย"><i></i></button></div><div><span>นับสต็อก</span><button class="tgl' + (counting ? ' on' : '') + '" data-a="pfst" role="switch" aria-checked="' + counting + '" aria-label="นับสต็อก"><i></i></button></div></div>' +
+      '<div id="pprofit" class="pfprof"></div></div>' +
+    '<div class="pfr"><div class="pfsec">ข้อมูลสินค้า</div>' +
+      '<label class="lab">ชื่อสินค้า<input class="inp" data-i="pf" data-n="name" value="' + esc(f.name) + '"></label>' +
+      '<div class="pfg3"><label class="lab"><span class="pfll">รหัส' + (!f.orig && f.autoCode && f.code === f.autoCode ? '<span class="pfauto">อัตโนมัติ</span>' : '') + '</span><input class="inp mono" data-i="pf" data-n="code" value="' + esc(f.code) + '" placeholder="ว่าง = ใส่ให้อัตโนมัติ"></label>' +
+        (U ? '<div class="lab">หน่วย<div class="inp pfro">' + esc(f.sub.chain.top || f.unit || '-') + '</div></div>' : '<label class="lab">หน่วย<input class="inp" data-i="pf" data-n="unit" list="unitlist" value="' + esc(f.unit) + '" placeholder="เช่น กป, ชุด"><datalist id="unitlist">' + unitList().map((u) => '<option value="' + esc(u.u) + '">').join('') + '</datalist></label>') +
+        '<label class="lab">บาร์โค้ด<input class="inp mono" data-i="pf" data-n="barcode" value="' + esc(f.barcode) + '" placeholder="ไม่บังคับ"></label></div>' +
+      '<div class="pfg2"><label class="lab">หมวด<select class="inp" data-c="pf" data-n="cat">' + B.pcats.map((c) => '<option' + (c === f.cat ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' + fold + '</div>' +
+      '<div class="pfsec">ขายแบบ</div><div class="pfseg" role="radiogroup" aria-label="ขายแบบ">' + ['ทีละชิ้น', 'แยกส่วน', 'แบ่งหน่วย', 'ปริมาตร'].map((x) => '<button class="' + (md === x ? 'on' : '') + '" data-a="pfmode" data-n="' + x + '" role="radio" aria-checked="' + (md === x) + '">' + x + '</button>').join('') + '</div>' +
+      (md === 'แยกส่วน' ? '<div class="pfbox2"><div class="mute" style="font-size:13px;margin-bottom:6px">1 ชุดมีหลายส่วน ขายทั้งชุดหรือแยกส่วนได้ เช่น เนื้อ + ตัวเร่ง</div>' + ownEditHtml(f.sub.own, 'pow', true) + '</div>' :
+        md === 'แบ่งหน่วย' ? (U ? '' : '') + chainHtml(f) :
+        md === 'ปริมาตร' ? '<div class="pfbox2"><label class="lab">ปัดราคา<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><div class="mute" style="font-size:12.5px;margin-top:4px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</div></div>' : '') +
+      '<div class="pfsec">ราคา' + (U ? 'แต่ละหน่วย <small>ใส่ทุนช่องเดียวที่' + esc(f.sub.chain.top || 'หน่วยใหญ่') + ' ระบบคิดทุนหน่วยอื่นให้</small>' : '') + '</div>' + prices +
+      '<div class="pfsec">สต็อก</div>' + stock +
+      '<div class="pfg2"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
+        '<label class="lab">อายุสินค้า (วัน)<input class="inp mono" data-i="pf" data-n="exp" inputmode="numeric" value="' + esc(f.exp || '') + '" placeholder="ว่าง = ไม่มีวันหมดอายุ"></label></div>' +
+      (f.orig ? '<button class="linkbtn pfdelm" data-a="pdel1">ลบสินค้านี้</button>' : '') +
+    '</div></div>' +
+    '<div class="pfact">' + (f.orig ? '<button class="btn2 pfdel" data-a="pdel1">ลบสินค้า</button>' : '') + '<span class="pfsp"></span><button class="btn2" data-a="preset">รีเซ็ต</button><button class="btn" data-a="psave">บันทึก</button></div></section>';
 }
 /** แถบแบ่งหน้าตารางสินค้า */
 function ptPagerHtml(n, pg, pages, psz, k) {
@@ -4473,7 +4645,7 @@ function drawBoProducts() {
   if (B.psub && B.psub !== '-' && !psubs.includes(B.psub)) B.psub = '';
   if (B.psub === '-' && !noGrp) B.psub = '';
   const fg = psubs.length ? (B.psub || '') : '';
-  const list = B.prods.filter((p) => (fc === 'ทุกหมวด' || p.cat === fc) && (!fg || (fg === '-' ? !p.group : p.group === fg)) && (fs === 'ทั้งหมด' || stOf(p) === fs) && (!q || (p.name + ' ' + p.code).toLowerCase().includes(q)));
+  const list = B.prods.filter((p) => (fc === 'ทุกหมวด' || p.cat === fc) && (!fg || (fg === '-' ? !p.group : p.group === fg)) && (fs === 'ทั้งหมด' || stOf(p) === fs || (fs === 'ใกล้หมด/หมด' && /หมด/.test(stOf(p)))) && (!q || (p.name + ' ' + p.code).toLowerCase().includes(q)));
   // แบ่งหน้า: 10 / 50 / 100 รายการต่อหน้า · เปลี่ยนคำค้นหรือตัวกรองแล้วกลับไปหน้า 1
   B.psz = [10, 50, 100].includes(B.psz) ? B.psz : 50;
   const pkey = q + '|' + fc + '|' + fg + '|' + fs; if (B.pkey !== pkey) { B.pkey = pkey; B.ppg = 1; }
@@ -4486,23 +4658,50 @@ function drawBoProducts() {
   const kcur0 = kfOf(f), kcur = kcur0 && kcur0.type !== 'ธรรมดา' ? kcur0 : null;
   const cls = { 'ขายอยู่': 'ok', 'ใกล้หมด': 'warn', 'หมด': 'bad', 'ซ่อนจากหน้าขาย': '' };
   const T = tiers();
-  BM((mob ? '' : '<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">สินค้าและราคา</h2><span class="mute">' + B.prods.length + ' รายการ</span><button class="btn2" data-a="tieropen">ระดับราคา (' + T.length + ')</button><button class="btn2" data-a="unitopen">หน่วย</button><button class="btn2" data-a="stoffall" style="color:var(--bad)">ปิดสต็อกทั้งหมด</button><button class="btn2" data-a="impopen">นำเข้าสินค้าจาก Loyverse (CSV)</button><button class="btn2" data-a="stimpopen">📥 นำเข้าสต็อกอย่างเดียว</button><button class="btn2" data-a="pkopen">📦 นำเข้าชุดสินค้า (.json)</button><button class="btn2" data-a="ordopen">↕ จัดลำดับหน้าขาย</button><button class="btn" data-a="pnew">+ เพิ่มสินค้า</button></div>') +
-    '<div id="pendbar">' + pendBarHtml() + '</div>' +
-    (() => { const ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]); return ks.length ? '<div class="delbar"><span style="flex:1">เลือกไว้ <b>' + ks.length + '</b> สินค้า</span><button class="btn2" data-a="pckclear">ยกเลิกที่เลือก</button><button class="btn2" data-a="unitopen">ตั้งหน่วย (' + ks.length + ')</button><button class="btn2" data-a="bfopen" data-n="แยกส่วน">แยกส่วน (' + ks.length + ')</button><button class="btn2" data-a="boopen">ขายแบบ / อายุ (' + ks.length + ')</button><button class="btn" style="background:var(--bad)" data-a="pdelask">ลบสินค้าที่เลือก (' + ks.length + ')</button></div>' : ''; })() +
-    (mob ? '<div class="pmsr"><input class="inp" data-i="pq" aria-label="ค้นหาสินค้า" placeholder="ค้นชื่อหรือรหัส" value="' + esc(B.pq || '') + '"><button class="btn2" data-a="ptools" aria-label="เครื่องมือสินค้า">⋯</button><button class="btn" data-a="pnew" aria-label="เพิ่มสินค้า">+</button></div>' +
-      '<div class="pmfl' + (psubs.length ? ' three' : '') + '"><select class="inp" data-c="pcat" aria-label="หมวด">' + ['ทุกหมวด'].concat(B.pcats).map((c) => '<option' + (c === fc ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>' +
-      (psubs.length ? '<select class="inp" data-c="psub" aria-label="หมวดย่อย"><option value="">ทุกหมวดย่อย</option>' + psubs.map((g) => '<option value="' + esc(g) + '"' + (g === fg ? ' selected' : '') + '>' + esc(g) + '</option>').join('') + (noGrp ? '<option value="-"' + (fg === '-' ? ' selected' : '') + '>ไม่อยู่ในหมวดย่อย</option>' : '') + '</select>' : '') +
-      '<select class="inp" data-c="pstsel" aria-label="สถานะ">' + ['ทั้งหมด', 'ใกล้หมด', 'หมด', 'ซ่อนจากหน้าขาย'].map((x) => '<option' + (x === fs ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div>' : '<div class="bofilt' + (psubs.length ? ' bofsub' : '') + '" style="display:flex;flex-wrap:wrap;gap:8px"><input class="inp" style="flex:1 1 220px;width:auto" data-i="pq" aria-label="ค้นหาสินค้า" placeholder="ค้นชื่อหรือรหัส" value="' + esc(B.pq || '') + '">' +
-    '<select class="inp" style="width:200px" data-c="pcat" aria-label="หมวด">' + ['ทุกหมวด'].concat(B.pcats).map((c) => '<option' + (c === fc ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select>' +
-    (psubs.length ? '<select class="inp" style="width:180px" data-c="psub" aria-label="หมวดย่อย"><option value="">ทุกหมวดย่อย (' + psubs.length + ')</option>' + psubs.map((g) => '<option value="' + esc(g) + '"' + (g === fg ? ' selected' : '') + '>' + esc(g) + ' · ' + B.prods.filter((p) => p.cat === fc && p.group === g).length + '</option>').join('') + (noGrp ? '<option value="-"' + (fg === '-' ? ' selected' : '') + '>ไม่อยู่ในหมวดย่อย</option>' : '') + '</select>' : '') +
-    '<div class="chips">' + ['ทั้งหมด', 'ใกล้หมด', 'หมด', 'ซ่อนจากหน้าขาย'].map((s) => '<button class="chip' + (s === fs ? ' on' : '') + '" data-a="pst" data-n="' + s + '">' + s + '</button>').join('') + '</div></div>') +
-    (mob ? '<section class="pml">' + (list.length ? shown.map((p) => { const st = stOf(p), sel = B.pmsel; return '<div class="pmr' + (p.active ? '' : ' off') + '"' + (sel ? '' : ' data-a="psel" data-n="' + esc(p.key) + '"') + '>' + (sel ? ckBtn((B.pdel || {})[p.key], 'pck', p.key, 'เลือก ' + p.name) : '') + pmThumb(p) +
-      '<span class="pmt"' + (sel ? ' data-a="pck" data-n="' + esc(p.key) + '"' : '') + '><b>' + esc(p.name) + '</b><span class="pmark" data-pk="' + esc(p.key) + '"' + (draftDirty(p.key) ? '' : ' hidden') + '> · แก้แล้ว</span><span class="mute">' + esc([p.code, p.unit, p.cat].filter(Boolean).join(' · ')) + (p.active ? '' : ' · ซ่อนอยู่') + '</span></span>' +
-      '<span class="pmp"><b>' + (nm(p.price) ? fm(p.price).replace('฿', '') : '-') + '</b><span' + (st === 'หมด' ? ' style="color:var(--bad);font-weight:700"' : st === 'ใกล้หมด' ? ' style="color:var(--warn);font-weight:700"' : '') + '>สต็อก ' + (p.stock === '' ? '-' : fq(p.stock) + (isParts(p) ? ' ชุด' : isUnits(p) ? ' ' + esc(p.sub.base) : '')) + '</span></span></div>'; }).join('') : '<div class="empty">ไม่พบสินค้า</div>') +
-      ptPagerHtml(list.length, B.ppg, pages, B.psz) + '</section>' : '<section class="card main ptcard" style="padding:6px"><div class="scroll ptscroll"><table class="tbl ptbl"><thead><tr><th style="width:34px">' + (() => { const n = list.filter((p) => (B.pdel || {})[p.key]).length; return ckBtn(n && n === Math.min(list.length, 400), 'pckall', null, 'เลือกทั้งหมด', n > 0); })() + '</th><th class="mh">รหัส</th><th>ชื่อสินค้า</th><th class="mh">หมวด</th><th class="r mh">ทุน</th>' + T.map((t) => '<th class="r' + (t.id === '6' ? '' : ' mh') + '">' + esc(t.name) + '</th>').join('') + '<th class="r">สต็อก</th><th class="mh">แสดงหน้าขาย</th><th class="mh">นับสต็อก</th></tr></thead><tbody>' +
-    (list.length ? shown.map((p) => '<tr class="click' + (p.key === f.orig ? ' sel' : '') + '" data-a="psel" data-n="' + esc(p.key) + '"><td>' + ckBtn((B.pdel || {})[p.key], 'pck', p.key, 'เลือก ' + p.name) + '</td><td class="mono mh" style="font-size:13px">' + esc(p.code) + '</td><td><b>' + esc(p.name) + '</b>' + imgPill(p.key) + '<span class="pmark" data-pk="' + esc(p.key) + '"' + (draftDirty(p.key) ? '' : ' hidden') + '> · แก้แล้ว</span><div class="mute" style="font-size:13px">' + esc(p.unit) + '</div></td><td class="mh">' + esc(p.cat) + (p.group ? ' <span class="pill">' + esc(p.group) + '</span>' : '') + (p.sub ? ' <span class="pill" style="background:#efe7fb;color:#5b21b6">' + esc(p.sub.type) + '</span>' : '') + '</td><td class="r mh">' + cellIn(p, 'cost') + '</td>' + T.map((t) => '<td class="r' + (t.id === '6' ? '' : ' mh') + '">' + cellIn(p, t.id === '6' ? 'price' : t.id === '7' ? 'ws' : 'x:' + t.id) + '</td>').join('') + '<td class="mono r"' + (stOf(p) === 'หมด' ? ' style="color:var(--bad);font-weight:700"' : stOf(p) === 'ใกล้หมด' ? ' style="color:var(--warn);font-weight:700"' : '') + '>' + (p.stock === '' ? '-' : fq(p.stock) + (isParts(p) ? ' ชุด' : isUnits(p) ? ' ' + esc(p.sub.base) : '')) + (p.stock !== '' && isParts(p) ? '<div class="mute" style="font-size:12px;font-weight:400">' + p.sub.parts.map((x, i) => esc(x.n) + ' ' + fq(nm(p.sub.st[i]))).join(' · ') + '</div>' : p.stock !== '' && isUnits(p) && p.sub.units.some((u) => p.stock >= u.x) ? '<div class="mute" style="font-size:12px;font-weight:400">' + esc(unitsFmt(p, p.stock)) + '</div>' : '') + '</td><td class="mh"><span style="display:inline-flex;gap:6px;align-items:center"><button class="tgl' + (p.active ? ' on' : '') + '" data-a="acttgl" data-n="' + esc(p.key) + '" role="switch" aria-checked="' + p.active + '" aria-label="แสดงในหน้าขาย ' + esc(p.name) + '"><i></i></button><span class="mute" style="font-size:13px">' + (p.active ? 'แสดง' : 'ซ่อน') + '</span></span></td><td class="mh"><button class="tgl' + (p.stock === '' ? '' : ' on') + '" data-a="sttgl" data-n="' + esc(p.key) + '" role="switch" aria-checked="' + (p.stock !== '') + '" aria-label="นับสต็อก ' + esc(p.name) + '"><i></i></button></td></tr>').join('') : '<tr><td colspan="' + (8 + T.length) + '" class="empty">ไม่พบสินค้า</td></tr>') +
-    '</tbody></table></div>' + ptPagerHtml(list.length, B.ppg, pages, B.psz) + '</section>') +
-(isMob() ? pformHtml(f, kf, kcur, T) : ''));
+  document.body.classList.toggle('pvsel', !!B.pmsel);
+  const sel = !!B.pmsel, catCol = (c) => GC[((D.cats || []).find((x) => x.name === c) || {}).group] || GC['อุปกรณ์'];
+  const inCat = B.prods.filter((p) => fc === 'ทุกหมวด' || p.cat === fc);
+  const nLow = inCat.filter((p) => /หมด/.test(stOf(p))).length, nHid = inCat.filter((p) => !p.active).length;
+  const noCode = B.prods.filter((p) => !String(p.code || '').trim()).length;
+  B.plist = list.map((p) => p.key);
+  const chip = (t, c) => '<span class="pvc" style="color:' + c + ';background:' + c + '14">' + esc(t) + '</span>';
+  const meta = (p) => '<span class="mono">' + (p.code ? '#' + esc(p.code) : '<span style="color:var(--warn)">ไม่มีรหัส</span>') + '</span><span>·</span><span>' + esc(p.unit || '-') + '</span>' + chip(p.cat, catCol(p.cat)) + (p.group ? chip(p.group, '#0f766e') : '') + (p.sub ? chip(p.sub.type, '#6d28d9') : '') + (p.active ? '' : chip('ซ่อนอยู่', '#5d636e')) + stDet(p);
+  const pSt = (p) => (p.sub && p.sub.st) || [], pCnt = (p) => isParts(p) && pSt(p).some((v) => v !== '' && v != null);
+  const stTxt = (p) => isParts(p) ? (pCnt(p) ? fq(Math.max(0, Math.floor(Math.min.apply(null, p.sub.parts.map((x, i) => nm(pSt(p)[i]) / (nm(x.q) || 1))) + 1e-9))) + ' ชุด' : '–') : p.stock === '' ? '–' : stOf(p) === 'หมด' && p.stock <= 0 ? 'หมด' : fq(p.stock) + (isUnits(p) ? ' ' + esc(p.sub.base) : '');
+  const stDet = (p) => isParts(p) && pCnt(p) ? '<span class="pvsd">สต็อก ' + p.sub.parts.map((x, i) => esc(x.n) + ' ' + fq(nm(pSt(p)[i]))).join(' · ') + '</span>' : isUnits(p) && p.stock !== '' && p.sub.units.some((u) => p.stock >= u.x) ? '<span class="pvsd">' + esc(unitsFmt(p, p.stock)) + '</span>' : '';
+  const stCol = (p) => stOf(p) === 'หมด' ? ' style="color:var(--bad)"' : stOf(p) === 'ใกล้หมด' ? ' style="color:var(--warn)"' : '';
+  const ro = (p, fld) => { const v = fld === 'cost' ? p.cost : fld === 'price' ? p.price : fld === 'ws' ? p.wsRaw : (p.xp || {})[fld.slice(2)]; return nm(v) > 0 ? fq(nm(v)) : '–'; };
+  const pbox = (p, edit) => { const ch = isUnits(p) ? chainOf(p.sub) : null; return '<span class="pvp">' + [['ทุน' + (ch ? '/' + ch.top : ''), 'cost']].concat(T.map((t) => [t.name + (ch ? '/' + p.sub.base : ''), t.id === '6' ? 'price' : t.id === '7' ? 'ws' : 'x:' + t.id])).map((x) => '<label class="pvb' + (x[1] === 'price' ? ' m' : '') + '"' + (ch ? ' title="' + esc(x[0]) + '"' : '') + '><small>' + esc(x[0]) + '</small>' + (edit ? cellIn(p, x[1]) : '<b class="mono">' + ro(p, x[1]) + '</b>') + '</label>').join('') + '</span>'; };
+  const thumbBox = (p) => pmThumb(p) || '<span class="bqth pmth pv0" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#9aa3af" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span>';
+  const row = (p, mobRow) => { const on = !!(B.pdel || {})[p.key];
+    return '<div class="pvr' + (sel && on ? ' on' : '') + (!sel && p.key === f.orig && !mobRow ? ' cur' : '') + (p.active ? '' : ' off') + '" data-a="' + (sel ? 'pck' : 'psel') + '" data-n="' + esc(p.key) + '">' +
+      (sel ? ckBtn(on, 'pck', p.key, 'เลือก ' + p.name) : '') + thumbBox(p) +
+      '<span class="pvn"><b>' + esc(p.name) + '</b>' + imgPill(p.key) + '<span class="pmark" data-pk="' + esc(p.key) + '"' + (draftDirty(p.key) ? '' : ' hidden') + '> · แก้แล้ว</span><span class="pvm">' + meta(p) + '</span>' + (mobRow ? '<span class="pvmb">' + pbox(p, false) + '<span class="pvs"><b class="mono"' + stCol(p) + '>' + stTxt(p) + '</b><small>สต็อก</small></span>' + (sel ? '' : '<button class="tgl' + (p.active ? ' on' : '') + '" data-a="acttgl" data-n="' + esc(p.key) + '" role="switch" aria-checked="' + p.active + '" aria-label="แสดงในหน้าขาย ' + esc(p.name) + '"><i></i></button>') + '</span>' : '') + '</span>' +
+      (mobRow ? '' : pbox(p, !sel) + '<span class="pvs"><b class="mono"' + stCol(p) + '>' + stTxt(p) + '</b><small>สต็อก</small></span>' +
+        '<span class="pvt"><button class="tgl' + (p.active ? ' on' : '') + '" data-a="acttgl" data-n="' + esc(p.key) + '" role="switch" aria-checked="' + p.active + '" aria-label="แสดงในหน้าขาย ' + esc(p.name) + '" title="แสดงบนหน้าขาย"><i></i></button><small>หน้าขาย</small></span>' +
+        '<span class="pvt"><button class="tgl sm' + (p.stock === '' ? '' : ' on') + '" data-a="sttgl" data-n="' + esc(p.key) + '" role="switch" aria-checked="' + (p.stock !== '') + '" aria-label="นับสต็อก ' + esc(p.name) + '" title="นับสต็อก"><i></i></button><small>นับสต็อก</small></span>') + '</div>'; };
+  const subChips = psubs.length ? '<div class="pvsubs"><span class="mute">หมวดย่อย</span>' + [['', 'ทั้งหมด']].concat(psubs.map((g) => [g, g])).concat(noGrp ? [['-', 'ไม่อยู่ในหมวดย่อย']] : []).map((x) => '<button class="chip' + (x[0] === fg ? ' on' : '') + '" data-a="pvsub" data-n="' + esc(x[0]) + '">' + esc(x[1]) + (x[0] && x[0] !== '-' ? ' <small>' + B.prods.filter((p) => p.cat === fc && p.group === x[0]).length + '</small>' : '') + '</button>').join('') + '</div>' : '';
+  const nSel = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]).length;
+  const bulk = sel ? '<div class="pvbulk" role="toolbar" aria-label="จัดการสินค้าที่เลือก"><div class="pvbh"><b>' + (nSel ? 'เลือกแล้ว ' + nSel + ' รายการ' : 'แตะสินค้าเพื่อเลือก') + '</b><button class="linkbtn" data-a="pvselall">' + (list.length && list.every((p) => (B.pdel || {})[p.key]) ? 'ไม่เลือกทั้งหมด' : 'เลือกทั้งหมด (' + list.length + ')') + '</button><button class="pvbx" data-a="pckclear" aria-label="เลิกเลือก">✕</button></div><div class="pvbb">' +
+    [['bgrpopen', '📁 ใส่หมวดย่อย', ' hi'], ['unitopen', 'ตั้งหน่วย', ''], ['bfopen" data-n="แยกส่วน', 'แยกส่วน', ''], ['boopen', 'ขายแบบ / อายุ', ''], ['pdelask', 'ลบ', ' del']].map((x) => '<button class="pvbt' + x[2] + '" data-a="' + x[0] + '"' + (nSel ? '' : ' disabled') + '>' + x[1] + '</button>').join('') + '</div></div>' : '';
+  const codeBar = noCode ? '<div class="pvnote">มีสินค้า <b>' + noCode + '</b> รายการที่ยังไม่มีรหัส <button class="linkbtn" data-a="fillcodes">ใส่รหัสให้เลย</button></div>' : '';
+  const empty = '<div class="empty">ไม่พบสินค้า</div>';
+  BM(mob ?
+    '<div class="pmsr"><input class="inp" data-i="pq" aria-label="ค้นหาสินค้า" placeholder="ค้นชื่อหรือรหัส" value="' + esc(B.pq || '') + '"><button class="btn2' + (sel ? ' on' : '') + '" style="width:auto;padding:0 12px;font-size:14px" data-a="pmselt">' + (sel ? '✓ ปิดเลือก' : '☐ เลือก') + '</button><button class="btn2" data-a="ptools" aria-label="เครื่องมือสินค้า">⋯</button><button class="btn" data-a="pnew" aria-label="เพิ่มสินค้า">+</button></div>' +
+    '<div id="pendbar">' + pendBarHtml() + '</div>' + codeBar +
+    '<div class="pvchips">' + '<button class="chip' + (fc === 'ทุกหมวด' && fs === 'ทั้งหมด' ? ' on' : '') + '" data-a="pvall">ทั้งหมด <small>' + B.prods.length + '</small></button>' + '<button class="chip' + (fs === 'ใกล้หมด/หมด' ? ' on' : '') + '" data-a="pst" data-n="' + (fs === 'ใกล้หมด/หมด' ? 'ทั้งหมด' : 'ใกล้หมด/หมด') + '">⚠ ใกล้หมด/หมด <small>' + nLow + '</small></button>' + '<button class="chip' + (fs === 'ซ่อนจากหน้าขาย' ? ' on' : '') + '" data-a="pst" data-n="' + (fs === 'ซ่อนจากหน้าขาย' ? 'ทั้งหมด' : 'ซ่อนจากหน้าขาย') + '">ซ่อน <small>' + nHid + '</small></button>' +
+      B.pcats.map((c) => '<button class="chip' + (c === fc ? ' on' : '') + '" data-a="pvcat" data-n="' + esc(c) + '"><span class="dot" style="background:' + catCol(c) + '"></span>' + esc(c) + ' <small>' + B.prods.filter((p) => p.cat === c).length + '</small></button>').join('') + '</div>' + subChips +
+    '<section class="pml pvl">' + (list.length ? shown.map((p) => row(p, true)).join('') : empty) + ptPagerHtml(list.length, B.ppg, pages, B.psz) + '</section>' + bulk + pformHtml(f, kf, kcur, T)
+    :
+    '<div class="bohead" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2>สินค้าและราคา</h2><span class="mute">' + B.prods.length + ' รายการ</span><span style="flex:1"></span><button class="btn2" data-a="tieropen">ระดับราคา (' + T.length + ')</button><button class="btn2" data-a="unitopen">หน่วย</button><button class="btn2" data-a="ordopen">↕ จัดลำดับหน้าขาย</button><button class="btn2" data-a="ptools">นำเข้า / เครื่องมือ ▾</button><button class="btn" data-a="pnew">+ เพิ่มสินค้า</button></div>' +
+    '<div id="pendbar">' + pendBarHtml() + '</div>' + codeBar +
+    '<div class="pv"><nav class="card pvside" aria-label="หมวดสินค้า">' +
+      '<button class="pvi' + (fc === 'ทุกหมวด' && fs === 'ทั้งหมด' ? ' on' : '') + '" data-a="pvall"><span>ทั้งหมด</span><small>' + B.prods.length + '</small></button>' +
+      '<button class="pvi' + (fs === 'ใกล้หมด/หมด' ? ' on' : '') + '" data-a="pst" data-n="' + (fs === 'ใกล้หมด/หมด' ? 'ทั้งหมด' : 'ใกล้หมด/หมด') + '"><span>⚠ ใกล้หมด / หมด</span><small>' + nLow + '</small></button>' +
+      '<button class="pvi' + (fs === 'ซ่อนจากหน้าขาย' ? ' on' : '') + '" data-a="pst" data-n="' + (fs === 'ซ่อนจากหน้าขาย' ? 'ทั้งหมด' : 'ซ่อนจากหน้าขาย') + '"><span>ซ่อนจากหน้าขาย</span><small>' + nHid + '</small></button><hr>' +
+      B.pcats.map((c) => '<button class="pvi' + (c === fc ? ' on' : '') + '" data-a="pvcat" data-n="' + esc(c) + '"><span><i class="dot" style="background:' + catCol(c) + '"></i>' + esc(c) + '</span><small>' + B.prods.filter((p) => p.cat === c).length + '</small></button>').join('') + '</nav>' +
+    '<div class="pvmain"><div class="pvtop"><input class="inp" data-i="pq" aria-label="ค้นหาสินค้า" placeholder="🔍 ค้นชื่อหรือรหัส" value="' + esc(B.pq || '') + '"><button class="btn2' + (sel ? ' on' : '') + '" data-a="pmselt">' + (sel ? '✓ กำลังเลือก · ปิด' : '☐ เลือกหลายรายการ') + '</button></div>' + subChips +
+    '<section class="card pvl">' + (list.length ? shown.map((p) => row(p, false)).join('') : empty) + '</section>' + ptPagerHtml(list.length, B.ppg, pages, B.psz) + bulk + '</div></div>');
   if (S.bo.pmodal && $('#pfm')) pfDraw(); else updProfit();
   fitBo();
 }
@@ -4552,38 +4751,6 @@ function subPrev(f, k) {
   const pp = { sub: k };
   return 'กดบันทึกแล้วจะเป็น <b>' + fq(a) + ' ' + esc(k.base) + '</b>' + (k.units.some((u) => a >= u.x) ? ' (' + esc(unitsFmt({ sub: Object.assign({ type: 'แบ่งหน่วย' }, k) }, a)) + ')' : '');
 }
-function subFormHtml(f, kf, k, T) {
-  const plain = (kf || []).filter((x) => x.type === 'ธรรมดา');
-  const sel = (plain.length ? '<label class="lab">หมวดย่อย (ปุ่มบนหน้าขาย)<select class="inp" data-c="pfold"><option value="">— ไม่อยู่ในหมวดย่อย —</option>' + plain.map((x) => '<option' + (x.name === f.sub.folder ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>' :
-    '<div class="mute" style="font-size:13px;background:var(--soft);padding:8px 10px;border-radius:8px">หมวด "' + esc(f.cat) + '" ยังไม่มีหมวดย่อย · เพิ่มได้ที่ <button class="linkbtn" data-a="bopage" data-n="หมวดสินค้า">หมวดสินค้า</button> (พิมพ์ชื่อแล้วกด Enter)</div>') +
-    ['แยกส่วน'].map((t) => { const o = f.sub.own || { type: 'none' }, on = o.type === t;
-      return '<div class="lab" style="border:1px solid ' + (on ? '#c4b5fd' : 'var(--line)') + ';border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px' + (on ? ';background:#faf7ff' : '') + '"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">' + t + '</b>' +
-        '<button class="tgl' + (on ? ' on' : '') + '" data-a="powtype" data-n="' + (on ? 'none' : t) + '" role="switch" aria-checked="' + on + '" aria-label="' + t + '"><i></i></button></div>' +
-        '<div class="mute" style="font-size:12px">' + (t === 'แยกส่วน' ? '1 ชุดมีหลายส่วน ขายทั้งชุดหรือแยกส่วนได้ เช่น เนื้อ + ตัวเร่ง' : 'ขายย่อยได้ เช่น ม้วน → แถว → แพค · สต็อกนับเป็นหน่วยหลัก') + (!on && f.sub.chain ? ' · เปิดแล้วจะยกเลิกการแบ่งหน่วยให้ (ใช้ได้ทีละแบบ)' : '') + '</div>' +
-        (on ? ownEditHtml(o, 'pow', true) : '') + '</div>'; }).join('');
-  if (!k) return sel;
-  const P = k.type === 'แยกส่วน';
-  const m = f.sub.mode == null ? 'set' : String(f.sub.mode);
-  const modes = P ? [['set', 'ชุด']].concat(k.parts.map((x, i) => [String(i), x.n])) : [['set', k.base]].concat(k.units.map((u, i) => [String(i), u.n]));
-  const cur = P ? (k.parts.every((x, i) => f.sub.st[i] == null || f.sub.st[i] === '') ? 'ยังไม่นับ' : k.parts.map((x, i) => esc(x.n) + ' ' + fq(nm(f.sub.st[i])) + (x.u ? ' ' + esc(x.u) : '')).join(' · ')) :
-    (f.stock === '' ? 'ยังไม่นับ' : (() => { const nw = !(f._o && f._o.sub && f._o.sub.chain), sv = nw ? r2(nm(f.stock) * chainX(f.sub.chain)) : nm(f.stock);
-      return fq(sv) + ' ' + esc(k.base) + (k.units.some((u) => sv >= u.x) ? ' (' + esc(unitsFmt({ sub: Object.assign({ type: 'แบ่งหน่วย' }, k) }, sv)) + ')' : '') + (nw ? ' · แปลงจาก ' + fq(nm(f.stock)) + ' ' + esc(f.sub.chain.top) + ' ตอนบันทึก' : ''); })());
-  const basePrice = (t) => nm(t.id === '6' ? f.price : t.id === '7' ? (f.ws || f.price) : (f.xp[t.id] || f.price));
-  let h = sel +
-    '<div class="lab" style="background:var(--soft);padding:10px;border-radius:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>สต็อก</b><span class="mono">' + cur + '</span></div>' +
-    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><span>ลงสต็อกเพิ่ม</span><div class="chips">' + modes.map((o) => '<button class="chip' + (m === o[0] ? ' on' : '') + '" data-a="pkmode" data-n="' + o[0] + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
-    '<input class="inp mono" style="width:90px" data-i="pkq" inputmode="decimal" value="' + esc(f.sub.q || '') + '" placeholder="จำนวน" aria-label="จำนวนที่ลงสต็อก"></div><div class="mute" id="pkprev" style="font-size:13px;margin-top:4px">' + subPrev(f, k) + '</div>' +
-    '<details style="margin-top:4px"><summary class="mute" style="cursor:pointer;font-size:13px">แก้ตัวเลขเอง</summary><div class="g2" style="margin-top:6px">' +
-    (P ? k.parts.map((x, i) => '<label class="lab">' + esc(x.n) + (x.u ? ' (' + esc(x.u) + ')' : '') + '<input class="inp mono" data-i="pk" data-n="' + i + '" inputmode="decimal" value="' + esc(f.sub.st[i] == null ? '' : f.sub.st[i]) + '" placeholder="ว่าง = ไม่นับ"></label>').join('') :
-      (!(f._o && f._o.sub && f._o.sub.chain) && f.orig ? '<div class="mute" style="font-size:13px">บันทึกการแบ่งหน่วยก่อน แล้วค่อยแก้ตัวเลขสต็อกเป็น' + esc(k.base) + '</div>' : '<label class="lab">สต็อก (' + esc(k.base) + ')<input class="inp mono" data-i="pf" data-n="stock" inputmode="decimal" value="' + esc(f.stock) + '" placeholder="ว่าง = ไม่นับสต็อก"></label>')) + '</div></details></div>';
-  const cols = P ? k.parts : k.units;
-  if (!P && f.sub.chain) return h;
-  h += '<details class="lab"' + (S.bo.kopen ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600">' + (P ? 'ราคาแยกขาย (' + esc(k.parts.map((x) => x.n).join(' / ')) + ')' : 'ราคาแต่ละหน่วย (' + esc(k.units.map((u) => u.n).join(' / ')) + ')') + '</summary><div class="mute" style="font-size:13px;margin:4px 0">' +
-    (P ? 'ว่าง = ให้พนักงานใส่ตอนขาย แล้วระบบจำไว้ · ราคาชุดใช้ราคาด้านบน' : 'ราคาด้านบนคือราคาต่อ' + esc(k.base) + ' · ว่าง = ราคาต่อ' + esc(k.base) + ' × จำนวน') + '</div>' +
-    '<div class="scroll"><table class="tbl"><tr><th>ระดับราคา</th>' + cols.map((x) => '<th>' + esc(x.n) + '</th>').join('') + '</tr>' + T.map((t) => '<tr><td>' + esc(t.name) + '</td>' + cols.map((x, i) => '<td><input class="inp mono" style="width:96px" data-i="pkp" data-j="' + i + '" data-n="' + esc(t.id) + '" inputmode="decimal" value="' + esc((f.sub.pr[i] || {})[t.id] || '') + '" placeholder="' + (P ? '' : basePrice(t) > 0 ? f2(basePrice(t) * x.x) : '') + '" aria-label="ราคา' + esc(x.n) + ' ' + esc(t.name) + '"></td>').join('') + '</tr>').join('') + '</table></div></details>';
-  return h;
-}
-
 function thumbOf(u) {
   const s = String(u || ''), m = s.match(/[-\w]{25,}/);
   if (/drive\.google\.com|docs\.google\.com/.test(s) && m) return 'https://drive.google.com/thumbnail?id=' + m[0] + '&sz=w300';
@@ -4692,12 +4859,14 @@ async function imgWorkLoop() {
       IW.cur = { id: j.id, key: j.key, name: j.name, msg: 'กำลังตัดพื้นหลัง', t0: Date.now(), th: ((D.imgq || []).find((x) => x.id === j.id) || {}).th || '' }; bgShow(); pimgRedraw();
       IMGS.style = j.style; IMGS.bgs = j.bgs || []; IMGS.shop = j.shop || '';
       try {
-        const res = await (window.POS_IMG_PROC || processImg)(j.src, (m) => { if (IW.cur) { IW.cur.msg = m; bgShow(); } });
+        const skipP = new Promise((res0, rej) => { IW.skipRej = rej; });
+        const res = await Promise.race([(window.POS_IMG_PROC || processImg)(j.src, (m) => { if (IW.cur && IW.cur.id === j.id) { IW.cur.msg = m; bgShow(); } }), skipP]);
+        IW.skipRej = null;
         if (IW.cur) { IW.cur.msg = 'กำลังอัปโหลดรูปใหม่'; bgShow(); }
         await call('imgJobDone', A, j.id, res);
         IW.okN = (IW.okN || 0) + 1; IW.okT = Date.now();
       } catch (e) {
-        const msg = (e && e.message) || String(e);
+        IW.skipRej = null; const msg = (e && e.message) || String(e);
         await call('imgJobFail', A, j.id, msg).catch(() => {});
         if (/โหลดตัวตัดพื้นหลังไม่ได้/.test(msg)) { IW.offUntil = Date.now() + 10 * 60 * 1000; break; }
       }
@@ -4708,7 +4877,7 @@ async function imgWorkLoop() {
   if (IW.okN) { toast('✓ ตัดพื้นหลังเสร็จ ' + IW.okN + ' รูป · เปลี่ยนรูปสินค้าแล้ว'); setTimeout(() => { if (!IW.busy) { IW.okN = 0; bgShow(); } }, 6000); }
 }
 // ระหว่างตัดรูป: นับวินาทีบนป้าย ให้เห็นว่ายังทำงานอยู่
-setInterval(() => { if (IW.cur && !BGQ.open) bgShow(); }, 1000);
+setInterval(() => { if (IW.cur && !BGQ.open) bgShow(); document.querySelectorAll('.bqrt').forEach((e) => { e.textContent = Math.round((Date.now() - Number(e.dataset.t0)) / 1000); }); }, 1000);
 setInterval(() => { if (D.imgq && D.imgq.length) imgKick(); }, 30000);
 /** ข้อมูลคิวรูปใหม่จากเซิร์ฟเวอร์: อัปเดตหน้าสินค้า (ไม่วาดทับฟอร์มที่กำลังพิมพ์) */
 function imgqApply(list) {
@@ -4726,15 +4895,17 @@ function imgqApply(list) {
 }
 function updProfit() {
   const f = S.bo.pf, el = $('#pprofit');
-  if (f) chainRowsUpd(f);
+  if (f && f.sub && f.sub.chain) chainRowsUpd(f);
   if (!f || !el) return;
   const c = f.sub && f.sub.chain && f.sub.chain.steps.length ? nm(f.cost) / chainX(f.sub.chain) : nm(f.cost), p = nm(f.price), T = tiers();
   const pct = (a) => (a ? Math.round((a - c) / a * 100) : 0);
   const ps = T.map((t) => ({ name: t.name, v: t.id === '6' ? p : t.id === '7' ? (nm(f.ws) || p) : (nm(f.xp[t.id]) || p) }));
   const bad = p && ps.some((x) => c && x.v < c);
-  el.style.color = bad ? 'var(--bad)' : 'var(--ok)';
-  const k = kfOf(f);
-  el.textContent = !p ? '' : bad ? 'ตรวจราคาอีกครั้ง: มีราคาที่ต่ำกว่าทุน' : 'กำไรต่อ' + (k && k.type === 'แบ่งหน่วย' ? esc(k.base) : 'หน่วย') + ': ' + ps.map((x) => x.name + ' ' + fm(x.v - c) + (c ? ' (' + pct(x.v) + '%)' : '')).join(' · ');
+  const k = kfOf(f), per = f.sub && f.sub.chain ? (chainLv(f.sub.chain).slice(-1)[0].n || 'หน่วย') : k && k.type === 'แยกส่วน' ? 'ชุด' : (f.unit || 'หน่วย');
+  const p2 = $('#pprof2'); if (p2) { p2.textContent = p && c ? 'กำไร ' + fq(r2(p - c)) + ' · ' + pct(p) + '%' : ''; p2.style.color = p - c < 0 ? 'var(--bad)' : 'var(--ok)'; }
+  el.className = 'pfprof' + (bad ? ' bad' : '');
+  el.innerHTML = !p ? '' : '<small>กำไรต่อ' + esc(per) + ' (ราคา' + esc(T[0].name) + ')</small><b>' + fm(p - c) + '</b>' + (c ? '<span>' + pct(p) + '%</span>' : '') +
+    (ps.length > 1 ? '<div class="pfps">' + ps.slice(1).map((x) => esc(x.name) + ' ' + fm(x.v - c) + (c ? ' · ' + pct(x.v) + '%' : '')).join('<br>') + '</div>' : '') + (bad ? '<div class="pfps" style="color:var(--bad)">ตรวจราคาอีกครั้ง: มีราคาที่ต่ำกว่าทุน</div>' : '');
 }
 function kfOf(f) { const o = f.sub && f.sub.own; if (o && o.type === 'แยกส่วน') return o; return f.sub && f.sub.chain ? ownFromChain(f.sub.chain) : null; }
 /* ช่องแก้ราคาในตาราง: ค่าแสดงจากฉบับที่แก้ค้างไว้ (ถ้ามี) */
@@ -4743,7 +4914,7 @@ function cellSet(f, fld, v) { if (fld.startsWith('x:')) f.xp[fld.slice(2)] = v; 
 function cellIn(p, fld) {
   const B = S.bo, d = (B.pf && B.pf.orig === p.key ? B.pf : (B.drafts || {})[p.key]) || null;
   const f0 = prodForm0(p), v = d ? cellGet(d, fld) : cellGet(f0, fld), chg = d && cellGet(d, fld) !== cellGet(d._o || f0, fld);
-  const ph = fld === 'cost' ? '0' : fld === 'price' ? 'ใส่ราคา' : (nm(d ? d.price : p.price) > 0 ? f2(nm(d ? d.price : p.price)) : 'ใส่ราคา');
+  const ph = fld === 'cost' ? '0' : fld === 'price' ? 'ใส่ราคา' : (nm(d ? d.price : p.price) > 0 ? fq(nm(d ? d.price : p.price)) : 'ใส่ราคา');
   return '<input class="cellin' + (chg ? ' chg' : '') + '" data-a="cellf" data-i="cell" data-k="' + esc(p.key) + '" data-f="' + fld + '" inputmode="decimal" value="' + esc(v === '0' && fld !== 'cost' ? '' : v) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(p.name) + ' ' + fld + '">';
 }
 function cellEdit(el) {
@@ -4800,6 +4971,7 @@ function payloadOf(f) {
   const prod = { code: f.code, name: f.name, cat: f.cat, unit: f.unit, cost: f.cost, price: f.price, ws: f.ws, xp: f.xp,
     sub: { folder: f.sub.folder || '', own: k ? k : { type: 'none' }, st: P ? k.parts.map((x, i) => (f.sub.st[i] == null ? '' : f.sub.st[i])) : [], origSt: o.sub && ownShape(o.sub.own) === ownShape(k) ? o.sub.st : null, add: add, pr: f.sub.pr },
     stock: f.stock, addStock: addStock, reorder: f.reorder, img: f.img, imgSame: !!(f._o && f.img === f._o.img), barcode: f.barcode, active: f.active };
+  if (!f.orig && f.autoCode && f.code === f.autoCode) prod.autoCode = true;
   if (f.orig) prod.origStock = o.stock;
   prod.opt = { mode: f.mode || 'จำนวน', round: f.round || '', exp: f.exp || '' };
   // แบ่งหน่วย: ต้นทุนในฟอร์มเป็นต่อหน่วยใหญ่สุด เก็บจริงเป็นต่อหน่วยเล็กสุด · เพิ่งแบ่ง/เลิกแบ่ง แปลงสต็อกด้วย
@@ -4848,9 +5020,22 @@ function bgNext() {
   const job = BGQ.list.find((j) => j.st === 'wait'); if (!job) { bgSync(); bgShow(); return; }
   job.st = 'run'; job.t0 = Date.now(); BGQ.busy = job; bgSync(); bgShow();
   let p; try { p = Promise.resolve(job.thunk()); } catch (e) { p = Promise.reject(e); }
-  p.then(() => { job.st = 'ok'; job.t1 = Date.now(); BGQ.ok = { label: job.label, t: Date.now() }; setTimeout(bgShow, 2600); })
-    .catch((e) => { job.st = 'err'; job.msg = (e && e.message) || String(e); boFail(e); })
-    .finally(() => { if (job.el) job.el.disabled = false; BGQ.busy = null; bgSync(); bgShow(); bgNext(); });
+  job.lateP = p; job.skipped = false;
+  const run = job.run = (job.run || 0) + 1; // กด "ข้าม" แล้ว งานนี้ไม่บังคิวต่อ · ถ้าเสร็จทีหลังค่อยอัปเดตสถานะ
+  p.then(() => { if (job.run !== run) return; job.st = 'ok'; job.t1 = Date.now(); BGQ.ok = { label: job.label, t: Date.now() }; setTimeout(bgShow, 2600); })
+    .catch((e) => { if (job.run !== run) return; job.st = 'err'; job.msg = (e && e.message) || String(e); boFail(e); })
+    .finally(() => { if (job.run !== run) return; if (job.el) job.el.disabled = false; if (BGQ.busy === job) BGQ.busy = null; if (job.skipped) { job.skipped = false; } bgSync(); bgShow(); bgNext(); });
+}
+/** ข้ามงานที่ค้าง: งานถัดไปทำต่อได้เลย · งานที่ข้ามไว้กด "ลองใหม่" ทีหลังได้ (ถ้าเซิร์ฟเวอร์ทำเสร็จทีหลังจะขึ้นว่าบันทึกแล้วเอง) */
+function bgSkip(id) {
+  const job = BGQ.list.find((j) => String(j.id) === String(id)); if (!job) return;
+  if (job.st === 'run') {
+    const run = job.run; job.st = 'err'; job.msg = 'ข้ามไว้ · ยังไม่แน่ใจว่าบันทึกแล้วหรือยัง · กดลองใหม่ได้'; job.skipped = true; job.run = -run;
+    // ผลของรอบที่ข้าม: ถ้าเสร็จทีหลังให้ขึ้นว่าบันทึกแล้ว
+    const late = job.lateP; if (late) late.then(() => { if (job.st === 'err' && job.skipped) { job.st = 'ok'; job.msg = ''; job.skipped = false; bgSync(); bgShow(); } }, () => {});
+    if (job.el) job.el.disabled = false; if (BGQ.busy === job) BGQ.busy = null;
+  } else if (job.st === 'wait') { job.st = 'err'; job.msg = 'ข้ามไว้ · กดลองใหม่เมื่อพร้อม'; }
+  bgSync(); bgShow(); bgNext();
 }
 function bgIco(st) { return '<span class="bqic ' + st + '">' + (st === 'ok' ? '✓' : st === 'err' ? '!' : st === 'wait' ? '…' : '') + '</span>'; }
 function bgShow() {
@@ -4865,9 +5050,9 @@ function bgShow() {
     h += '<div class="bqp" role="dialog" aria-label="คิวบันทึก"><div class="bqh"><b>คิวบันทึก</b><span class="mute">ทำงานต่อได้เลย ระบบบันทึกตามลำดับ</span><button data-a="bqmin" aria-label="ย่อคิวบันทึก">–</button></div><div class="bql">' +
       (IQ.length ? '<div class="bqsec"><span>🖼 รูปสินค้า</span><span>เสร็จ ' + iDone + ' / ' + IQ.length + '</span></div>' + IQ.slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || b.t - a.t).map((x) => { const bz = imgBusy(x), er = /ไม่สำเร็จ/.test(x.st);
         return '<div class="bqr"><span class="bqth' + (bz ? ' fade' : '') + '">' + (x.th ? '<img alt="" src="' + esc(x.th) + '">' : '') + (bz ? '<i class="bqspin b"></i>' : x.done ? '<i class="ok">✓</i>' : er ? '<i class="er">!</i>' : '') + '</span><span class="bqt"><b>' + esc(x.name || '') + '</b><span class="mute">' + esc(imgStText(x).replace(/ · ไม่พอใจกด "ปรับเอง"$/, '')) + '</span>' +
-          (er && x.id ? '<span class="bqs" style="margin-top:4px"><button class="btn2" data-a="imgqact" data-k="retry" data-n="' + esc(x.id) + '">ลองใหม่</button><button class="btn2" data-a="imgqact" data-k="orig" data-n="' + esc(x.id) + '">ใช้รูปเดิมเลย</button></span>' : '') + '</span></div>'; }).join('') + (L.length ? '<div class="bqsec"><span>💾 ข้อมูล</span><span></span></div>' : '') : '') +
+          (IW.cur && IW.cur.id === x.id && IW.skipRej ? '<span class="bqs" style="margin-top:4px"><button class="btn2" data-a="imgskip">ข้ามรูปนี้ไปก่อน</button></span>' : '') + (er && x.id ? '<span class="bqs" style="margin-top:4px"><button class="btn2" data-a="imgqact" data-k="retry" data-n="' + esc(x.id) + '">ลองใหม่</button><button class="btn2" data-a="imgqact" data-k="orig" data-n="' + esc(x.id) + '">ใช้รูปเดิมเลย</button></span>' : '') + '</span></div>'; }).join('') + (L.length ? '<div class="bqsec"><span>💾 ข้อมูล</span><span></span></div>' : '') : '') +
       L.slice().reverse().map((j) => '<div class="bqr">' + bgIco(j.st) + '<span class="bqt"><b>' + esc(j.label) + '</b><span class="mute">' + (j.st === 'err' ? 'ไม่สำเร็จ: ' + esc(j.msg || '') : esc((j.note ? j.note + ' · ' : '') + (j.page || '') + ' · ' + bgHM(j.t))) + '</span></span><span class="bqs">' +
-        (j.st === 'ok' ? '<span style="color:var(--ok)">บันทึกแล้ว ✓</span>' : j.st === 'run' ? '<span style="color:#1d4ed8">กำลังบันทึก…</span>' : j.st === 'wait' ? '<span class="mute">รอคิว</span>' :
+        (j.st === 'ok' ? '<span style="color:var(--ok)">บันทึกแล้ว ✓</span>' : j.st === 'run' ? '<span style="color:#1d4ed8">กำลังบันทึก… <span class="bqrt" data-t0="' + (j.t0 || Date.now()) + '">' + Math.round((Date.now() - (j.t0 || Date.now())) / 1000) + '</span> วิ</span><button class="btn2" data-a="bgskip" data-n="' + j.id + '" title="ข้ามรายการนี้ไปก่อน ให้รายการถัดไปทำต่อ">ข้าม</button>' : j.st === 'wait' ? '<span class="mute">รอคิว</span><button class="btn2" data-a="bgskip" data-n="' + j.id + '">ข้าม</button>' :
           '<button class="btn2" data-a="bgretry" data-n="' + j.id + '">ลองใหม่</button><button class="btn2" style="color:var(--bad)" data-a="bgdismiss" data-n="' + j.id + '">ทิ้ง</button>') + '</span></div>').join('') + '</div>' +
       '<div class="bqf">' + (run || nW ? '⚠ ยังมี ' + (nW + (run ? 1 : 0)) + ' รายการรอบันทึก · อย่าเพิ่งปิดหน้านี้' : iPend.length ? (imgWorkerOn() ? 'เครื่องนี้กำลังตัดรูปให้ · ทำงานอื่นต่อได้' : 'รูปตัดที่คอม · ปิดหน้านี้ได้ ไม่ต้องรอ') : 'บันทึกแล้ว ' + nO + (nE ? ' · ไม่สำเร็จ ' + nE : '')) +
       '<span style="flex:1"></span>' + (nE0 > 1 ? '<button class="btn2" data-a="bgretry" data-n="all">ลองใหม่ทั้งหมด</button>' : '') + (nO && !run && !nW ? '<button class="btn2" data-a="bqclear">ล้างที่เสร็จ</button>' : '') + '</div></div>';
@@ -4890,7 +5075,7 @@ function saveProduct(btn) {
   if (f.orig) (S.bo.saving = S.bo.saving || {})[sk] = f;
   if (!isMob()) { S.bo.pf = null; S.bo.pmodal = false; closeModal(); }
   bgRun(name, () => call('boSaveProduct', S.pin, pl.prod, pl.origKey)
-    .then((r) => { if (S.bo.saving && S.bo.saving[sk] === f) delete S.bo.saving[sk]; toast('บันทึก ' + name + ' แล้ว'); if (f.imgPend && r.key) { const ip = f.imgPend; f.imgPend = null; imgUp(r.key, name, ip.big, ip.th); } S.bo.pk = r.key; if (S.bo.pf === f) S.bo.pf = null; boProducts(); loadInit(true); })
+    .then((r) => { if (S.bo.saving && S.bo.saving[sk] === f) delete S.bo.saving[sk]; toast('บันทึก ' + name + ' แล้ว' + (r.code && r.code !== f.code ? ' · ได้รหัส ' + r.code : '')); if (f.imgPend && r.key) { const ip = f.imgPend; f.imgPend = null; imgUp(r.key, name, ip.big, ip.th); } S.bo.pk = r.key; if (S.bo.pf === f) S.bo.pf = null; boProducts(); loadInit(true); })
     .catch((e) => { if (S.bo.saving && S.bo.saving[sk] === f) { delete S.bo.saving[sk]; (S.bo.drafts = S.bo.drafts || {})[sk] = f; } throw e; }), btn);
 }
 
@@ -5193,7 +5378,7 @@ function drawBoCats() {
     '<div id="catdirty" class="warnbox"' + (S.bo.catDirty ? '' : ' hidden') + '>มีการแก้ไขหมวดที่ยังไม่ได้บันทึก กด <b>บันทึกทั้งหมด</b> ก่อน (ใช้ได้กับทุกหัวข้อในหมวดสินค้า)</div>';
   if (tab === 'หมวดหลัก') {
     h += (() => { const ks = Object.keys(S.bo.cdel || {}).filter((k) => S.bo.cdel[k]); return ks.length ? '<div class="delbar"><span style="flex:1">เลือกไว้ <b>' + ks.length + '</b> หมวด</span><button class="btn2" data-a="cckclear">ยกเลิกที่เลือก</button><button class="btn" style="background:var(--bad)" data-a="cdelask">ลบหมวดที่เลือก (' + ks.length + ')</button></div>' : ''; })() +
-      '<div class="mute">เรียงลำดับปุ่มบนหน้าขายด้วย ↑ ↓ · ถ้าเปลี่ยนชื่อหมวด สินค้าในหมวดนั้นจะย้ายตามให้เอง · หมวดย่อย: พิมพ์ชื่อแล้วกด Enter เพิ่มได้เรื่อยๆ กด 📷 เพื่อใส่รูป (ขึ้นบนปุ่มหมวดย่อยหน้าขาย) · การแบ่งหน่วย / แยกส่วน ไปตั้งที่ <b>สินค้าและราคา</b> โดยติ๊กสินค้า</div>' +
+      '<div class="mute">เรียงลำดับปุ่มบนหน้าขายด้วย ↑ ↓ · ถ้าเปลี่ยนชื่อหมวด สินค้าในหมวดนั้นจะย้ายตามให้เอง · หมวดย่อย: พิมพ์ชื่อแล้วกด Enter เพิ่มได้เรื่อยๆ กด 📷 เพื่อใส่รูป (ตัดพื้นหลังให้เอง ขึ้นบนปุ่มหมวดย่อยหน้าขาย) · ลาก ⠿ เพื่อเรียงลำดับ อันแรกขึ้นก่อน · การแบ่งหน่วย / แยกส่วน ไปตั้งที่ <b>สินค้าและราคา</b> โดยติ๊กสินค้า</div>' +
       '<section class="card" style="padding:6px"><div class="scroll"><table class="tbl cattbl"><thead><tr><th style="width:34px">' + (() => { const n = C.filter((c) => (S.bo.cdel || {})[c.old || c.name]).length; return ckBtn(n && n === C.length, 'cckall', null, 'เลือกทุกหมวด', n > 0); })() + '</th><th>ลำดับ</th><th>ชื่อหมวด</th><th>แสดงบนหน้าขาย</th><th>ตั้งค่าเพิ่ม</th></tr></thead><tbody>' +
       C.map((c, i) => { const pj = (c.subs || []).map((f, j) => j).filter((j) => c.subs[j].type === 'ธรรมดา'), nMx = (c.subs || []).filter(isMx).length, nAd = (c.addons || []).length;
         const link = (t, lab) => '<button class="linkbtn" style="white-space:nowrap" data-a="ctabs" data-n="' + t + '">' + lab + ' ›</button>';
@@ -5203,7 +5388,7 @@ function drawBoCats() {
         '<td><div class="cextra">' + ([nMx ? '<span class="xtag mix">สีผสม</span>' : '', (c.subs || []).some(isNum) ? '<span class="xtag num">สีขึ้นเบอร์</span>' : '', (c.subs || []).some(isOwn) ? '<span class="xtag mix">ผสมจากสินค้า</span>' : ''].concat((c.addons || []).map((g) => '<span class="xtag">' + esc(g) + '</span>')).join('') || '<span class="mute">-</span>') +
           '<button class="btn2 sm" data-a="cxopen" data-n="' + i + '">' + (nMx || nAd || (c.subs || []).some(isNum) || (c.subs || []).some(isOwn) ? 'แก้ไข' : '+ เพิ่ม') + '</button>' + (nMx ? link('สีผสม', 'ตั้งราคา') : '') + ((c.subs || []).some(isNum) ? link('สีขึ้นเบอร์', 'ตั้งราคาดาว') : '') + '</div></td></tr>' +
         '<tr class="csubrow"><td colspan="2"></td><td colspan="3"><div class="csubs"><span class="mute" style="font-size:13px">หมวดย่อย</span>' +
-          pj.map((j) => { const f = c.subs[j], th = thumbOf(f.img); return '<span class="subchip">' +
+          pj.map((j) => { const f = c.subs[j], th = thumbOf(f.img); return '<span class="subchip" data-sci="' + i + '" data-scj="' + j + '"><span class="subgrip" title="ลากเพื่อเรียงลำดับ (อันแรก = ขึ้นก่อนในหน้าขาย)" aria-label="ลากเพื่อเรียงลำดับ ' + esc(f.name) + '">⠿</span>' +
             '<label class="subimg" title="ใส่ / เปลี่ยนรูปหมวดย่อย">' + (th ? '<img alt="" src="' + esc(th) + '">' : '<span aria-hidden="true">📷</span>') + '<input type="file" accept="image/*" data-c="subimg" data-n="' + i + '" data-j="' + j + '" hidden aria-label="รูปของหมวดย่อย ' + esc(f.name) + '"></label>' +
             '<b>' + esc(f.name) + '</b><button class="subx" data-a="sfdel" data-n="' + i + '" data-j="' + j + '" aria-label="ลบหมวดย่อย ' + esc(f.name) + '">×</button></span>'; }).join('') +
           '<input class="inp subnew" data-k="subnew" data-n="' + i + '" placeholder="+ พิมพ์ชื่อหมวดย่อย แล้วกด Enter" aria-label="เพิ่มหมวดย่อยของ ' + esc(c.name) + '" autocomplete="off"><span id="subst' + i + '" class="mute" style="font-size:12px"></span></div></td></tr>' +
@@ -6171,7 +6356,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-16a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-18a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7979,7 +8164,7 @@ const ACT = {
   closeday: (d, el) => closeDay(el),
   login: (d, el) => { const pin = $('#pin').value.trim(); el.disabled = true; call('boCheck', pin).then(() => { S.pin = pin; S.bo.page = 'ภาพรวม'; S.bo.home = true; brGoApply(); renderBo(); setTimeout(boPrefetch, 1200); setTimeout(imgKeyEnsure, 2500); }).catch((e) => { el.disabled = false; fail(e); }); },
   logout: () => { if (START_VIEW === 'bo') { try { window.top.close(); } catch (e) {} try { window.close(); } catch (e) {} } S.pin = ''; S.bo = { page: 'ภาพรวม' }; Object.keys(SWR).forEach((k) => delete SWR[k]); renderBo(); },
-  bopage: (d) => { if (S.bo.page === 'ตั้งค่า' && S.bo.setDirty && d.n !== 'ตั้งค่า') { openModal('<h2>ยังไม่ได้บันทึกการตั้งค่า</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="setleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if ((S.bo.page === 'ส่วนขยาย' || S.bo.page === 'หมวดสินค้า') && S.bo.agDirty && d.n !== S.bo.page) { openModal('<h2>ยังไม่ได้บันทึกส่วนขยาย</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="agleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if (S.bo.page === 'สินค้าและราคา' && d.n !== 'สินค้าและราคา' && !S.bo.leaving && pending().length) { leaveProducts(() => { S.bo.leaving = true; ACT.bopage(d); S.bo.leaving = false; }, 'ไปหน้า ' + d.n); return; } if (S.bo.page === 'หมวดสินค้า' && S.bo.catDirty && d.n !== 'หมวดสินค้า') { openModal('<h2>ยังไม่ได้บันทึกหมวดสินค้า</h2><div>มีการแก้ไขหมวด/หมวดย่อยที่ยังไม่ได้กดบันทึก</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="catdiscard" data-n="' + esc(d.n) + '">ไม่บันทึก</button><button class="btn" style="flex:1" data-a="catsavego" data-n="' + esc(d.n) + '">บันทึกแล้วไปต่อ</button></div>'); return; } if (d.n === '🏠') S.bo.home = true; else { if (d.n === 'หมวดสินค้า' && S.bo.page !== d.n) S.bo.ctabs = 'หมวดหลัก'; S.bo.page = d.n; S.bo.home = false; } renderBo(); window.scrollTo(0, 0); },
+  bopage: (d) => { if (S.bo.page === 'ตั้งค่า' && S.bo.setDirty && d.n !== 'ตั้งค่า') { openModal('<h2>ยังไม่ได้บันทึกการตั้งค่า</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="setleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if ((S.bo.page === 'ส่วนขยาย' || S.bo.page === 'หมวดสินค้า') && S.bo.agDirty && d.n !== S.bo.page) { openModal('<h2>ยังไม่ได้บันทึกส่วนขยาย</h2><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="agleave" data-n="' + esc(d.n) + '">ไม่บันทึกแล้วไป</button></div>'); return; } if (S.bo.page === 'สินค้าและราคา' && d.n !== 'สินค้าและราคา' && !S.bo.leaving && pending().length) { leaveProducts(() => { S.bo.leaving = true; ACT.bopage(d); S.bo.leaving = false; }, 'ไปหน้า ' + d.n); return; } if (S.bo.page === 'หมวดสินค้า' && S.bo.catDirty && d.n !== 'หมวดสินค้า') { openModal('<h2>ยังไม่ได้บันทึกหมวดสินค้า</h2><div>มีการแก้ไขหมวด/หมวดย่อยที่ยังไม่ได้กดบันทึก</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">กลับไปแก้</button><button class="btn2" style="flex:1" data-a="catdiscard" data-n="' + esc(d.n) + '">ไม่บันทึก</button><button class="btn" style="flex:1" data-a="catsavego" data-n="' + esc(d.n) + '">บันทึกแล้วไปต่อ</button></div>'); return; } document.body.classList.remove('pvsel'); if (d.n === '🏠') S.bo.home = true; else { if (d.n === 'หมวดสินค้า' && S.bo.page !== d.n) S.bo.ctabs = 'หมวดหลัก'; S.bo.page = d.n; S.bo.home = false; } renderBo(); window.scrollTo(0, 0); },
   catdiscard: (d) => { S.bo.catDirty = false; closeModal(); S.bo.page = d.n; renderBo(); },
   catsavego: (d, el) => { closeModal(); bgRun('หมวดสินค้า', () => call('boSaveCats', S.pin, S.bo.cats).then(() => { S.bo.catDirty = false; toast('บันทึกหมวดแล้ว'); loadInit(true); S.bo.page = d.n; renderBo(); }), el); },
   ovr: (d) => { S.bo.ovRange = d.n; boOverview(); },
@@ -8067,9 +8252,46 @@ const ACT = {
   pst: (d) => { S.bo.pst = d.n; drawBoProducts(); },
   ptools: () => { const B = S.bo, T = tiers(), it = (a, i, t, x) => '<button class="pmtl"' + (x || '') + ' data-a="' + a + '"><b aria-hidden="true">' + i + '</b>' + t + '</button>';
     openModal('<h2 style="margin:0 0 4px">เครื่องมือสินค้า</h2><div class="pmtg">' + it('pmnew', '＋', 'เพิ่มสินค้า') + it('tieropen', '🏷', 'ระดับราคา (' + T.length + ')') + it('unitopen', '⚖', 'หน่วย') + it('ordopen', '↕', 'จัดลำดับหน้าขาย') +
-      it('impopen', '📄', 'นำเข้า Loyverse') + it('stimpopen', '📥', 'นำเข้าสต็อก') + it('pkopen', '📦', 'ชุดสินค้า .json') + it('pmselt', '☑', B.pmsel ? 'เลิกเลือกหลายตัว' : 'เลือกหลายตัว') + it('stoffall', '⛔', 'ปิดสต็อกทั้งหมด', ' style="color:var(--bad)"') + '</div>'); },
+      it('impopen', '📄', 'นำเข้า Loyverse') + it('stimpopen', '📥', 'นำเข้าสต็อก') + it('pkopen', '📦', 'ชุดสินค้า .json') + it('fillcodes', '🔢', 'ใส่รหัสให้สินค้าที่ไม่มีรหัส (' + B.prods.filter((p) => !String(p.code || '').trim()).length + ')') + it('stoffall', '⛔', 'ปิดสต็อกทั้งหมด', ' style="color:var(--bad)"') + '</div>'); },
   pmnew: () => { closeModal(); ACT.pnew(); },
-  pmselt: () => { const B = S.bo; B.pmsel = !B.pmsel; if (!B.pmsel) B.pdel = {}; closeModal(); drawBoProducts(); toast(B.pmsel ? 'แตะสินค้าเพื่อเลือก แล้วใช้ปุ่มด้านบน' : 'เลิกเลือกหลายตัวแล้ว'); },
+  pfact: (d, el) => { const f = S.bo.pf; if (!f) return; f.active = !f.active; if (el) { el.classList.toggle('on', f.active); el.setAttribute('aria-checked', f.active); } updPending(); },
+  pfst: () => { const f = S.bo.pf; if (!f) return; const k = kfOf(f), P = k && k.type === 'แยกส่วน';
+    const on = P ? k.parts.some((x, i) => f.sub.st[i] != null && f.sub.st[i] !== '') : f.stock !== '';
+    if (P) f.sub.st = k.parts.map(() => (on ? '' : '0')); else f.stock = on ? '' : '0'; drawBoProducts(); updPending(); },
+  pfmode: (d) => { const f = S.bo.pf; if (!f || d.n === pfModeOf(f)) return;
+    if (d.n === 'แยกส่วน') { f.mode = 'จำนวน'; ACT.powtype({ n: 'แยกส่วน' }); return; }
+    if (d.n === 'แบ่งหน่วย') { f.mode = 'จำนวน'; f.sub.own = { type: 'none' }; f.sub.st = []; ACT.chon(); return; }
+    f.mode = d.n === 'ปริมาตร' ? 'ปริมาตร' : 'จำนวน'; if (f.sub.chain && f.sub.chain.top) f.unit = f.sub.chain.top;
+    f.sub.chain = null; f.sub.own = { type: 'none' }; f.sub.pr = []; f.sub.st = []; f.sub.mode = 'set'; f.sub.q = ''; drawBoProducts(); updPending(); },
+  pdel1: () => { const f = S.bo.pf; if (!f || !f.orig) return; S.bo.pdel = {}; S.bo.pdel[f.orig] = true; if (isMob()) document.body.classList.remove('pedit'); else S.bo.pmodal = false; ACT.pdelask(); },
+  pvall: () => { const go = () => { S.bo.pcat = 'ทุกหมวด'; S.bo.pst = 'ทั้งหมด'; S.bo.psub = ''; drawBoProducts(); }; if ((S.bo.pcat || 'ทุกหมวด') !== 'ทุกหมวด' && pending().length) { leaveProducts(go, 'ไปทุกหมวด'); return; } go(); },
+  pvcat: (d) => { const v = d.n, go = () => { S.bo.pcat = v; S.bo.psub = ''; drawBoProducts(); }; if (v !== S.bo.pcat && pending().length) { leaveProducts(go, 'ไปหมวด ' + v); return; } go(); },
+  pvsub: (d) => { S.bo.psub = d.n; drawBoProducts(); },
+  pvselall: () => { const B = S.bo, L = B.plist || []; B.pdel = B.pdel || {}; const all = L.length && L.every((k) => B.pdel[k]); L.forEach((k) => { if (all) delete B.pdel[k]; else B.pdel[k] = true; }); drawBoProducts(); },
+  fillcodes: () => { const n = S.bo.prods.filter((p) => !String(p.code || '').trim()).length; if (!n) { toast('สินค้าทุกตัวมีรหัสแล้ว'); return; }
+    openModal('<h2>ใส่รหัสให้สินค้า ' + n + ' รายการ?</h2><div>ระบบจะใส่เลขต่อจากรหัสที่มากที่สุดในร้านให้ทีละตัว เช่น ' + esc(nextCode()) + ', ' + esc(nextCode([nextCode()])) + ' … · ราคา สต็อก รูป และหมวดย่อยยังอยู่ครบ</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="fillcodesgo">ใส่รหัสให้ ' + n + ' รายการ</button></div>'); },
+  fillcodesgo: (d, el) => { closeModal(); bgRun('ใส่รหัสสินค้า', () => call('boFillCodes', S.pin).then((r) => { toast('ใส่รหัสให้ ' + r.count + ' สินค้าแล้ว'); const m = r.map || {}; if (S.bo.pk && m[S.bo.pk]) S.bo.pk = m[S.bo.pk]; boProducts(); loadInit(true); }), el); },
+  bgrpopen: () => { const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]), ps = ks.map((k) => B.prods.find((p) => p.key === k)).filter(Boolean);
+    if (!ps.length) { toast('เลือกสินค้าก่อน', true); return; }
+    const cats = ps.map((p) => p.cat).filter((c, i, a) => a.indexOf(c) === i);
+    if (cats.length > 1) { openModal('<h2>สินค้าที่เลือกอยู่หลายหมวด</h2><div>หมวดย่อยเป็นของแต่ละหมวด · เลือกสินค้าจากหมวดเดียวกัน (กดหมวดที่เมนูก่อน แล้วค่อยติ๊ก)</div><div class="mute" style="font-size:13px">ที่เลือกอยู่: ' + cats.map((c) => esc(c) + ' ' + ps.filter((p) => p.cat === c).length).join(' · ') + '</div><button class="btn" data-a="close">ตกลง</button>'); return; }
+    const cat = cats[0], subs = ((B.subForms || {})[cat] || []).filter((x) => x.type === 'ธรรมดา').map((x) => x.name);
+    B.bgrp = { cat: cat, keys: ps.map((p) => p.key) };
+    openModal('<h2 style="margin:0">ใส่ ' + ps.length + ' รายการเข้าหมวดย่อย</h2><div class="mute" style="font-size:13px;margin-top:-6px">หมวด' + esc(cat) + '</div><div class="bgrpl">' +
+      subs.map((g) => { const n = ps.filter((p) => p.group === g).length; return '<button class="bgrpo" data-a="bgrpgo" data-n="' + esc(g) + '"><i></i><span>' + esc(g) + '</span>' + (n ? '<small class="mute">' + (n === ps.length ? 'อยู่แล้ว ✓' : 'อยู่แล้ว ' + n) + '</small>' : '') + '</button>'; }).join('') +
+      (subs.length ? '' : '<div class="mute" style="padding:8px 4px">หมวดนี้ยังไม่มีหมวดย่อย · พิมพ์ชื่อด้านล่างเพื่อสร้าง</div>') +
+      '<button class="bgrpo" data-a="bgrpgo" data-n=""><span class="mute">— เอาออกจากหมวดย่อย</span></button></div>' +
+      '<div style="display:flex;gap:8px"><input class="inp" id="bgrpnm" style="flex:1" placeholder="+ สร้างหมวดย่อยใหม่ (พิมพ์ชื่อ)" aria-label="ชื่อหมวดย่อยใหม่" autocomplete="off"><button class="btn2" data-a="bgrpnew">สร้างแล้วใส่</button></div><button class="btn2" data-a="close">ยกเลิก</button>'); },
+  bgrpnew: () => { const v = ($('#bgrpnm') || {}).value || ''; if (!v.trim()) { toast('พิมพ์ชื่อหมวดย่อยก่อน', true); return; } ACT.bgrpgo({ n: v.trim(), create: true }); },
+  bgrpgo: (d) => { const B = S.bo, G = B.bgrp; if (!G) return; closeModal(); const g = d.n || '', ks = G.keys.slice();
+    // แสดงผลทันที แล้วบันทึกเบื้องหลัง
+    ks.forEach((k) => { const p = B.prods.find((x) => x.key === k); if (p) p.group = g; });
+    if (g && d.create) { B.subForms = B.subForms || {}; const L = B.subForms[G.cat] = B.subForms[G.cat] || []; if (!L.some((x) => x.name === g)) L.push({ name: g, type: 'ธรรมดา' }); }
+    B.pdel = {}; B.pmsel = false; drawBoProducts();
+    bgRun((g ? 'ใส่หมวดย่อย ' + g : 'เอาออกจากหมวดย่อย') + ' · ' + ks.length + ' สินค้า', () => call('boBulkGroup', S.pin, ks, G.cat, g, !!d.create).then((r) => { toast((g ? 'ใส่ ' + r.count + ' สินค้าเข้าหมวดย่อย ' + g : 'เอา ' + r.count + ' สินค้าออกจากหมวดย่อย') + ' แล้ว'); boProducts(); loadInit(true); }).catch((e) => { boProducts(); throw e; })); },
+  pmselt: () => { const B = S.bo; B.pmsel = !B.pmsel; if (!B.pmsel) B.pdel = {}; closeModal(); drawBoProducts();  },
+  bgskip: (d) => bgSkip(d.n),
+  imgskip: () => { if (IW.skipRej) { const r = IW.skipRej; IW.skipRej = null; r(new Error('ข้ามไว้ · กดลองใหม่ได้')); toast('ข้ามรูปนี้แล้ว · ตัดรูปถัดไปต่อ'); } },
   bgretry: (d) => { BGQ.list.forEach((j) => { if (j.st === 'err' && (d.n === 'all' || String(j.id) === d.n)) { j.st = 'wait'; j.msg = ''; j.t = Date.now(); } }); bgSync(); bgNext(); },
   bgdismiss: (d) => { BGQ.list = BGQ.list.filter((j) => String(j.id) !== d.n); if (!BGQ.list.length) BGQ.open = false; bgSync(); bgShow(); },
   bqopen: () => { BGQ.open = true; bgShow(); },
@@ -8521,7 +8743,7 @@ const INP = {
   rtr: (v) => { S.bills.rtr = v; },
   counted: (v) => { S.counted = v; updDiff(); },
   pq: (v) => { S.bo.pq = v; const pos = document.activeElement.selectionStart; drawBoProducts(); const el = document.querySelector('[data-i="pq"]'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } },
-  pf: (v, el) => { S.bo.pf[el.dataset.n] = v; updProfit(); },
+  pf: (v, el) => { S.bo.pf[el.dataset.n] = v; updProfit(); if (el.dataset.n === 'name') { const t = document.querySelector('.pfttl'); if (t) t.textContent = v || 'สินค้าใหม่'; } if (el.dataset.n === 'stock') { const sw = document.querySelector('[data-a="pfst"]'); if (sw) sw.classList.toggle('on', v !== ''); } },
   smxp: (v, el) => { markDirty(); const f = mixNorm(S.bo.cats[Number(el.dataset.n)].subs[Number(el.dataset.j)]); f.brands[Number(el.dataset.b)].p[Number(el.dataset.t)][Number(el.dataset.s)] = v; },
   snum: (v, el) => { markDirty(); const f = S.bo.cats[Number(el.dataset.n)].subs[Number(el.dataset.j)], k = Number(el.dataset.k); if (el.dataset.f === 'brand') f.brands[k] = v; else f.stars[k] = v; },
   sf: (v, el) => { markDirty(); const f = S.bo.cats[Number(el.dataset.n)].subs[Number(el.dataset.j)]; f[el.dataset.f] = v; if (el.dataset.f === 'base') document.querySelectorAll('.subbase' + el.dataset.n + '_' + el.dataset.j).forEach((e) => { e.textContent = v || 'หน่วยหลัก'; }); },
@@ -8532,10 +8754,16 @@ const INP = {
   chp: (v, el) => { const f = S.bo.pf, t = el.dataset.t || '6'; if (el.dataset.n === 'b') { if (t === '6') f.price = v; else if (t === '7') f.ws = v; else f.xp[t] = v; } else { const j = Number(el.dataset.n); while (f.sub.pr.length <= j) f.sub.pr.push({}); f.sub.pr[j][t] = v; } chainRowsUpd(f); updProfit(); updPending(); },
   ch: (v, el) => { const f = S.bo.pf, ch = f.sub.chain; if (!ch) return; const k = Number(el.dataset.k); if (el.dataset.f === 'top') { if (ch.def === ch.top) ch.def = v; ch.top = v; f.unit = v; } else { if (el.dataset.f === 'n' && ch.def === ch.steps[k].n) ch.def = v; ch.steps[k][el.dataset.f] = v; }
     const nx = document.querySelector('.chprev[data-k="' + (k + 1) + '"]'); if (nx && el.dataset.f === 'n') nx.textContent = v || '…';
+    if (el.dataset.f === 'top') { const z = document.querySelector('.chprev[data-k="0"]'); if (z) z.textContent = v || '…'; } const cs = $('#chsum'); if (cs) cs.innerHTML = chainSum(ch); const sw = $('#stuw'); if (sw) sw.outerHTML = chainStockHtml(f);
     const tw = $('#chtblw'); if (tw) tw.innerHTML = chainTblHtml(f); chainRowsUpd(f); const cd = $('#chdefs'); if (cd) cd.innerHTML = chainDefHtml(ch); const cw = $('#chwarn'); if (cw) cw.innerHTML = chainWarn(ch);
     const cl = document.querySelector('[data-i="pf"][data-n="cost"]'); if (cl && el.dataset.f === 'top' && cl.parentNode.firstChild.nodeType === 3) cl.parentNode.firstChild.textContent = 'ต้นทุน / ' + v; updPending(); },
   uch: (v, el) => { const st = S.bo.uch.steps[Number(el.dataset.k)]; st[el.dataset.f] = v; },
   pk: (v, el) => { S.bo.pf.sub.st[Number(el.dataset.n)] = v; },
+  stu: (v, el) => { const f = S.bo.pf, ch = f.sub.chain; if (!ch) return; const lv = chainLv(ch), ins = Array.from(document.querySelectorAll('[data-i="stu"]'));
+    const any = ins.some((e) => e.value.trim() !== ''), tot = any ? r2(ins.reduce((a, e) => a + nm(e.value) * lv[Number(e.dataset.r)].x, 0)) : '';
+    const wasU = !!(f._o && f._o.sub && f._o.sub.chain); f.stock = tot === '' ? '' : String(wasU ? tot : tot / chainX(ch));
+    const t = $('#stutot'); if (t) t.textContent = tot === '' ? 'ไม่นับสต็อก' : fq(tot) + ' ' + (lv[lv.length - 1].n || '');
+    const sw = document.querySelector('[data-a="pfst"]'); if (sw) { sw.classList.toggle('on', tot !== ''); sw.setAttribute('aria-checked', tot !== ''); } updPending(); },
   pkq: (v) => { const f = S.bo.pf, k = kfOf(f); f.sub.q = v; const el = $('#pkprev'); if (el && k) el.innerHTML = subPrev(f, k); },
   pkp: (v, el) => { const pr = S.bo.pf.sub.pr, j = Number(el.dataset.j); while (pr.length <= j) pr.push({}); pr[j][el.dataset.n] = v; },
   cexpd: (v, el) => { markDirty(); S.bo.cats[Number(el.dataset.n)].exp = v.replace(/[^\d]/g, ''); },
@@ -8650,7 +8878,12 @@ const CHG = {
     if (!/^image\//.test(file.type)) { toast('เลือกได้เฉพาะไฟล์รูป', true); return; }
     const i = Number(el.dataset.n), j = Number(el.dataset.j), f = S.bo.cats[i].subs[j];
     const st = $('#subst' + i); if (st) st.textContent = 'กำลังอัปโหลดรูป ' + f.name + '…';
-    shrinkImage(file, 400).then((d) => call('boUploadImage', S.pin, S.bo.cats[i].name + ' - ' + f.name, d)).then((r) => { f.img = r.url; markDirty(); drawBoCats(); const s2 = $('#subst' + i); if (s2) s2.textContent = 'ใส่รูป ' + f.name + ' แล้ว · กดบันทึกทั้งหมดเพื่อใช้'; }).catch((e) => { const s3 = $('#subst' + i); if (s3) s3.textContent = ''; boFail(e); });
+    const say = (t) => { const x = $('#subst' + i); if (x) x.textContent = t; };
+    // คอม: ตัดพื้นหลัง + จัดกลางแบบเดียวกับรูปสินค้า · มือถือ: อัปโหลดรูปเดิม (ตัดบนคอมเร็วกว่า)
+    const cut = !isMob() || window.POS_IMG_PROC;
+    (cut ? shrinkImage(file, 1200, 0.9).then((d) => { say('กำลังตัดพื้นหลังรูป ' + f.name + '…'); return imgStyleLoad().catch(() => {}).then(() => (window.POS_IMG_PROC || processImg)(d, (m) => say(m + ' · ' + f.name + '…'))).then((r) => r.final).catch((e) => { say('ตัดพื้นหลังไม่ได้ ใช้รูปเดิมแทน'); return shrinkImage(file, 400); }); }) : shrinkImage(file, 400))
+      .then((d) => { say('กำลังอัปโหลดรูป ' + f.name + '…'); return call('boUploadImage', S.pin, S.bo.cats[i].name + ' - ' + f.name, d); })
+      .then((r) => { f.img = r.url; markDirty(); drawBoCats(); say((cut ? 'ตัดพื้นหลังแล้ว · ' : '') + 'ใส่รูป ' + f.name + ' แล้ว · กดบันทึกทั้งหมดเพื่อใช้'); }).catch((e) => { say(''); boFail(e); });
   },
   cmixt: (el) => { markDirty(); const c = S.bo.cats[Number(el.dataset.n)]; c.subs = c.subs || [];
     if (el.checked) { if (!c.subs.some((f) => f.type === 'สีผสม')) c.subs.push(SUB_MIX0(c.subs.some((f) => f.name === 'สีผสม') ? 'สีผสม ' + c.name : 'สีผสม')); toast('เปิดสีผสมให้หมวด ' + c.name + ' แล้ว · ไปตั้งยี่ห้อ/ราคาที่หัวข้อ สีผสม แล้วกดบันทึกทั้งหมด'); }
@@ -8665,6 +8898,30 @@ const CHG = {
 };
 let DRAG = null;
 document.addEventListener('pointerover', (e) => { const r = e.target.closest && e.target.closest('tr[data-a="csel"],[data-a="dbpop"],[data-a="dbcust"]'); if (r && r.dataset.n && S.view === 'bo') { clearTimeout(S.cdHover); S.cdHover = setTimeout(() => cdPrefetch(r.dataset.n), 120); } });
+/* ลากหมวดย่อย (⠿) เพื่อเรียงลำดับ · ใช้ได้ทั้งเมาส์และนิ้ว */
+const SCD = { on: null };
+document.addEventListener('pointerdown', (e) => {
+  const g = e.target.closest && e.target.closest('.subgrip'); if (!g) return;
+  const chip = g.closest('.subchip'); e.preventDefault();
+  SCD.on = { chip: chip, i: Number(chip.dataset.sci), j: Number(chip.dataset.scj), to: null, id: e.pointerId };
+  chip.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) {}
+});
+document.addEventListener('pointermove', (e) => {
+  const D0 = SCD.on; if (!D0 || e.pointerId !== D0.id) return; e.preventDefault();
+  const el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest && el.closest('.subchip');
+  document.querySelectorAll('.subchip.over').forEach((x) => x.classList.remove('over'));
+  if (t && t !== D0.chip && Number(t.dataset.sci) === D0.i) { D0.to = Number(t.dataset.scj); t.classList.add('over'); t.classList.toggle('aft', D0.to > D0.j); } else D0.to = null;
+}, { passive: false });
+const scdEnd = (e) => {
+  const D0 = SCD.on; if (!D0 || (e && e.pointerId !== D0.id)) return; SCD.on = null;
+  document.querySelectorAll('.subchip.over,.subchip.drag').forEach((x) => x.classList.remove('over', 'drag'));
+  if (D0.to == null || D0.to === D0.j) return;
+  const c = S.bo.cats[D0.i]; if (!c || !c.subs) return;
+  const tgt = c.subs[D0.to], it = c.subs.splice(D0.j, 1)[0], at = c.subs.indexOf(tgt);
+  c.subs.splice(D0.to > D0.j ? at + 1 : at, 0, it); // ลากไปทางขวา = ไว้หลังอันที่วาง · ทางซ้าย = ไว้หน้า
+  markDirty(); drawBoCats(); toast('เรียงหมวดย่อยใหม่แล้ว · กดบันทึกทั้งหมดเพื่อใช้');
+};
+document.addEventListener('pointerup', scdEnd); document.addEventListener('pointercancel', scdEnd);
 document.addEventListener('dragstart', (e) => { const r = e.target.closest && e.target.closest('.srow'); if (!r) return; DRAG = Number(r.dataset.i); r.classList.add('drag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(DRAG)); } catch (x) {} });
 document.addEventListener('dragover', (e) => { const r = e.target.closest && e.target.closest('.srow'); if (!r || DRAG == null) return; e.preventDefault(); document.querySelectorAll('.srow.over').forEach((x) => x.classList.remove('over')); r.classList.add('over'); });
 document.addEventListener('dragend', () => { DRAG = null; document.querySelectorAll('.srow.drag,.srow.over').forEach((x) => x.classList.remove('drag', 'over')); });
