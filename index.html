@@ -1244,12 +1244,13 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .rcme{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .rcmf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.rcmf .lab{min-width:120px}
 .rcms{font-size:14px}.rcms .mute{font-size:12.5px}
-.rcmr{display:grid;grid-template-columns:minmax(0,1fr) 100px 110px 32px;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #f2f3f5}
+.rcmpv:not(:empty){border:1px solid var(--line);border-radius:12px;background:#fafbfc;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}.rcmpr{display:grid;grid-template-columns:70px 14px minmax(0,1fr);gap:6px}
+.rcmr{display:grid;grid-template-columns:minmax(0,1fr) 110px 100px 32px;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #f2f3f5}
 .rcmc{grid-column:1 / -1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.rcmc:empty{display:none}
 .rcmft{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .rcmsum{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;background:var(--soft);border-radius:10px;padding:9px 12px}
 .rcmmiss{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto}.rcmr2{display:grid;grid-template-columns:140px 70px minmax(0,1fr);gap:8px;align-items:center}
-@media (max-width:760px){.rcmg{grid-template-columns:1fr}.rcmll{max-height:30vh}.rcmr{grid-template-columns:minmax(0,1fr) 80px 90px 30px}.rcmr2{grid-template-columns:1fr 60px}.rcmr2 input{grid-column:1 / -1}}
+@media (max-width:760px){.rcmg{grid-template-columns:1fr}.rcmll{max-height:30vh}.rcmr{grid-template-columns:minmax(0,1fr) 90px 80px 30px}.rcmr2{grid-template-columns:1fr 60px}.rcmr2 input{grid-column:1 / -1}}
 .rcres button{display:flex;gap:10px;align-items:center;width:100%}
 .rccut{border:1px solid #fed7aa;background:#fffbf5;border-radius:12px;overflow:hidden}.rccut.bad{border-color:#fecaca;background:#fef2f2}
 .rcch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #fde3c7;font-size:13px}.rcch b{font-size:14.5px}
@@ -1312,6 +1313,9 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .pfseg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:9px;font:inherit;font-size:14.5px;color:var(--mute);cursor:pointer;white-space:nowrap}
 .pfseg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pfseg button small{display:block;font-size:11.5px;font-weight:400;color:#8a919c}
+.pfsg{flex:1;display:flex;flex-direction:column;align-items:center;border-radius:9px;padding-bottom:0}.pfsg.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}.pfsg button{width:100%}.pfsg.on button{box-shadow:none;background:transparent}
+.pfrnd{margin:0 8px 7px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font:inherit;font-size:12.5px;background:#fafbfc;max-width:calc(100% - 16px);cursor:pointer}
+.xvolw{display:inline-flex;align-items:center;gap:6px;background:var(--ink);border-radius:999px;padding-right:6px}.xvolw button{margin:0}.xvolw select{border:0;border-radius:999px;padding:5px 10px;max-width:230px;font:inherit;font-size:13px;background:#fff;cursor:pointer}
 .uaq{font-weight:700;margin-top:4px}.uach{display:flex;flex-wrap:wrap;gap:6px}.uac{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14.5px;cursor:pointer}.uac.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .uabox{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fafbfc}.uabox .chrow2:last-of-type{margin-bottom:4px}
 .uaprev{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fafbfc;display:flex;flex-direction:column;gap:5px}
@@ -1949,9 +1953,11 @@ const isParts = (p) => !!(p && p.sub && p.sub.type === 'แยกส่วน');
 const isUnits = (p) => !!(p && p.sub && p.sub.type === 'แบ่งหน่วย');
 /** สินค้าแบ่งหน่วยที่ตั้งขายแบบปริมาตร: กดปุ่มหน่วยแล้วเปิดแป้นใส่จำนวนของหน่วยนั้น */
 const isVolUnits = (p) => isUnits(p) && (p.mode ? p.mode : (D.cats.find((x) => x.name === p.cat) || {}).mode) === 'ปริมาตร';
+/** สินค้าแยกส่วนที่ตั้งขายแบบปริมาตร: เลือกส่วน (หรือทั้งชุด) แล้วพิมพ์ทศนิยม */
+const isVolParts = (p) => isParts(p) && (p.mode ? p.mode : (D.cats.find((x) => x.name === p.cat) || {}).mode) === 'ปริมาตร';
 /** หน่วยของบรรทัดปริมาตร: หน่วยรองที่เลือก หรือหน่วยเล็กสุด / หน่วยสินค้า */
-const volUnitName = (p, l) => !p ? '' : l.unit != null && isUnits(p) && p.sub.units[l.unit] ? p.sub.units[l.unit].n : isUnits(p) ? p.sub.base : p.unit || '';
-const volBase = (p, l) => l.unit != null && isUnits(p) && p.sub.units[l.unit] ? unitPriceC(p, l.unit) : priceOf(p);
+const volUnitName = (p, l) => !p ? '' : isParts(p) ? (l.part != null && p.sub.parts[l.part] ? p.sub.parts[l.part].n + (p.sub.parts[l.part].u ? ' ' + p.sub.parts[l.part].u : '') : p.unit || '') : l.unit != null && isUnits(p) && p.sub.units[l.unit] ? p.sub.units[l.unit].n : isUnits(p) ? p.sub.base : p.unit || '';
+const volBase = (p, l) => isParts(p) ? (l.part != null ? subPr(p, l.part) : priceOf(p)) : l.unit != null && isUnits(p) && p.sub.units[l.unit] ? unitPriceC(p, l.unit) : priceOf(p);
 const subPr = (p, i) => nm((p.sub.pr[i] || {})[S.tier]);
 const unitPriceC = (p, i) => (subPr(p, i) > 0 ? subPr(p, i) : S.tier !== '6' && nm(((p.sub.pr || [])[i] || {})['6']) > 0 ? nm(p.sub.pr[i]['6']) : priceOf(p) > 0 ? r2(priceOf(p) * p.sub.units[i].x) : 0);
 const catOf = (p) => D.cats.find((x) => x.name === p.cat) || { mode: 'จำนวน', round: '', addons: [] };
@@ -2195,6 +2201,7 @@ function addProduct(key) {
   if (!p.sub && strict() && p.stock !== '' && n + 1 > p.stock) { toast(p.name + ' เหลือในสต็อก ' + fq(p.stock) + ' ' + p.unit, true); return; }
   if (needPad(p)) { openPad(p); return; }
   if (isVolUnits(p)) { openPad(p, p.sub.def >= 0 && p.sub.units[p.sub.def] ? p.sub.def : 'b'); return; }
+  if (isVolParts(p)) { openPad(p, 'a'); return; }
   if (isOpen(p)) { askPrice(p); return; }
   if (isUnits(p) && p.sub.def >= 0 && p.sub.units[p.sub.def] && unitPriceC(p, p.sub.def) > 0) {
     const du = p.sub.def, l2 = S.cart.find((x) => x.type === 'p' && x.key === key && x.price == null && !x.note && x.part == null && x.unit === du && x.vol == null);
@@ -2213,6 +2220,7 @@ function openPad(p, u) {
 }
 /** ข้อมูลหน่วยในแป้น: ชื่อหน่วย ราคาต่อหน่วย และหน่วยเล็กสุดต่อ 1 หน่วยนี้ */
 function padUnit(P, p) {
+  if (P.u != null && isParts(p)) { if (P.u === 'a') return { n: p.unit || 'ชุด', price: priceOf(p), x: 1 }; const pt = p.sub.parts[P.u] || {}; return { n: pt.u || pt.n || '', price: subPr(p, P.u), x: 1, part: pt.n }; }
   if (P.u == null || !isUnits(p)) return { n: p.unit || '', price: priceOf(p), x: 1 };
   if (P.u === 'b') return { n: p.sub.base, price: priceOf(p), x: 1 };
   const u = p.sub.units[P.u]; return { n: u.n, price: unitPriceC(p, P.u), x: u.x };
@@ -2231,14 +2239,15 @@ function drawPad() {
   const groups = (c.addons || []).filter((g) => (D.addons || {})[g]);
   const lit = vol && isLiter(pu.n), uName = vol ? (P.ml ? 'ml' : (pu.n || 'หน่วย')) : (p.unit || 'ชิ้น');
   // สินค้าแบ่งหน่วย: ปุ่มเลือกหน่วยในแป้น
-  const uopts = P.u != null && isUnits(p) ? [{ k: 'b', n: p.sub.base }].concat(p.sub.units.map((u, i) => ({ k: i, n: u.n }))) : [];
+  const uopts = P.u != null && isParts(p) ? [{ k: 'a', n: 'ทั้งชุด' }].concat(p.sub.parts.map((x, i) => ({ k: i, n: x.n }))) : P.u != null && isUnits(p) ? [{ k: 'b', n: p.sub.base }].concat(p.sub.units.map((u, i) => ({ k: i, n: u.n }))) : [];
   const pre = vol ? (P.ml ? ['250', '500', '750', '1000'] : ['0.25', '0.5', '0.75', '1']) : ['1', '2', '5', '10'];
   const preLab = (v) => vol && P.ml ? (v === '1000' ? '1 ลิตร' : v + ' ml') : v + ' ' + esc(vol ? pu.n : (p.unit || ''));
   if (vol && P.u === 'b' && !lit) pre.splice(0, 4, '10', '25', '50', '100');
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
-  const left = (p.stock !== '' && p.stock != null) ? ' · เหลือ ' + (isUnits(p) ? esc(unitsFmt(p, p.stock)) : fq(p.stock) + ' ' + esc(p.unit || '')) : '';
+  const pst = isParts(p) && P.u != null && P.u !== 'a' ? p.sub.st[P.u] : null;
+  const left = pst != null ? (pst === '' ? '' : ' · เหลือ ' + fq(pst) + ' ' + esc(p.sub.parts[P.u].u || '')) : (p.stock !== '' && p.stock != null) ? ' · เหลือ ' + (isUnits(p) ? esc(unitsFmt(p, p.stock)) : fq(p.stock) + ' ' + esc(p.unit || '')) : '';
   openModal('<div class="pad2">' +
-    '<div class="p2head"><button class="qbtn" data-a="close" aria-label="ปิด">✕</button><div style="flex:1;min-width:0"><b>' + esc(p.name) + '</b><div class="mute">' + (open ? 'ใส่ราคาตอนขาย' : 'ราคา ' + fm(pu.price) + ' ต่อ 1 ' + esc(pu.n || 'หน่วย')) + left + '</div></div></div>' +
+    '<div class="p2head"><button class="qbtn" data-a="close" aria-label="ปิด">✕</button><div style="flex:1;min-width:0"><b>' + esc(p.name) + '</b><div class="mute">' + (open ? 'ใส่ราคาตอนขาย' : 'ราคา' + (pu.part ? esc(pu.part) + ' ' : ' ') + fm(pu.price) + ' ต่อ 1 ' + esc(pu.n || 'หน่วย')) + left + '</div></div></div>' +
     (uopts.length ? '<div class="p2seg">' + uopts.map((o) => '<button class="' + (String(o.k) === String(P.u) ? 'on' : '') + '" data-a="padu" data-n="' + o.k + '">' + esc(o.n) + '</button>').join('') + '</div>' : '') +
     (lit ? '<div class="p2seg"><button class="' + (!P.ml ? 'on' : '') + '" data-a="padml" data-n="0">' + esc(pu.n || 'ลิตร') + '</button><button class="' + (P.ml ? 'on' : '') + '" data-a="padml" data-n="1">ml</button></div>' : '') +
     (open ? '<label class="lab">ราคาเต็ม (ต่อ ' + esc(pu.n || '1 หน่วย') + ')<input class="inp mono" id="pad_base" data-i="padbase" inputmode="decimal" value="' + esc(P.base) + '"></label>' : '') +
@@ -2270,7 +2279,7 @@ function padOk() {
   if (!(x.n > 0)) { toast('พิมพ์' + (x.vol ? 'ปริมาตร' : 'จำนวน') + 'ก่อน', true); return; }
   const line = { type: 'p', key: P.key, qty: x.vol ? 1 : x.n, addons: x.adds };
   const pu = padUnit(P, p);
-  if (x.vol) { line.vol = x.n; if (P.u != null && P.u !== 'b') line.unit = P.u; if (!(pu.price > 0)) line.base = x.base; }
+  if (x.vol) { line.vol = x.n; if (isParts(p)) { if (P.u != null && P.u !== 'a') line.part = P.u; } else if (P.u != null && P.u !== 'b') line.unit = P.u; if (!(pu.price > 0)) line.base = x.base; }
   else if (!(priceOf(p) > 0)) line.price = x.base;
   const note = String(P.note || '').trim(); if (note) line.note = note;
   const ed = P.edit != null && S.cart[P.edit] && S.cart[P.edit].key === P.key ? P.edit : null;
@@ -2283,7 +2292,7 @@ function editPad(i) {
   const add = {}; (l.addons || []).forEach((a) => { add[a.g + '\u0001' + a.n] = true; });
   const vol = l.vol != null;
   S.pad = { key: p.key, val: String(vol ? l.vol : l.qty), base: vol ? (l.base != null ? String(l.base) : '') : (l.price != null ? String(l.price) : ''), add: add, ml: false,
-    u: l.unit != null ? l.unit : vol && !isVol(p) ? 'b' : null, note: l.note || '', edit: i };
+    u: isParts(p) && vol ? (l.part != null ? l.part : 'a') : l.unit != null ? l.unit : vol && !isVol(p) ? 'b' : null, note: l.note || '', edit: i };
   drawPad();
 }
 /* ----- จำนวน + ความคิดเห็น (ดับเบิลคลิกสินค้านับชิ้น / รายการในบิล) ----- */
@@ -2625,14 +2634,29 @@ const rcNorm = (x) => String(x || '').toUpperCase().replace(/[\s\-_.]+/g, '');
 const rcAll = (cfg) => (D.rc || []).filter((r) => r.c === S.cat && r.t === cfg.types[S.mix.ty]);
 const rcCur = (cfg) => { const M = S.mix; return M.rc ? rcAll(cfg).find((r) => r.k === M.rc) || null : null; };
 function rcLit(cfg) { const M = S.mix; if (M.sz == null) return 0; return M.sz === 'c' ? nm(M.szc) : (cfg.sizes[M.sz] || {}).x || 0; }
-/** สินค้าที่ใช้ของสูตร r สำหรับ lit ลิตร → [{p, g, qty, err, left, short}] */
+/** หน่วยเล็กสุดของสินค้าต่อ 1 หน่วยชื่อ u (0 = ไม่มีหน่วยนี้) · เหมือน rcUnitX_ ฝั่งเซิร์ฟเวอร์ */
+const rcIsGram = (u) => /^(กรัม|g|gram|grams|ก\.)$/i.test(String(u || '').trim());
+function rcUnitX(p, u) {
+  u = String(u || '').trim();
+  if (isUnits(p)) {
+    if (!u || u === p.sub.base) return 1;
+    const l = p.sub.units.find((x) => x.n === u); if (l) return nm(l.x);
+    if (rcIsGram(u)) { const gl = [{ n: p.sub.base, x: 1 }].concat(p.sub.units).find((x) => rcIsGram(x.n)); if (gl) return nm(gl.x); }
+  } else if (!u || u === String(p.unit || '').trim()) return 1;
+  if (rcIsGram(u) && nm(p.gw) > 0) return 1 / nm(p.gw);
+  return 0;
+}
+/** หน่วยที่สูตรใช้ตัดสต็อกของส่วนผสม x */
+const rcIngU = (x, p) => (nm(x.g) > 0 ? 'กรัม' : String(x.u || '').trim() || (p ? (isUnits(p) ? p.sub.base : p.unit || '') : ''));
+/** สินค้าที่ใช้ของสูตร r สำหรับ lit ลิตร → [{p, amt, un, qty (หน่วยเล็กสุด), err, left, short}] */
 function rcNeed(r, lit) {
   const f = lit / (r.per || 1);
   return (r.ing || []).map((x) => { const p = prodBy(x.key); if (!p) return { p: null, err: 'ไม่พบสินค้า' };
-    const g = nm(x.g) > 0 ? nm(x.g) * f : 0, gw = nm(p.gw);
-    if (g && !(gw > 0)) return { p: p, g: g, err: 'ยังไม่ได้ใส่น้ำหนักต่อหน่วย' };
-    const qty = Math.round((g ? g / gw : nm(x.q) * f) * 10000) / 10000, have = p.stock === '' || p.stock == null ? null : nm(p.stock) - cartQty(p.key) - S.cart.filter((l) => l.type === 'mix' && l.wd).reduce((a, l) => a + l.wd.filter((w) => w.key === p.key).reduce((b, w) => b + nm(w.qty) * nm(l.qty), 0), 0);
-    return { p: p, g: g, qty: qty, left: have == null ? null : r2(have - qty), short: have != null && have < qty - 1e-9 }; });
+    const part = x.part != null && String(x.part) !== '' && isParts(p) ? p.sub.parts[Number(x.part)] : null;
+    const amt = (nm(x.g) > 0 ? nm(x.g) : nm(x.q)) * f, un = part ? part.u || part.n : rcIngU(x, p), ux = part ? 1 : rcUnitX(p, un);
+    if (!(ux > 0)) return { p: p, amt: amt, un: un, err: 'ยังไม่มีหน่วย ' + un };
+    const qty = Math.round(amt * ux * 10000) / 10000, have = part || p.stock === '' || p.stock == null ? null : nm(p.stock) - cartQty(p.key) - S.cart.filter((l) => l.type === 'mix' && l.wd).reduce((a, l) => a + l.wd.filter((w) => w.key === p.key).reduce((b, w) => b + nm(w.qty) * nm(l.qty), 0), 0);
+    return { p: p, amt: amt, un: un, qty: qty, left: have == null ? null : Math.round((have - qty) * 10000) / 10000, short: have != null && have < qty - 1e-9 }; });
 }
 function stpPickHtml(cfg) {
   const M = S.mix, r = rcCur(cfg);
@@ -2653,12 +2677,13 @@ function rcResDraw(cfg) {
 }
 function rcCutHtml(cfg) {
   const r = rcCur(cfg), lit = rcLit(cfg); if (!r || !(lit > 0)) return '';
-  const nd = rcNeed(r, lit), bad = nd.some((x) => x.err || x.short), tg = nd.reduce((a, x) => a + (x.g || 0), 0);
+  const nd = rcNeed(r, lit), bad = nd.some((x) => x.err || x.short), tg = nd.reduce((a, x) => a + (x.un && rcIsGram(x.un) ? x.amt || 0 : 0), 0);
+  const leftTxt = (x) => isUnits(x.p) ? unitsFmt(x.p, x.left) : fq(x.left) + ' ' + (x.p.unit || '');
   return '<div class="rccut' + (bad ? ' bad' : '') + '"><div class="rcch"><b>🔒 จะตัดสต็อก</b><span class="mute">เห็นเฉพาะในร้าน · ไม่พิมพ์ในใบเสร็จ</span><span class="mute" style="margin-left:auto">สูตรต่อ ' + fq(r.per || 1) + ' ลิตร × ' + fq(r2(lit / (r.per || 1))) + '</span></div>' +
-    '<table><tr><th>สินค้าที่ใช้</th><th class="r">ใช้</th><th class="r">ตัดสต็อก</th><th class="r">เหลือหลังตัด</th></tr>' +
-    nd.map((x) => '<tr><td>' + (x.p ? '<b class="mono">' + esc(x.p.code || '') + '</b> ' + esc(x.p.name) : '<span style="color:var(--bad)">ไม่พบสินค้า</span>') + '</td><td class="r mono">' + (x.g ? fq(r2(x.g)) + ' g' : '–') + '</td>' +
-      '<td class="r mono">' + (x.err ? '<span style="color:var(--bad)">' + esc(x.err) + '</span>' : fq(x.qty) + ' ' + esc(x.p.unit || '')) + '</td><td class="r mono"' + (x.short ? ' style="color:var(--bad);font-weight:700"' : '') + '>' + (x.left == null ? (x.err ? '' : 'ไม่นับ') : fq(x.left) + ' ' + esc(x.p.unit || '') + (x.short ? ' ✕' : '')) + '</td></tr>').join('') +
-    (tg ? '<tr class="rct"><td><b>รวม</b></td><td class="r mono"><b>' + fq(r2(tg)) + ' g</b></td><td></td><td></td></tr>' : '') + '</table></div>';
+    '<table><tr><th>สินค้าที่ใช้</th><th class="r">ตัดสต็อก</th><th class="r">เหลือหลังตัด</th></tr>' +
+    nd.map((x) => '<tr><td>' + (x.p ? '<b class="mono">' + esc(x.p.code || '') + '</b> ' + esc(x.p.name) : '<span style="color:var(--bad)">ไม่พบสินค้า</span>') + '</td>' +
+      '<td class="r mono">' + (x.err ? '<span style="color:var(--bad)">' + esc(x.err) + '</span>' : fq(Math.round(x.amt * 10000) / 10000) + ' ' + esc(x.un || '')) + '</td><td class="r mono"' + (x.short ? ' style="color:var(--bad);font-weight:700"' : '') + '>' + (x.left == null ? (x.err ? '' : 'ไม่นับ') : esc(leftTxt(x)) + (x.short ? ' ✕' : '')) + '</td></tr>').join('') +
+    (tg && nd.length > 1 ? '<tr class="rct"><td><b>รวม</b></td><td class="r mono"><b>' + fq(r2(tg)) + ' กรัม</b></td><td></td></tr>' : '') + '</table></div>';
 }
 function mixAddCfg(cfg) {
   const M = S.mix, b = cfg.brands[M.pb];
@@ -2889,7 +2914,7 @@ function quoteObj() {
     day: now.toLocaleDateString('th-TH', { day: '2-digit', month: '2-digit', year: 'numeric' }),
     custAddr: c ? custAddr(c) : '', custTax: c ? c.tax || '' : '', custPhone: c ? c.phone || '' : '',
     quote: true, no: '', date: new Date().toLocaleDateString('th-TH') + ' ' + new Date().toTimeString().slice(0, 5), cust: c ? c.name : 'ลูกค้าทั่วไป', custPlate: c ? c.plate : '', tier: tierName(S.tier), staff: staff(),
-    items: t.lines.map((l) => ({ name: l.type === 'p' ? (l.p ? l.p.name : '') + (l.vol != null ? ' × ' + fq(l.vol) + (l.p && isUnits(l.p) ? ' ' + volUnitName(l.p, l) : '') : l.part != null && isParts(l.p) ? ' · ' + l.p.sub.parts[l.part].n : l.unit != null && isUnits(l.p) ? ' · ' + l.p.sub.units[l.unit].n : '') : l.name, detail: (l.addons || []).length && l.type === 'p' ? '+ ' + addTxt(l.addons) : l.type === 'mix' ? l.detail : '', price: l.price, qty: l.qty, amount: r2(l.price * l.qty) })),
+    items: t.lines.map((l) => ({ name: l.type === 'p' ? (l.p ? l.p.name : '') + (l.vol != null ? ' × ' + fq(l.vol) + (l.p && (isUnits(l.p) || isParts(l.p)) ? ' ' + volUnitName(l.p, l) : '') : l.part != null && isParts(l.p) ? ' · ' + l.p.sub.parts[l.part].n : l.unit != null && isUnits(l.p) ? ' · ' + l.p.sub.units[l.unit].n : '') : l.name, detail: (l.addons || []).length && l.type === 'p' ? '+ ' + addTxt(l.addons) : l.type === 'mix' ? l.detail : '', price: l.price, qty: l.qty, amount: r2(l.price * l.qty) })),
     count: t.count, sub: t.sub, disc: t.disc, discLabel: S.disc.t === 'pct' && t.disc ? fq(Math.min(nm(S.disc.v), 100)) + '%' : '', redeem: t.redeem, net: t.net, vat: t.vat
   };
 }
@@ -4504,12 +4529,12 @@ function unitList() {
 function boOptModal() {
   const O = S.bo.bopt, ks = Object.keys(S.bo.pdel || {}).filter((k) => S.bo.pdel[k]);
   const chip = (a, n, on, lab) => '<button class="' + (on ? 'on' : '') + '" data-a="' + a + '" data-n="' + n + '">' + (on ? '✓ ' : '') + lab + '</button>';
-  openModal('<h2>ขายแบบ / อายุ / น้ำหนัก · ' + ks.length + ' สินค้า</h2>' +
-    '<div><b>ขายแบบ</b><div class="xopt" style="margin-top:6px">' + chip('bomode', '', !O.mode, 'ไม่เปลี่ยน') + chip('bomode', 'จำนวน', O.mode === 'จำนวน', 'จำนวน') + chip('bomode', 'ปริมาตร', O.mode === 'ปริมาตร', 'ปริมาตร') + '</div>' +
-      (O.mode === 'ปริมาตร' ? '<label class="lab" style="margin-top:8px">ปัดราคา<select class="inp" id="bo_round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + (O.round === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' : '') + '</div>' +
+  openModal('<h2>ขายแบบ / อายุ · ' + ks.length + ' สินค้า</h2>' +
+    '<div><b>ขายแบบ</b><div class="xopt" style="margin-top:6px">' + chip('bomode', '', !O.mode, 'ไม่เปลี่ยน') + chip('bomode', 'จำนวน', O.mode === 'จำนวน', 'ทีละชิ้น') +
+      (O.mode === 'ปริมาตร' ? '<span class="xvolw">' + chip('bomode', 'ปริมาตร', true, 'ปริมาตร') + '<select id="bo_round" aria-label="ปัดราคา">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + (O.round === o[0] ? ' selected' : '') + '>ปัดราคา: ' + o[1] + '</option>').join('') + '</select></span>' : chip('bomode', 'ปริมาตร', false, 'ปริมาตร')) + '</div>' +
+      '<div class="mute" style="font-size:12.5px;margin-top:6px">สินค้าที่แบ่งหน่วยหรือแยกส่วนไว้ ยังแบ่งเหมือนเดิม</div></div>' +
     '<div><b>อายุสินค้า</b><div class="xopt" style="margin-top:6px">' + chip('boexp', 'keep', O.exp === 'keep', 'ไม่เปลี่ยน') + chip('boexp', 'none', O.exp === 'none', 'ไม่มีวันหมดอายุ') + chip('boexp', 'set', O.exp === 'set', 'ตั้งจำนวนวัน') + '</div>' +
       (O.exp === 'set' ? '<label class="lab" style="margin-top:8px">อายุสินค้า (วัน) นับจากวันที่รับเข้า<input class="inp mono" id="bo_days" inputmode="numeric" value="' + esc(O.days || '') + '" placeholder="เช่น 180"></label>' : '') + '</div>' +
-    '<div><b>น้ำหนักต่อหน่วย (กรัม)</b> <span class="mute" style="font-size:13px">ใช้กับสูตรสี · ว่าง = ไม่เปลี่ยน</span><input class="inp mono" id="bo_gw" inputmode="decimal" style="margin-top:6px" value="' + esc(O.gw || '') + '" placeholder="เช่น 1000"></div>' +
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="bogo">ยืนยัน ตั้งให้ ' + ks.length + ' สินค้า</button></div>');
 }
 function bfModal() {
@@ -4561,7 +4586,6 @@ function unitModal() {
   const A = B.ua, top = String(A.top || '').trim(), U = uaUnits(), chips = U.slice(0, 7);
   if (top && !chips.includes(top) && !A.other) chips.push(top);
   const hasCh = sel.some((p) => p.sub && p.sub.type === 'แบ่งหน่วย'), off = !A.split && hasCh;
-  const gram = A.split && A.steps.some((x) => /กรัม|^g$|^กก/.test(String(x.n || '').trim()));
   const names = sel.slice(0, 2).map((p) => esc(p.name)).join(', ') + (sel.length > 2 ? ' และอีก ' + (sel.length - 2) + ' รายการ' : '');
   openModal('<h2>ตั้งหน่วย ' + sel.length + ' สินค้า</h2><div class="mute" style="font-size:13px;margin-top:-6px">' + names + '</div>' +
     '<div class="uaq">นับสต็อกเป็น</div><div class="uach">' + chips.map((u) => '<button class="uac' + (u === top && !A.other ? ' on' : '') + '" data-a="uatop" data-n="' + esc(u) + '">' + esc(u) + '</button>').join('') + '<button class="uac' + (A.other ? ' on' : '') + '" data-a="uaother">+ หน่วยอื่น</button></div>' +
@@ -4569,7 +4593,6 @@ function unitModal() {
     '<div class="uaq">ขายแยกย่อยได้ไหม?</div><div class="uach"><button class="uac' + (!A.split ? ' on' : '') + '" data-a="uasplit" data-n="0">ไม่ ขายทั้ง <span class="uatn">' + esc(top || 'หน่วย') + '</span></button><button class="uac' + (A.split ? ' on' : '') + '" data-a="uasplit" data-n="1">ได้ แบ่งขาย</button></div>' +
     (A.split ? '<div class="uabox">' + A.steps.map((st, k) => '<div class="chrow2"><span>1</span><b class="uapv" data-k="' + k + '">' + esc((k ? A.steps[k - 1].n : top) || '…') + '</b><span>มี</span><input class="inp mono chper" data-i="uastep" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="4" aria-label="จำนวนหน่วยย่อย"><input class="inp chn" data-i="uastep" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น ลิตร" list="ualist" aria-label="หน่วยย่อย">' + (k && k === A.steps.length - 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="uadel" aria-label="ลบขั้นนี้">×</button>' : '') + '</div>').join('') +
       '<button class="linkbtn" data-a="uaadd">+ แบ่งย่อยอีก' + (A.steps.length && A.steps[A.steps.length - 1].n ? ' (เช่น 1 ' + esc(A.steps[A.steps.length - 1].n) + ' มี …)' : '') + '</button><datalist id="ualist">' + U.map((u) => '<option value="' + esc(u) + '">').join('') + '</datalist></div>' : '') +
-    '<div id="uagram">' + (gram ? '<div class="warnbox" style="font-size:13px">ถ้าแค่อยากให้สูตรสีตัดสต็อกเป็นกรัม <b>ไม่ต้องแบ่งเป็นกรัม</b> · ใช้ปุ่ม "ขายแบบ / อายุ" → ช่องน้ำหนัก แทน (สต็อกยังนับเป็น ' + esc(top || 'หน่วยเดิม') + ')</div>' : '') + '</div>' +
     '<div class="uaprev" id="uaprev">' + uaPrevHtml() + '</div>' +
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn' + (off ? ' uaoff' : '') + '" style="flex:2" data-a="unitgo">' + (off ? 'ปิดแบ่งหน่วย ' : 'ตั้งหน่วยให้ ') + sel.length + ' สินค้า</button></div>');
 }
@@ -4578,7 +4601,7 @@ function uaLive() { // พิมพ์แล้วอัปเดตเฉพา
   document.querySelectorAll('.uapv').forEach((e) => { const k = Number(e.dataset.k); e.textContent = (k ? A.steps[k - 1].n : top) || '…'; });
   document.querySelectorAll('.uatn').forEach((e) => { e.textContent = top || 'หน่วย'; });
   const pv = $('#uaprev'); if (pv) pv.innerHTML = uaPrevHtml();
-  const g = $('#uagram'); if (g) { const gram = A.split && A.steps.some((x) => /กรัม|^g$|^กก/.test(String(x.n || '').trim())); g.innerHTML = gram ? '<div class="warnbox" style="font-size:13px">ถ้าแค่อยากให้สูตรสีตัดสต็อกเป็นกรัม <b>ไม่ต้องแบ่งเป็นกรัม</b> · ใช้ปุ่ม "ขายแบบ / อายุ" → ช่องน้ำหนัก แทน (สต็อกยังนับเป็น ' + esc(top || 'หน่วยเดิม') + ')</div>' : ''; }
+  const ad = document.querySelector('[data-a="uaadd"]'), ln = A.steps.length ? String(A.steps[A.steps.length - 1].n || '').trim() : ''; if (ad) ad.textContent = '+ แบ่งย่อยอีก' + (ln ? ' (เช่น 1 ' + ln + ' มี …)' : '');
 }
 function boProducts() {
   call('boProducts', S.pin).then((r) => { S.bo.prods = r.products; S.bo.pcats = r.cats; S.bo.subForms = r.subForms || {}; if (r.tiers) D.tiers = r.tiers; if (S.bo.pk === undefined) S.bo.pk = r.products[0] ? r.products[0].key : ''; if (!S.bo.pf) S.bo.pf = null; drawBoProducts(); }).catch(boFail);
@@ -4724,17 +4747,18 @@ function partsPriceHtml(f, k, T) {
   return '<details class="pfadd"' + (S.bo.kopen ? ' open' : '') + '><summary>ราคาแยกขาย (' + esc(k.parts.map((x) => x.n).join(' / ')) + ')</summary><div class="mute" style="font-size:13px;margin:4px 0">ว่าง = ให้พนักงานใส่ตอนขาย แล้วระบบจำไว้ · ราคาชุดใช้ราคาด้านบน</div>' +
     '<div class="scroll"><table class="tbl"><tr><th>ระดับราคา</th>' + k.parts.map((x) => '<th>' + esc(x.n) + '</th>').join('') + '</tr>' + T.map((t) => '<tr><td>' + esc(t.name) + '</td>' + k.parts.map((x, i) => '<td><input class="inp mono" style="width:96px" data-i="pkp" data-j="' + i + '" data-n="' + esc(t.id) + '" inputmode="decimal" value="' + esc((f.sub.pr[i] || {})[t.id] || '') + '" aria-label="ราคา' + esc(x.n) + ' ' + esc(t.name) + '"></td>').join('') + '</tr>').join('') + '</table></div></details>';
 }
-function pfModeOf(f) { const o = f.sub && f.sub.own; return f.mode === 'ปริมาตร' ? 'ปริมาตร' : f.sub && f.sub.chain ? 'แบ่งหน่วย' : o && o.type === 'แยกส่วน' ? 'แยกส่วน' : 'ทีละชิ้น'; }
+/** ฟอร์มสินค้า: แบ่งหน่วย / แยกส่วน / ทีละชิ้น (ปริมาตรแยกเป็น f.mode · เปิดคู่กับแบ่งหน่วยหรือแยกส่วนได้) */
+function pfModeOf(f) { const o = f.sub && f.sub.own; return f.sub && f.sub.chain ? 'แบ่งหน่วย' : o && o.type === 'แยกส่วน' ? 'แยกส่วน' : 'ทีละชิ้น'; }
 /** แบบฟอร์มแก้/เพิ่มสินค้า (ป๊อปอัพบนคอม 2 ฝั่ง · เต็มจอบนมือถือ) */
 function pformHtml(f, kf, kcur, T) {
-  const B = S.bo, md = pfModeOf(f), k = kfOf(f), P = k && k.type === 'แยกส่วน', U = !!(f.sub && f.sub.chain);
+  const B = S.bo, md = pfModeOf(f), vol = f.mode === 'ปริมาตร', k = kfOf(f), P = k && k.type === 'แยกส่วน', U = !!(f.sub && f.sub.chain);
   const plain = (kf || []).filter((x) => x.type === 'ธรรมดา');
   const counting = P ? k.parts.some((x, i) => f.sub.st[i] != null && f.sub.st[i] !== '') : f.stock !== '';
   const fold = plain.length ? '<label class="lab">หมวดย่อย (ปุ่มบนหน้าขาย)<select class="inp" data-c="pfold"><option value="">— ไม่อยู่ในหมวดย่อย —</option>' + plain.map((x) => '<option' + (x.name === f.sub.folder ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>' :
     '<div class="lab">หมวดย่อย (ปุ่มบนหน้าขาย)<div class="mute pfnone">หมวดนี้ยังไม่มีหมวดย่อย · เพิ่มที่ <button class="linkbtn" data-a="bopage" data-n="หมวดสินค้า">หมวดสินค้า</button></div></div>';
   const prices = U ? '<div id="chtblw">' + chainTblHtml(f) + '</div>' :
     '<div class="pfg3"><label class="lab">ต้นทุน' + (P ? ' / ชุด' : '') + '<input class="inp mono" data-i="pf" data-n="cost" inputmode="decimal" value="' + esc(f.cost) + '"></label>' +
-    '<label class="lab pfmain">ราคา' + esc(T[0].name) + (md === 'ปริมาตร' ? ' (ต่อ 1)' : '') + '<input class="inp mono" data-i="pf" data-n="price" inputmode="decimal" value="' + esc(f.price) + '" placeholder="0 = ใส่ราคาตอนขาย"><small id="pprof2"></small></label>' +
+    '<label class="lab pfmain">ราคา' + esc(T[0].name) + (vol ? ' (ต่อ 1)' : '') + '<input class="inp mono" data-i="pf" data-n="price" inputmode="decimal" value="' + esc(f.price) + '" placeholder="0 = ใส่ราคาตอนขาย"><small id="pprof2"></small></label>' +
     T.slice(1).map((t) => '<label class="lab">ราคา' + esc(t.name) + '<input class="inp mono" data-i="' + (t.id === '7' ? 'pf' : 'pfx') + '" data-n="' + (t.id === '7' ? 'ws' : esc(t.id)) + '" inputmode="decimal" value="' + esc(t.id === '7' ? f.ws : f.xp[t.id] == null ? '' : f.xp[t.id]) + '" placeholder="= ราคา' + esc(T[0].name) + '"></label>').join('') + '</div>' + (P ? partsPriceHtml(f, k, T) : '');
   const stock = U ? chainStockHtml(f) + (k && f.orig ? kStockHtml(f, k) : '') :
     P ? kStockHtml(f, k) : '<div class="pfg1"><label class="lab">สต็อก' + (f.unit ? ' (' + esc(f.unit) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="stock" inputmode="decimal" value="' + esc(f.stock) + '" placeholder="ว่าง = ไม่นับสต็อก"></label></div>';
@@ -4748,15 +4772,17 @@ function pformHtml(f, kf, kcur, T) {
         (U ? '<div class="lab">หน่วย<div class="inp pfro">' + esc(f.sub.chain.top || f.unit || '-') + '</div></div>' : '<label class="lab">หน่วย<input class="inp" data-i="pf" data-n="unit" list="unitlist" value="' + esc(f.unit) + '" placeholder="เช่น กป, ชุด"></label>') + '<datalist id="unitlist">' + unitList().map((u) => '<option value="' + esc(u.u) + '">').join('') + '</datalist>' +
         '<label class="lab">บาร์โค้ด<input class="inp mono" data-i="pf" data-n="barcode" value="' + esc(f.barcode) + '" placeholder="ไม่บังคับ"></label></div>' +
       '<div class="pfg2"><label class="lab">หมวด<select class="inp" data-c="pf" data-n="cat">' + B.pcats.map((c) => '<option' + (c === f.cat ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' + fold + '</div>' +
-      '<div class="pfsec">ขายแบบ</div><div class="pfseg" role="radiogroup" aria-label="ขายแบบ">' + [['ทีละชิ้น', 'กด 1 ครั้ง = 1 ' + (U ? f.sub.chain.top || 'ชิ้น' : f.unit || 'ชิ้น')], ['ปริมาตร', 'พิมพ์ตัวเลขเอง']].map((x) => { const on = x[0] === 'ปริมาตร' ? md === 'ปริมาตร' : md !== 'ปริมาตร'; return '<button class="' + (on ? 'on' : '') + '" data-a="pfmode" data-n="' + x[0] + '" role="radio" aria-checked="' + on + '">' + x[0] + '<small>' + esc(x[1]) + '</small></button>'; }).join('') + '</div>' +
-      (md === 'ปริมาตร' ? '<div class="pfbox2"><label class="lab">ปัดราคา<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><div class="mute" style="font-size:12.5px;margin-top:4px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</div></div>' :
-        pfOptHtml('แบ่งหน่วย', md === 'แบ่งหน่วย', md === 'แยกส่วน', 'ขายย่อยได้ เช่น 1 กป มี 4 ลิตร', 'เปิดได้ทีละอย่าง · ปิดแยกส่วนก่อน', () => chainHtml(f)) +
-        pfOptHtml('แยกส่วน', md === 'แยกส่วน', md === 'แบ่งหน่วย', '1 ชุดมีหลายส่วน เช่น เนื้อ + ตัวเร่ง', 'เปิดได้ทีละอย่าง · ปิดแบ่งหน่วยก่อน', () => ownEditHtml(f.sub.own, 'pow', true))) +
+      '<div class="pfsec">ขายแบบ</div><div class="pfseg" role="radiogroup" aria-label="ขายแบบ">' +
+        '<div class="pfsg' + (!vol ? ' on' : '') + '"><button class="' + (!vol ? 'on' : '') + '" data-a="pfmode" data-n="ทีละชิ้น" role="radio" aria-checked="' + !vol + '">ทีละชิ้น<small>กด 1 ครั้ง = 1 ' + esc(U ? f.sub.chain.top || 'หน่วย' : f.unit || 'ชิ้น') + '</small></button></div>' +
+        '<div class="pfsg' + (vol ? ' on' : '') + '"><button class="' + (vol ? 'on' : '') + '" data-a="pfmode" data-n="ปริมาตร" role="radio" aria-checked="' + vol + '">ปริมาตร<small>พิมพ์ทศนิยมเอง เช่น 0.25</small></button>' +
+          (vol ? '<select class="pfrnd" data-c="pf" data-n="round" aria-label="ปัดราคา">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>ปัดราคา: ' + o[1] + '</option>').join('') + '</select>' : '') + '</div></div>' +
+      pfOptHtml('แบ่งหน่วย', md === 'แบ่งหน่วย', md === 'แยกส่วน', vol ? 'เลือกหน่วยแล้วพิมพ์ทศนิยม เช่น 0.25 ลิตร' : 'ขายย่อยได้ เช่น 1 กป มี 4 ลิตร', 'เปิดได้ทีละอย่าง · ปิดแยกส่วนก่อน', () => chainHtml(f)) +
+      pfOptHtml('แยกส่วน', md === 'แยกส่วน', md === 'แบ่งหน่วย', vol ? '1 ชุดมีหลายส่วน · เลือกส่วนแล้วพิมพ์ทศนิยม' : '1 ชุดมีหลายส่วน เช่น เนื้อ + ตัวเร่ง', 'เปิดได้ทีละอย่าง · ปิดแบ่งหน่วยก่อน', () => ownEditHtml(f.sub.own, 'pow', true)) +
       '<div class="pfsec">ราคา' + (U ? 'แต่ละหน่วย <small>ใส่ทุนช่องเดียวที่' + esc(f.sub.chain.top || 'หน่วยใหญ่') + ' ระบบคิดทุนหน่วยอื่นให้</small>' : '') + '</div>' + prices +
       '<div class="pfsec">สต็อก</div>' + stock +
-      '<div class="pfg3"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
+      '<div class="pfg2"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
         '<label class="lab">อายุสินค้า (วัน)<input class="inp mono" data-i="pf" data-n="exp" inputmode="numeric" value="' + esc(f.exp || '') + '" placeholder="ว่าง = ไม่มีวันหมดอายุ"></label>' +
-        '<label class="lab" title="ใช้กับสูตรสี: แปลงกรัมในสูตรเป็นจำนวนที่ตัดสต็อก">น้ำหนักต่อ 1 ' + esc(U ? (chainLv(f.sub.chain).slice(-1)[0].n || 'หน่วย') : kcur && kcur.type === 'แบ่งหน่วย' ? kcur.base : (f.unit || 'หน่วย')) + ' (กรัม)<input class="inp mono" data-i="pf" data-n="gw" inputmode="decimal" value="' + esc(f.gw || '') + '" placeholder="ใช้กับสูตรสี"></label></div>' +
+        '</div>' +
       (f.orig ? '<button class="linkbtn pfdelm" data-a="pdel1">ลบสินค้านี้</button>' : '') +
     '</div></div>' +
     '<div class="pfact">' + (f.orig ? '<button class="btn2 pfdel" data-a="pdel1">ลบสินค้า</button>' : '') + '<span class="pfsp"></span><button class="btn2" data-a="preset">รีเซ็ต</button><button class="btn" data-a="psave">บันทึก</button></div></section>';
@@ -5031,6 +5057,7 @@ function updProfit() {
   const f = S.bo.pf, el = $('#pprofit');
   if (f && f.sub && f.sub.chain) chainRowsUpd(f);
   if (!f || !el) return;
+  if (f.sub && f.sub.chain && !chainOk(f.sub.chain)) { el.className = 'pfprof'; el.innerHTML = ''; return; } // ยังตั้งหน่วยไม่ครบ: ยังคิดกำไรไม่ได้
   const c = f.sub && f.sub.chain && f.sub.chain.steps.length ? nm(f.cost) / chainX(f.sub.chain) : nm(f.cost), p = nm(f.price), T = tiers();
   const pct = (a) => (a ? Math.round((a - c) / a * 100) : 0);
   const ps = T.map((t) => ({ name: t.name, v: t.id === '6' ? p : t.id === '7' ? (nm(f.ws) || p) : (nm(f.xp[t.id]) || p) }));
@@ -5467,7 +5494,7 @@ const SUB_MIX0 = (name) => ({ name: name || 'สีผสม', type: 'สีผ�
 const RCM = () => S.bo.rcm;
 function rcmOpen(cat, type) {
   if (S.bo.catDirty) { toast('กด "บันทึกทั้งหมด" ก่อน แล้วค่อยตั้งสูตร', true); return; }
-  S.bo.rcm = { cat: cat, type: type, list: null, q: '', sel: null, ed: null, imp: null, gw: {} };
+  S.bo.rcm = { cat: cat, type: type, list: null, q: '', sel: null, ed: null, imp: null };
   openModal('<div class="mute">กำลังโหลดสูตร…</div>'); const bx = $('#modal .box'); if (bx) bx.classList.add('rcmbox');
   Promise.all([call('boRecipes', S.pin), S.bo.prods ? Promise.resolve(null) : call('boProducts', S.pin)]).then(([r, pr]) => {
     if (pr) { S.bo.prods = pr.products; S.bo.pcats = pr.cats; S.bo.subForms = pr.subForms || {}; }
@@ -5478,7 +5505,19 @@ const rcmProd = (k) => (S.bo.prods || []).find((p) => p.key === k) || null;
 const rcmLab = (p) => (p.code ? p.code + ' · ' : '') + p.name;
 function rcmFind(txt) { const t = String(txt || '').trim(); if (!t) return null; const P = S.bo.prods || [];
   return P.find((p) => rcmLab(p) === t) || P.find((p) => rcNorm(p.code) === rcNorm(t) || (p.barcode && rcNorm(p.barcode) === rcNorm(t))) || (P.filter((p) => p.name === t).length === 1 ? P.find((p) => p.name === t) : null); }
-function rcmIssues(r) { return (r.ing || []).filter((x) => { const p = rcmProd(x.key); return !p || (nm(x.g) > 0 && !(nm(p.gw) > 0) && !(nm((RCM().gw || {})[x.key]) > 0)); }).length; }
+function rcmIssues(r) { return (r.ing || []).filter((x) => { const p = rcmProd(x.key); return !p || (!(x.part != null && String(x.part) !== '' && isParts(p)) && !(rcUnitX(p, rcIngU(x, p)) > 0)); }).length; }
+/** หน่วยที่เลือกตัดได้ของสินค้า (ใหญ่ → เล็ก) */
+function rcmUnits(p) { if (!p) return ['กรัม']; if (isParts(p)) return []; if (isUnits(p)) return p.sub.units.slice().sort((a, b) => b.x - a.x).map((u) => u.n).concat([p.sub.base]); return [p.unit || 'หน่วย']; }
+/** หน่วยเริ่มต้นเมื่อเลือกสินค้า: มีกรัมใช้กรัม (สูตรส่วนใหญ่เป็นกรัม) ไม่มีใช้หน่วยเล็กสุด */
+function rcmDefU(p) { const L = rcmUnits(p); return L.find(rcIsGram) || L[L.length - 1] || ''; }
+function rcmHint(x, E) { const p = rcmProd(x.key); if (!p) return x.txt ? '<span style="color:var(--bad)">ไม่พบสินค้านี้ · พิมพ์แล้วเลือกจากรายการ</span>' : '';
+  if (isParts(p)) return '';
+  if (!(rcUnitX(p, x.m) > 0)) return '<span style="color:var(--bad)">' + esc(p.name) + ' ยังไม่มีหน่วย "' + esc(x.m) + '" · เลือกหน่วยอื่น หรือตั้งแบ่งหน่วยของสินค้านี้ก่อน</span>';
+  return '<span class="mute">ขาย 1 ลิตร → ตัด ' + fq(Math.round(nm(x.v) / (nm(E.per) || 1) * 10000) / 10000) + ' ' + esc(x.m) + '</span>'; }
+function rcmPrevHtml(E) { const rows = E.ing.filter((x) => rcmProd(x.key) && nm(x.v) > 0); if (!rows.length) return '';
+  const per = nm(E.per) || 1;
+  return '<b style="font-size:13px">ตัวอย่าง: ขายแล้วตัดสต็อก</b>' + [0.25, 0.5, 1].map((l) => '<div class="rcmpr"><span class="mono">' + fq(l) + ' ลิตร</span><span class="mute">→</span><span>' + rows.map((x) => { const p = rcmProd(x.key), P = isParts(p) && String(x.part) !== '', un = P ? p.sub.parts[Number(x.part)].u || p.sub.parts[Number(x.part)].n : x.m;
+    return esc(p.name.length > 22 ? p.name.slice(0, 21) + '…' : p.name) + ' <b class="mono">' + fq(Math.round(nm(x.v) * l / per * 10000) / 10000) + ' ' + esc(un) + '</b>'; }).join(' · ') + '</span></div>').join(''); }
 function rcmDraw() {
   const M = RCM(); if (!M) return; const bx = $('#modal .box'); if (!bx || !M.list) return;
   if (M.imp) { bx.innerHTML = rcmImpHtml(); return; }
@@ -5493,22 +5532,23 @@ function rcmListHtml(L) { const M = RCM();
 function rcmEdHtml() {
   const M = RCM(), E = M.ed;
   if (!E) return '<div class="mute" style="padding:30px;text-align:center">เลือกสูตรทางซ้าย หรือกด "+ สูตรใหม่"</div>';
-  const tg = E.ing.reduce((a, x) => a + (x.m === 'g' ? nm(x.v) : 0), 0);
+  const tg = E.ing.reduce((a, x) => a + (rcIsGram(x.m) ? nm(x.v) : 0), 0);
   return '<div class="rcmf"><label class="lab" style="width:170px">รหัส (ลูกค้าเห็น)<input class="inp mono" data-i="rce" data-f="code" value="' + esc(E.code) + '" placeholder="เช่น STP-040"></label><label class="lab" style="flex:1">ชื่อสี (ลูกค้าเห็น)<input class="inp" data-i="rce" data-f="name" value="' + esc(E.name) + '" placeholder="เช่น ส้มแดง"></label><label class="lab" style="width:130px">สูตรนี้ใช้ต่อ (ลิตร)<input class="inp mono" data-i="rce" data-f="per" inputmode="decimal" value="' + esc(E.per) + '"></label></div>' +
-    '<div class="rcms"><b>สินค้าที่ใช้ผสม</b> <span class="mute">เลือกจากสินค้าในร้าน = ตัวที่จะถูกตัดสต็อก</span></div>' +
-    E.ing.map((x, k) => { const p = rcmProd(x.key), gw = p ? (nm(M.gw[x.key]) || nm(p.gw)) : 0, P = p && p.sub && p.sub.type === 'แยกส่วน';
-      const conv = !p ? (x.txt ? '<span style="color:var(--bad)">ไม่พบสินค้านี้ · พิมพ์แล้วเลือกจากรายการ</span>' : '') : x.m === 'q' ? '' : gw > 0 ? '<span class="mono">= ' + fq(Math.round(nm(x.v) / gw * 1000) / 1000) + ' ' + esc(p.unit || '') + ' / ' + fq(nm(E.per) || 1) + ' ลิตร</span>' :
-        '<span style="color:var(--bad)">ใส่น้ำหนักต่อ 1 ' + esc(p.unit || 'หน่วย') + ':</span><input class="inp mono" style="width:90px" data-i="rcgw" data-k="' + esc(x.key) + '" inputmode="decimal" placeholder="กรัม" value="' + esc(M.gw[x.key] || '') + '">';
+    '<div class="rcms"><b>สินค้าที่ใช้ผสม</b> <span class="mute">เลือกสินค้า · ตัดสต็อกเป็นหน่วยไหน · เท่าไหร่ ต่อ ' + fq(nm(E.per) || 1) + ' ลิตร</span></div>' +
+    E.ing.map((x, k) => { const p = rcmProd(x.key), P = p && isParts(p), U = rcmUnits(p).slice(); if (!P && x.m && !U.includes(x.m)) U.push(x.m);
       return '<div class="rcmr"><input class="inp" list="rcpl" data-c="rcip" data-k="' + k + '" value="' + esc(p ? rcmLab(p) : x.txt || '') + '" placeholder="พิมพ์รหัสหรือชื่อสินค้า แล้วเลือก" aria-label="สินค้าที่ใช้">' +
+        (P ? '<select class="inp" data-c="rcipart" data-k="' + k + '" aria-label="ส่วนที่ใช้">' + p.sub.parts.map((pt, i) => '<option value="' + i + '"' + (String(x.part) === String(i) ? ' selected' : '') + '>' + esc(pt.n) + (pt.u ? ' (' + esc(pt.u) + ')' : '') + '</option>').join('') + '</select>' :
+          '<select class="inp" data-c="rcim" data-k="' + k + '" aria-label="ตัดเป็นหน่วย">' + U.map((u) => '<option value="' + esc(u) + '"' + (u === x.m ? ' selected' : '') + '>' + esc(u) + '</option>').join('') + '</select>') +
         '<input class="inp mono" data-i="rciv" data-k="' + k + '" inputmode="decimal" value="' + esc(x.v) + '" placeholder="0" aria-label="จำนวน" style="text-align:right">' +
-        '<select class="inp" data-c="rcim" data-k="' + k + '" aria-label="หน่วย"><option value="g"' + (x.m === 'g' ? ' selected' : '') + '>กรัม</option><option value="q"' + (x.m === 'q' ? ' selected' : '') + '>' + esc(p ? p.unit || 'หน่วย' : 'หน่วยสินค้า') + '</option></select>' +
         '<button class="qbtn" style="color:var(--bad)" data-a="rcidel" data-n="' + k + '" aria-label="ลบแถว">×</button>' +
-        '<div class="rcmc" id="rcmc' + k + '">' + conv + (P ? ' <select class="inp" style="width:auto" data-c="rcipart" data-k="' + k + '" aria-label="ส่วนที่ใช้"><option value="">ทั้งชุด</option>' + p.sub.parts.map((pt, i) => '<option value="' + i + '"' + (String(x.part) === String(i) ? ' selected' : '') + '>' + esc(pt.n) + '</option>').join('') + '</select>' : '') + '</div></div>'; }).join('') +
+        '<div class="rcmc" id="rcmc' + k + '">' + rcmHint(x, E) + '</div></div>'; }).join('') +
     '<div class="rcmft"><button class="linkbtn" data-a="rciadd">+ เพิ่มสินค้าในสูตร</button><span class="mute" id="rcmtot">' + (tg ? 'รวม <b class="mono" style="color:var(--ink)">' + fq(r2(tg)) + ' g</b>' : '') + '</span></div>' +
+    '<div class="rcmpv" id="rcmpv">' + rcmPrevHtml(E) + '</div>' +
     '<div class="rcmft">' + (M.sel ? '<button class="btn2" style="color:var(--bad)" data-a="rcmdel">ลบสูตร</button>' : '<span></span>') + '<button class="btn" style="min-width:160px" data-a="rcmsave">บันทึก</button></div>';
 }
-function rcmEdOf(r) { return { code: r ? r.code : '', name: r ? r.name || '' : '', per: r ? String(r.per || 1) : '1', ing: r ? r.ing.map((x) => ({ key: x.key, m: nm(x.g) > 0 ? 'g' : 'q', v: String(nm(x.g) > 0 ? x.g : x.q), part: x.part == null ? '' : x.part })) : [{ key: '', m: 'g', v: '', part: '' }] }; }
-function rcmTot() { const E = RCM().ed, t = $('#rcmtot'); if (!E || !t) return; const tg = E.ing.reduce((a, x) => a + (x.m === 'g' ? nm(x.v) : 0), 0); t.innerHTML = tg ? 'รวม <b class="mono" style="color:var(--ink)">' + fq(r2(tg)) + ' g</b>' : ''; }
+function rcmEdOf(r) { return { code: r ? r.code : '', name: r ? r.name || '' : '', per: r ? String(r.per || 1) : '1', ing: r ? r.ing.map((x) => { const p = rcmProd(x.key), g = nm(x.g) > 0;
+  return { key: x.key, m: g ? (rcmUnits(p).find(rcIsGram) || 'กรัม') : rcIngU(x, p), v: String(g ? x.g : x.q), part: x.part == null ? '' : x.part }; }) : [{ key: '', m: 'กรัม', v: '', part: '' }] }; }
+function rcmTot() { const E = RCM().ed, t = $('#rcmtot'); if (!E || !t) return; const tg = E.ing.reduce((a, x) => a + (rcIsGram(x.m) ? nm(x.v) : 0), 0); t.innerHTML = tg ? 'รวม <b class="mono" style="color:var(--ink)">' + fq(r2(tg)) + ' กรัม</b>' : ''; const pv = $('#rcmpv'); if (pv) pv.innerHTML = rcmPrevHtml(E); }
 /* ----- นำเข้าไฟล์สูตร: เลือกคอลัมน์ → จับคู่รหัสสินค้า → นำเข้า ----- */
 function rcParseCsv(t) { const out = []; let row = [], cur = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
   if (q) { if (c === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
@@ -6588,7 +6628,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-19b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8189,7 +8229,7 @@ const ACT = {
   stongo: (d, el) => { const p = S.bo.prods.find((x) => x.key === d.n), q = $('#st_qty').value; if (String(q).trim() === '' || isNaN(Number(String(q).replace(/,/g, '')))) { toast('ใส่จำนวน', true); return; } el.disabled = true; call('boStockTrack', S.pin, d.n, true, isParts(p) ? Array.from(document.querySelectorAll('.stq')).map((e) => nm(e.value)) : nm(q), staff()).then((r) => { closeModal(); toast('เปิดนับสต็อก ' + p.name + ' = ' + fq(r.stock) + (isParts(p) ? ' ชุด' : '')); p.stock = r.stock; if (isParts(p) && r.st) p.sub.st = r.st; S.bo.pf = null; drawBoProducts(); loadInit(true); }).catch((e) => { el.disabled = false; boFail(e); }); },
   split: (d) => openSplit(d.k),
   spedit: (d) => { S.splitEdit = S.splitEdit || {}; S.splitEdit[d.k + '|' + d.n] = true; openSplit(d.k); },
-  spadd: (d) => { const p = prodBy(d.k); if (!p || !p.sub) return; const i = Number(d.n), P = isParts(p), x = (P ? p.sub.parts : p.sub.units)[i]; const inp = $('#sp_price' + i); const saved = P ? subPr(p, i) : unitPriceC(p, i);
+  spadd: (d) => { const p = prodBy(d.k); if (!p || !p.sub) return; if (isVolParts(p)) { closeModal(); openPad(p, Number(d.n)); return; } const i = Number(d.n), P = isParts(p), x = (P ? p.sub.parts : p.sub.units)[i]; const inp = $('#sp_price' + i); const saved = P ? subPr(p, i) : unitPriceC(p, i);
     const line = { type: 'p', key: d.k, qty: 1 }; if (P) line.part = i; else line.unit = i;
     if (inp) { const v = nm(inp.value); if (!(v > 0)) { toast('ใส่ราคา' + x.n + 'ก่อน', true); inp.focus(); return; } if (v !== saved) { line.price = v; line.save = true; } }
     const ex = S.cart.find((l) => l.type === 'p' && l.key === d.k && l.part === line.part && l.unit === line.unit && (l.price == null ? line.price == null : l.price === line.price));
@@ -8480,7 +8520,7 @@ const ACT = {
   agidel: (d, el) => { agDirty(); S.bo.ag[Number(d.n)].items.splice(Number(el.dataset.k), 1); drawAddons(); },
   agsave: (d, el) => { bgRun('ส่วนขยาย', () => call('boSaveAddons', S.pin, S.bo.ag).then((g) => { S.bo.ag = g; S.bo.agDirty = false; S.bo.addons = {}; g.forEach((x) => { S.bo.addons[x.name] = x.items; }); toast('บันทึกส่วนขยายแล้ว'); loadInit(true); if (S.bo.page === 'หมวดสินค้า') drawBoCats(); else drawAddons(); }), el); },
   padml: (d) => { const P = S.pad; if (!P) return; const v = $('#pad_val'); if (v) P.val = v.value; const ml = d.n === '1'; if (ml !== P.ml && P.val) P.val = String(ml ? r2(nm(P.val) * 1000) : r2(nm(P.val) / 1000)); P.ml = ml; drawPad(); },
-  padu: (d) => { const P = S.pad; if (!P) return; P.u = d.n === 'b' ? 'b' : Number(d.n); P.val = ''; P.ml = false; P.base = ''; drawPad(); },
+  padu: (d) => { const P = S.pad; if (!P) return; P.u = d.n === 'b' || d.n === 'a' ? d.n : Number(d.n); P.val = ''; P.ml = false; P.base = ''; drawPad(); },
   padpre: (d) => { const P = S.pad; if (!P) return; P.val = d.n; const v = $('#pad_val'); if (v) v.value = P.val; updPad(); },
   padk: (d) => { const P = S.pad; if (!P) return; if (d.n === 'del') P.val = P.val.slice(0, -1); else if (d.n === '.') { if (!P.val.includes('.')) P.val = (P.val || '0') + '.'; } else P.val = (P.val === '0' ? '' : P.val) + d.n; const v = $('#pad_val'); if (v) v.value = P.val; updPad(); },
   padadd: (d) => { const P = S.pad; if (!P) return; P.add[d.k] = !P.add[d.k]; const v = $('#pad_val'); if (v) P.val = v.value; drawPad(); },
@@ -8505,13 +8545,12 @@ const ACT = {
     const on = P ? k.parts.some((x, i) => f.sub.st[i] != null && f.sub.st[i] !== '') : f.stock !== '';
     if (P) f.sub.st = k.parts.map(() => (on ? '' : '0')); else f.stock = on ? '' : '0'; drawBoProducts(); updPending(); },
   pfmode: (d) => { const f = S.bo.pf; if (!f) return; const md = pfModeOf(f); let n = d.n;
-    if (n === 'ทีละชิ้น' && md !== 'ปริมาตร') return; // ปุ่ม "ทีละชิ้น": แบ่งหน่วย / แยกส่วน เปิดอยู่ก็ยังเป็นทีละชิ้น
-    if ((n === 'แบ่งหน่วย' || n === 'แยกส่วน') && md === n) n = 'ทีละชิ้น'; // สวิตช์เปิดอยู่ → ปิด
-    else if ((n === 'แบ่งหน่วย' || n === 'แยกส่วน') && md !== 'ทีละชิ้น') { toast('เปิดได้ทีละอย่าง · ปิด' + md + 'ก่อน'); return; }
-    if (n === md) return;
-    if (n === 'แยกส่วน') { f.mode = 'จำนวน'; ACT.powtype({ n: 'แยกส่วน' }); return; }
-    if (n === 'แบ่งหน่วย') { f.mode = 'จำนวน'; f.sub.own = { type: 'none' }; f.sub.st = []; ACT.chon(); return; }
-    f.mode = n === 'ปริมาตร' ? 'ปริมาตร' : 'จำนวน'; if (f.sub.chain && f.sub.chain.top) f.unit = f.sub.chain.top;
+    if (n === 'ทีละชิ้น' || n === 'ปริมาตร') { const m = n === 'ปริมาตร' ? 'ปริมาตร' : 'จำนวน'; if ((f.mode || 'จำนวน') === m) return; f.mode = m; drawBoProducts(); updPending(); return; } // แบ่งหน่วย / แยกส่วน ยังอยู่
+    if (md === n) n = 'ทีละชิ้น'; // สวิตช์เปิดอยู่ → ปิด
+    else if (md !== 'ทีละชิ้น') { toast('เปิดได้ทีละอย่าง · ปิด' + md + 'ก่อน'); return; }
+    if (n === 'แยกส่วน') { ACT.powtype({ n: 'แยกส่วน' }); return; }
+    if (n === 'แบ่งหน่วย') { f.sub.own = { type: 'none' }; f.sub.st = []; ACT.chon(); return; }
+    if (f.sub.chain && f.sub.chain.top) f.unit = f.sub.chain.top;
     f.sub.chain = null; f.sub.own = { type: 'none' }; f.sub.pr = []; f.sub.st = []; f.sub.mode = 'set'; f.sub.q = ''; drawBoProducts(); updPending(); },
   pdel1: () => { const f = S.bo.pf; if (!f || !f.orig) return; S.bo.pdel = {}; S.bo.pdel[f.orig] = true; if (isMob()) document.body.classList.remove('pedit'); else S.bo.pmodal = false; ACT.pdelask(); },
   pvall: () => { const go = () => { S.bo.pcat = 'ทุกหมวด'; S.bo.pst = 'ทั้งหมด'; S.bo.psub = ''; drawBoProducts(); }; if ((S.bo.pcat || 'ทุกหมวด') !== 'ทุกหมวด' && pending().length) { leaveProducts(go, 'ไปทุกหมวด'); return; } go(); },
@@ -8632,21 +8671,20 @@ const ACT = {
   smxrc: (d, el) => rcmOpen(S.bo.cats[Number(d.n)].name, el.dataset.t),
   rcmnew: () => { const M = RCM(); M.sel = null; M.ed = rcmEdOf(null); rcmDraw(); setTimeout(() => { const x = document.querySelector('[data-i="rce"][data-f="code"]'); if (x) x.focus(); }, 30); },
   rcmsel: (d) => { const M = RCM(); M.sel = d.n; M.ed = rcmEdOf(M.list.find((r) => r.code === d.n)); M.delAsk = false; rcmDraw(); },
-  rciadd: () => { RCM().ed.ing.push({ key: '', m: 'g', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
-  rcidel: (d) => { const E = RCM().ed; E.ing.splice(Number(d.n), 1); if (!E.ing.length) E.ing.push({ key: '', m: 'g', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rciadd: () => { RCM().ed.ing.push({ key: '', m: 'กรัม', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcidel: (d) => { const E = RCM().ed; E.ing.splice(Number(d.n), 1); if (!E.ing.length) E.ing.push({ key: '', m: 'กรัม', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
   rcmsave: (d, el) => { const M = RCM(), E = M.ed; if (!E) return;
     if (!E.code.trim()) { toast('ใส่รหัสสูตรก่อน', true); return; }
     const rows = E.ing.filter((x) => x.key || x.txt || String(x.v).trim());
     if (rows.some((x) => !x.key)) { toast('มีแถวที่ยังไม่ได้เลือกสินค้า (พิมพ์แล้วเลือกจากรายการ)', true); return; }
     if (!rows.length || rows.some((x) => !(nm(x.v) > 0))) { toast('ใส่จำนวนของทุกแถว', true); return; }
-    const gwSet = {}; for (const x of rows) { if (x.m !== 'g') continue; const p = rcmProd(x.key); if (nm(p.gw) > 0) continue; const g = nm(M.gw[x.key]); if (!(g > 0)) { toast('ใส่น้ำหนักต่อหน่วยของ ' + p.name + ' ก่อน', true); return; } gwSet[x.key] = g; }
-    const rec = { cat: M.cat, type: M.type, code: E.code.trim(), name: E.name.trim(), per: nm(E.per) || 1, ing: rows.map((x) => { const o = { key: x.key }; o[x.m === 'g' ? 'g' : 'q'] = nm(x.v); if (String(x.part) !== '') o.part = x.part; return o; }) };
+    const badU = rows.find((x) => { const p = rcmProd(x.key); return !isParts(p) && !(rcUnitX(p, x.m) > 0); }); if (badU) { toast(rcmProd(badU.key).name + ' ยังไม่มีหน่วย "' + badU.m + '" · เลือกหน่วยอื่น', true); return; }
+    const rec = { cat: M.cat, type: M.type, code: E.code.trim(), name: E.name.trim(), per: nm(E.per) || 1, ing: rows.map((x) => { const p = rcmProd(x.key), o = { key: x.key, q: nm(x.v) }; if (isParts(p)) o.part = String(x.part) === '' ? '0' : String(x.part); else o.u = x.m; return o; }) };
     const orig = M.sel ? { cat: M.cat, type: M.type, code: M.sel } : null;
     el.disabled = true;
-    Object.keys(gwSet).reduce((pr, k) => pr.then(() => call('boBulkOpt', S.pin, [k], { gw: gwSet[k] }).then(() => { const p = rcmProd(k); if (p) p.gw = gwSet[k]; })), Promise.resolve())
-      .then(() => call('boSaveRecipe', S.pin, rec, orig)).then(() => {
+    call('boSaveRecipe', S.pin, rec, orig).then(() => {
         const i = M.list.findIndex((r) => r.code === M.sel); const nr = Object.assign({}, rec); if (i >= 0) M.list[i] = nr; else M.list.push(nr);
-        M.sel = rec.code; M.ed = rcmEdOf(nr); M.gw = {}; toast('บันทึกสูตร ' + rec.code + ' แล้ว'); rcmDraw(); loadInit(true); })
+        M.sel = rec.code; M.ed = rcmEdOf(nr); toast('บันทึกสูตร ' + rec.code + ' แล้ว'); rcmDraw(); loadInit(true); })
       .catch((e) => { el.disabled = false; boFail(e); }); },
   rcmdel: (d, el) => { const M = RCM(); if (!M.sel) return; if (!M.delAsk) { M.delAsk = true; el.textContent = 'กดอีกครั้งเพื่อลบ ' + M.sel; return; }
     el.disabled = true; const code = M.sel;
@@ -8979,9 +9017,7 @@ const INP = {
   stpq: (v) => { S.mix.rq = v; rcResDraw(catMix(S.cat)); },
   rcmq: (v) => { const M = RCM(); M.q = v; const q = rcNorm(v), ql = v.trim().toLowerCase(), b = $('#rcmll'); if (b) b.innerHTML = rcmListHtml(M.list.filter((r) => !q || rcNorm(r.code).includes(q) || String(r.name || '').toLowerCase().includes(ql)).sort((a, c) => a.code.localeCompare(c.code, 'th', { numeric: true }))); },
   rce: (v, el) => { RCM().ed[el.dataset.f] = v; },
-  rciv: (v, el) => { const M = RCM(), k = Number(el.dataset.k), x = M.ed.ing[k]; x.v = v; rcmTot(); const p = rcmProd(x.key), c = $('#rcmc' + k), gw = p ? (nm(M.gw[x.key]) || nm(p.gw)) : 0;
-    if (c && p && x.m === 'g' && gw > 0) { const sp = c.querySelector('span.mono'); if (sp) sp.textContent = '= ' + fq(Math.round(nm(v) / gw * 1000) / 1000) + ' ' + (p.unit || '') + ' / ' + fq(nm(M.ed.per) || 1) + ' ลิตร'; } },
-  rcgw: (v, el) => { RCM().gw[el.dataset.k] = v; },
+  rciv: (v, el) => { const M = RCM(), k = Number(el.dataset.k), x = M.ed.ing[k]; x.v = v; rcmTot(); const c = $('#rcmc' + k); if (c) c.innerHTML = rcmHint(x, M.ed); },
   rcimper: (v) => { RCM().imp.per = v; },
   mixpq: (v) => { S.mix.pq = v; const b = $('#mixprods'); if (b) b.innerHTML = mixProdButtons(mixProds().filter((p) => (p.name + ' ' + p.code).toLowerCase().includes(v.trim().toLowerCase()))); },
   mixcode: (v) => { S.mix.code = v; }, mixname: (v) => { S.mix.name = v; }, mixnote: (v) => { S.mix.note = v; },
@@ -9138,9 +9174,9 @@ const CHG = {
   drf: (el) => { S.bo.dr.f = el.value; drawDrawer(); },
   sortcat: (el) => { const O = S.bo.sort; if (O.dirty) { el.value = O.cat; toast('กดบันทึกลำดับหมวด ' + O.cat + ' ก่อน แล้วค่อยเปลี่ยนหมวด', true); return; } S.bo.sort = { cat: el.value, keys: sortKeysOf(el.value), dirty: false }; openSort(); },
   pfold: (el) => { S.bo.pf.sub.folder = el.value; },
-  rcip: (el) => { const M = RCM(), x = M.ed.ing[Number(el.dataset.k)], p = rcmFind(el.value); if (p) { x.key = p.key; x.txt = ''; if (x.m === 'g' && !(nm(p.gw) > 0) && !p.unit) x.m = 'g'; } else { x.key = ''; x.txt = el.value; } x.part = ''; const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcip: (el) => { const M = RCM(), x = M.ed.ing[Number(el.dataset.k)], p = rcmFind(el.value); if (p) { x.key = p.key; x.txt = ''; if (!rcmUnits(p).includes(x.m)) x.m = rcmDefU(p); x.part = isParts(p) ? '0' : ''; } else { x.key = ''; x.txt = el.value; x.part = ''; } const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
   rcim: (el) => { const M = RCM(); M.ed.ing[Number(el.dataset.k)].m = el.value; const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
-  rcipart: (el) => { RCM().ed.ing[Number(el.dataset.k)].part = el.value; },
+  rcipart: (el) => { RCM().ed.ing[Number(el.dataset.k)].part = el.value; rcmTot(); },
   rcfile: (el) => { const f = el.files && el.files[0]; if (!f) return; const M = RCM(); toast('กำลังอ่านไฟล์ ' + f.name + '…');
     rcReadFile(f).then((rows) => { if (!rows.length) throw new Error('ไฟล์ว่าง'); const g = rcGuess(rows); M.imp = { file: f.name, rows: rows, map: g.map, head: g.head, per: '1', fix: {} }; rcmDraw(); })
       .catch((e) => toast('อ่านไฟล์ไม่ได้: ' + ((e && e.message) || e), true)); },
