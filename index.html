@@ -1311,6 +1311,17 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .pfseg{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
 .pfseg button{flex:1;border:0;background:transparent;padding:8px 4px;border-radius:9px;font:inherit;font-size:14.5px;color:var(--mute);cursor:pointer;white-space:nowrap}
 .pfseg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pfseg button small{display:block;font-size:11.5px;font-weight:400;color:#8a919c}
+.uaq{font-weight:700;margin-top:4px}.uach{display:flex;flex-wrap:wrap;gap:6px}.uac{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14.5px;cursor:pointer}.uac.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.uabox{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fafbfc}.uabox .chrow2:last-of-type{margin-bottom:4px}
+.uaprev{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fafbfc;display:flex;flex-direction:column;gap:5px}
+.uar{display:grid;grid-template-columns:minmax(0,1fr) auto 16px auto;gap:8px;align-items:center;font-size:13.5px}.uan{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.uaoff{background:var(--bad);border-color:var(--bad)}
+@media (max-width:560px){.uar{grid-template-columns:auto 16px auto;justify-content:start}.uan{grid-column:1 / -1;font-weight:600}}
+.pfopt{border:1px solid var(--line);border-radius:12px;overflow:hidden}.pfopt.on{border-color:var(--ink)}.pfopt.dis{opacity:.55}
+.pfoh{display:flex;align-items:center;gap:10px;padding:10px 13px}.pfoh b{display:block}.pfoh small{color:var(--mute);font-size:12.5px}.pfoh .tgl{margin-left:auto}.pfoh .tgl:disabled{cursor:not-allowed}
+.pfob{border-top:1px solid var(--line);background:#fafbfc;padding:12px 13px}
+.chrow2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:15px}.chrow2 .chtop{width:96px;font-weight:700}.chrow2 .chper{width:80px;text-align:center}.chrow2 .chn{width:130px}.chrow2 .chprev{min-width:40px}
 .pfbox2{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfc}
 .pfsw{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}.pfsw>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pfprof{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:10px 14px;color:var(--ok)}.pfprof:empty{display:none}
@@ -1399,7 +1410,7 @@ const nm = (v) => { const n = Number(String(v == null ? '' : v).replace(/[,฿\s
 const r2 = (n) => Math.round(n * 100) / 100;
 const fm = (n) => '฿' + Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 });
 const f2 = (n) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fq = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+const fq = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: Math.abs(Number(n || 0)) < 1 ? 4 : 2 });
 const bool = (v) => v === true || String(v).toUpperCase() === 'TRUE';
 /* ที่เก็บในเครื่องแยกตามสาขา: หน้าบน GitHub ทุกสาขาอยู่โดเมนเดียวกัน (…github.io) ถ้าไม่แยก บิลค้างส่ง/บิลพัก/เลขบิล/ข้อมูลแคช จะปนกันข้ามสาขา */
 const LSP = (() => {
@@ -2620,7 +2631,7 @@ function rcNeed(r, lit) {
   return (r.ing || []).map((x) => { const p = prodBy(x.key); if (!p) return { p: null, err: 'ไม่พบสินค้า' };
     const g = nm(x.g) > 0 ? nm(x.g) * f : 0, gw = nm(p.gw);
     if (g && !(gw > 0)) return { p: p, g: g, err: 'ยังไม่ได้ใส่น้ำหนักต่อหน่วย' };
-    const qty = Math.round((g ? g / gw : nm(x.q) * f) * 1000) / 1000, have = p.stock === '' || p.stock == null ? null : nm(p.stock) - cartQty(p.key) - S.cart.filter((l) => l.type === 'mix' && l.wd).reduce((a, l) => a + l.wd.filter((w) => w.key === p.key).reduce((b, w) => b + nm(w.qty) * nm(l.qty), 0), 0);
+    const qty = Math.round((g ? g / gw : nm(x.q) * f) * 10000) / 10000, have = p.stock === '' || p.stock == null ? null : nm(p.stock) - cartQty(p.key) - S.cart.filter((l) => l.type === 'mix' && l.wd).reduce((a, l) => a + l.wd.filter((w) => w.key === p.key).reduce((b, w) => b + nm(w.qty) * nm(l.qty), 0), 0);
     return { p: p, g: g, qty: qty, left: have == null ? null : r2(have - qty), short: have != null && have < qty - 1e-9 }; });
 }
 function stpPickHtml(cfg) {
@@ -4513,25 +4524,61 @@ function bfModal() {
     ownEditHtml(o, 'bfo', true) +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button>' + (had ? '<button class="btn2" style="flex:1;color:var(--bad)" data-a="bfoff">เอา' + t + 'ออก (' + had + ')</button>' : '') + '<button class="btn" style="flex:2" data-a="bfgo">ตั้ง' + t + 'ให้ ' + ks.length + ' สินค้า</button></div>');
 }
+/* ---- ตั้งหน่วยหลายสินค้า (แบบ A): นับสต็อกเป็นหน่วยไหน → ขายแยกย่อยได้ไหม ---- */
+function uaUnits() { const m = {}; (S.bo.prods || []).forEach((p) => { [p.unit].concat(p.sub && p.sub.type === 'แบ่งหน่วย' ? [p.sub.base].concat(p.sub.units.map((u) => u.n)) : []).forEach((u) => { u = String(u || '').trim(); if (u) m[u] = (m[u] || 0) + 1; }); }); return Object.keys(m).sort((a, b) => m[b] - m[a] || a.localeCompare(b, 'th')); }
+function uaSel() { const B = S.bo; return Object.keys(B.pdel || {}).filter((k) => B.pdel[k]).map((k) => B.prods.find((p) => p.key === k)).filter(Boolean); }
+function uaTopOf(p) { return p.sub && p.sub.type === 'แบ่งหน่วย' ? p.sub.units.slice().sort((a, b) => b.x - a.x)[0].n : p.unit || ''; }
+/** หน่วยชุดใหม่ [{n, x}] (ตัวแรก = หน่วยเล็กสุด) · null = ยังตั้งไม่ครบ */
+function uaLevels(A) { const top = String(A.top || '').trim(); if (!top) return null; if (!A.split) return [{ n: top, x: 1 }]; const ch = { top, steps: A.steps, def: '' }; if (!chainOk(ch)) return null; return chainLv(ch).slice().reverse().map((l) => ({ n: l.n, x: l.x })); }
+/** อัตราแปลงสต็อก (เหมือน unitConv_ ฝั่งเซิร์ฟเวอร์) */
+function uaFct(p, N) {
+  const ch = p.sub && p.sub.type === 'แบ่งหน่วย', O = [{ n: ch ? p.sub.base : p.unit, x: 1 }].concat(ch ? p.sub.units.map((u) => ({ n: u.n, x: nm(u.x) })) : []);
+  const o = O.find((o) => N.some((l) => l.n === o.n)); if (o) return N.find((l) => l.n === o.n).x / o.x;
+  return Math.max(...N.map((l) => l.x)) / Math.max(...O.map((o) => o.x));
+}
+function uaStockTxt(q, lv) { // lv = [{n,x}] เล็ก→ใหญ่
+  if (q === '' || q == null) return 'ไม่นับ';
+  const base = lv[0].n; if (lv.length < 2) return fq(q) + ' ' + esc(base);
+  let rest = nm(q); const parts = lv.slice().reverse().map((l, i, a) => { if (i === a.length - 1) { const v = Math.round(rest * 10000) / 10000; return v ? fq(v) + ' ' + esc(l.n) : ''; } const n = Math.floor(rest / l.x + 1e-9); rest -= n * l.x; return n ? n + ' ' + esc(l.n) : ''; }).filter(Boolean);
+  return fq(q) + ' ' + esc(base) + (parts.length > 1 || (parts[0] && !parts[0].endsWith(' ' + esc(base))) ? ' <span class="mute">(' + parts.join(' ') + ')</span>' : '');
+}
+function uaLvOf(p) { return p.sub && p.sub.type === 'แบ่งหน่วย' ? [{ n: p.sub.base, x: 1 }].concat(p.sub.units.map((u) => ({ n: u.n, x: nm(u.x) })).sort((a, b) => a.x - b.x)) : [{ n: p.unit || '', x: 1 }]; }
+function uaPrevHtml() {
+  const A = S.bo.ua, sel = uaSel(), N = uaLevels(A);
+  if (!N) return '<div class="mute" style="font-size:13px">' + (String(A.top || '').trim() ? 'ใส่ "1 ' + esc(A.top) + ' มี … …" ให้ครบ แล้วจะเห็นตัวอย่างสต็อกหลังกด' : 'เลือกหน่วยที่นับสต็อกก่อน') + '</div>';
+  const parts = sel.filter((p) => p.sub && p.sub.type === 'แยกส่วน'), go = sel.filter((p) => !(A.split && p.sub && p.sub.type === 'แยกส่วน'));
+  const ex = go.filter((p) => p.stock !== '' && p.stock != null).concat(go.filter((p) => p.stock === '' || p.stock == null)).slice(0, 3);
+  return '<b style="font-size:13.5px">ตัวอย่าง: สต็อกตอนนี้ → หลังกด</b>' + ex.map((p) => { const isP = p.sub && p.sub.type === 'แยกส่วน', f = isP ? 1 : uaFct(p, N);
+      return '<div class="uar"><span class="uan">' + esc(p.name) + '</span><span class="mono">' + (isP ? 'แยกส่วน' : uaStockTxt(p.stock, uaLvOf(p))) + '</span><span class="mute">→</span><b class="mono">' + (isP ? 'เปลี่ยนแค่ชื่อหน่วย' : uaStockTxt(p.stock === '' || p.stock == null ? '' : Math.round(nm(p.stock) * f * 10000) / 10000, N)) + '</b></div>'; }).join('') +
+    '<div class="mute" style="font-size:12.5px">' + (A.split ? 'หน้าขายให้เลือก: ' + N.slice().reverse().map((l) => esc(l.n)).join(' หรือ ') + ' · สต็อกนับเป็น ' + esc(N[0].n) : 'ทุนกลับเป็นต่อ ' + esc(A.top) + ' · หน้าขายขายทีละ ' + esc(A.top) + ' อย่างเดียว') + (parts.length && A.split ? ' · <b style="color:var(--warn)">ข้าม ' + parts.length + ' สินค้าแยกส่วน</b>' : '') + '</div>';
+}
 function unitModal() {
-  const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]);
-  if (!ks.length) {
-    openModal('<h2>ตั้งหน่วยหลายสินค้า</h2><div>ติ๊กช่องหน้าสินค้าที่ต้องการในตารางก่อน (ติ๊กหลายตัวได้ หรือติ๊กช่องบนสุดเพื่อเลือกทั้งหมดที่ค้นเจอ) แล้วกดปุ่ม <b>หน่วย</b> อีกครั้ง</div><button class="btn" data-a="close">เข้าใจแล้ว</button>');
+  const B = S.bo, sel = uaSel();
+  if (!sel.length) {
+    openModal('<h2>ตั้งหน่วยหลายสินค้า</h2><div>ติ๊กช่องหน้าสินค้าที่ต้องการในตารางก่อน (ติ๊กหลายตัวได้ หรือติ๊กช่องบนสุดเพื่อเลือกทั้งหมดที่ค้นเจอ) แล้วกดปุ่ม <b>ตั้งหน่วย</b> อีกครั้ง</div><button class="btn" data-a="close">เข้าใจแล้ว</button>');
     return;
   }
-  const sel = B.unitPick || '';
-  const names = ks.slice(0, 6).map((k) => { const p = B.prods.find((x) => x.key === k); return p ? esc(p.name) + (p.unit ? ' <span class="mute">(' + esc(p.unit) + ')</span>' : '') : ''; }).filter(Boolean);
-  openModal('<h2>ตั้งหน่วย ' + ks.length + ' สินค้า</h2>' +
-    '<div class="mute" style="font-size:13px;line-height:1.6">' + names.join(' · ') + (ks.length > 6 ? ' · และอีก ' + (ks.length - 6) + ' รายการ' : '') + '</div>' +
-    '<div style="font-weight:600">เลือกหน่วยที่มีอยู่</div>' +
-    '<div class="chips" style="flex-wrap:wrap;max-height:220px;overflow:auto">' + (unitList().length ? unitList().map((x) => '<button class="chip' + (x.u === sel ? ' on' : '') + '" data-a="unitpick" data-n="' + esc(x.u) + '">' + esc(x.u) + ' <span class="mute" style="font-size:12px">' + x.n + '</span></button>').join('') : '<span class="mute">ยังไม่มีหน่วยในระบบ</span>') + '</div>' +
-    '<label class="lab">หรือพิมพ์หน่วยใหม่<input class="inp" id="unit_new" data-i="unitnew" value="' + esc(sel) + '" placeholder="เช่น กป, กล, แผ่น" autocomplete="off"></label>' +
-    (() => { const U = S.bo.uch || (S.bo.uch = { steps: [] });
-      return '<div style="display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px"><b>แบ่งหน่วยย่อย <span class="mute" style="font-weight:400;font-size:13px">(ไม่บังคับ · จากใหญ่ไปเล็ก)</span></b>' +
-        U.steps.map((st, k) => '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span>1 ' + esc(k ? U.steps[k - 1].n || '…' : sel || 'หน่วยด้านบน') + ' =</span><input class="inp mono" style="width:70px" data-i="uch" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="10" aria-label="จำนวน"><input class="inp" style="width:100px" data-i="uch" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น แพค" aria-label="หน่วยย่อย">' + (k === U.steps.length - 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="uchdel" aria-label="ลบขั้นนี้">×</button>' : '') + '</div>').join('') +
-        '<div><button class="linkbtn" data-a="uchadd">+ ' + (U.steps.length ? 'แบ่งย่อยอีกขั้น' : 'แบ่งหน่วยย่อย (เช่น ลัง → แพค → ม้วน)') + '</button></div>' +
-        (U.steps.length ? '<div class="mute" style="font-size:12px">สินค้าที่ยังไม่แบ่ง: หน่วยเดิมถือเป็นหน่วยใหญ่ ต้นทุนจะหารลง และสต็อกจะคูณเป็นหน่วยเล็กสุดให้เอง</div>' : '') + '</div>'; })() +
-    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" data-a="unitgo">ตั้งหน่วยให้ ' + ks.length + ' สินค้า</button></div>');
+  const A = B.ua, top = String(A.top || '').trim(), U = uaUnits(), chips = U.slice(0, 7);
+  if (top && !chips.includes(top) && !A.other) chips.push(top);
+  const hasCh = sel.some((p) => p.sub && p.sub.type === 'แบ่งหน่วย'), off = !A.split && hasCh;
+  const gram = A.split && A.steps.some((x) => /กรัม|^g$|^กก/.test(String(x.n || '').trim()));
+  const names = sel.slice(0, 2).map((p) => esc(p.name)).join(', ') + (sel.length > 2 ? ' และอีก ' + (sel.length - 2) + ' รายการ' : '');
+  openModal('<h2>ตั้งหน่วย ' + sel.length + ' สินค้า</h2><div class="mute" style="font-size:13px;margin-top:-6px">' + names + '</div>' +
+    '<div class="uaq">นับสต็อกเป็น</div><div class="uach">' + chips.map((u) => '<button class="uac' + (u === top && !A.other ? ' on' : '') + '" data-a="uatop" data-n="' + esc(u) + '">' + esc(u) + '</button>').join('') + '<button class="uac' + (A.other ? ' on' : '') + '" data-a="uaother">+ หน่วยอื่น</button></div>' +
+    (A.other ? '<input class="inp" id="ua_top" data-i="uatop" value="' + esc(A.top) + '" placeholder="พิมพ์ชื่อหน่วย เช่น ม้วน" autocomplete="off">' : '') +
+    '<div class="uaq">ขายแยกย่อยได้ไหม?</div><div class="uach"><button class="uac' + (!A.split ? ' on' : '') + '" data-a="uasplit" data-n="0">ไม่ ขายทั้ง <span class="uatn">' + esc(top || 'หน่วย') + '</span></button><button class="uac' + (A.split ? ' on' : '') + '" data-a="uasplit" data-n="1">ได้ แบ่งขาย</button></div>' +
+    (A.split ? '<div class="uabox">' + A.steps.map((st, k) => '<div class="chrow2"><span>1</span><b class="uapv" data-k="' + k + '">' + esc((k ? A.steps[k - 1].n : top) || '…') + '</b><span>มี</span><input class="inp mono chper" data-i="uastep" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="4" aria-label="จำนวนหน่วยย่อย"><input class="inp chn" data-i="uastep" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น ลิตร" list="ualist" aria-label="หน่วยย่อย">' + (k && k === A.steps.length - 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="uadel" aria-label="ลบขั้นนี้">×</button>' : '') + '</div>').join('') +
+      '<button class="linkbtn" data-a="uaadd">+ แบ่งย่อยอีก' + (A.steps.length && A.steps[A.steps.length - 1].n ? ' (เช่น 1 ' + esc(A.steps[A.steps.length - 1].n) + ' มี …)' : '') + '</button><datalist id="ualist">' + U.map((u) => '<option value="' + esc(u) + '">').join('') + '</datalist></div>' : '') +
+    '<div id="uagram">' + (gram ? '<div class="warnbox" style="font-size:13px">ถ้าแค่อยากให้สูตรสีตัดสต็อกเป็นกรัม <b>ไม่ต้องแบ่งเป็นกรัม</b> · ใช้ปุ่ม "ขายแบบ / อายุ" → ช่องน้ำหนัก แทน (สต็อกยังนับเป็น ' + esc(top || 'หน่วยเดิม') + ')</div>' : '') + '</div>' +
+    '<div class="uaprev" id="uaprev">' + uaPrevHtml() + '</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn' + (off ? ' uaoff' : '') + '" style="flex:2" data-a="unitgo">' + (off ? 'ปิดแบ่งหน่วย ' : 'ตั้งหน่วยให้ ') + sel.length + ' สินค้า</button></div>');
+}
+function uaLive() { // พิมพ์แล้วอัปเดตเฉพาะบางส่วน (ไม่วาดใหม่ ช่องที่พิมพ์อยู่ไม่หลุด)
+  const A = S.bo.ua, top = String(A.top || '').trim();
+  document.querySelectorAll('.uapv').forEach((e) => { const k = Number(e.dataset.k); e.textContent = (k ? A.steps[k - 1].n : top) || '…'; });
+  document.querySelectorAll('.uatn').forEach((e) => { e.textContent = top || 'หน่วย'; });
+  const pv = $('#uaprev'); if (pv) pv.innerHTML = uaPrevHtml();
+  const g = $('#uagram'); if (g) { const gram = A.split && A.steps.some((x) => /กรัม|^g$|^กก/.test(String(x.n || '').trim())); g.innerHTML = gram ? '<div class="warnbox" style="font-size:13px">ถ้าแค่อยากให้สูตรสีตัดสต็อกเป็นกรัม <b>ไม่ต้องแบ่งเป็นกรัม</b> · ใช้ปุ่ม "ขายแบบ / อายุ" → ช่องน้ำหนัก แทน (สต็อกยังนับเป็น ' + esc(top || 'หน่วยเดิม') + ')</div>' : ''; }
 }
 function boProducts() {
   call('boProducts', S.pin).then((r) => { S.bo.prods = r.products; S.bo.pcats = r.cats; S.bo.subForms = r.subForms || {}; if (r.tiers) D.tiers = r.tiers; if (S.bo.pk === undefined) S.bo.pk = r.products[0] ? r.products[0].key : ''; if (!S.bo.pf) S.bo.pf = null; drawBoProducts(); }).catch(boFail);
@@ -4625,18 +4672,25 @@ function ownEditHtml(o, pre, noTabs) {
 function ownInp(o, el) { const k = Number(el.dataset.k), f = el.dataset.f, v = el.value; if (f === 'base') o.base = v; else if (f === 'un') o.units[k].n = v; else if (f === 'ux') o.units[k].x = v; else o.parts[k][f] = v; }
 function ownAdd(o) { if (o.type === 'แยกส่วน') o.parts.push({ n: '', q: 1, u: 'กป' }); else if (o.type === 'แบ่งหน่วย') o.units.push({ n: '', x: '' }); }
 function ownDel(o, k) { if (o.type === 'แยกส่วน') o.parts.splice(k, 1); else if (o.type === 'แบ่งหน่วย') o.units.splice(k, 1); }
-/** ช่องตั้งหน่วย (แบ่งหน่วย): หน่วยใหญ่สุด แล้ว "1 ลัง มี 10 แพค" ทีละขั้น */
+/** ช่องตั้งหน่วย (แบ่งหน่วย): "1 กป มี 4 ลิตร" ทีละขั้น (แถวแรกพิมพ์หน่วยใหญ่สุดได้) */
 function chainHtml(f) {
   const ch = f.sub.chain; if (!ch) return '';
-  return '<div class="chainbox pfbox2"><div class="chrow"><span class="chl mute">หน่วยใหญ่สุด</span><input class="inp" data-i="ch" data-f="top" value="' + esc(ch.top) + '" placeholder="เช่น ลัง" aria-label="หน่วยใหญ่สุด"></div>' +
-    ch.steps.map((st, k) => '<div class="chrow"><span class="chl">1 <b class="chprev" data-k="' + k + '">' + esc((k ? ch.steps[k - 1].n : ch.top) || '…') + '</b> มี</span><input class="inp mono chper" data-i="ch" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="10" aria-label="จำนวนหน่วยย่อย">' +
-      '<input class="inp" data-i="ch" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น แพค" list="unitlist" aria-label="หน่วยย่อย">' +
-      (k === ch.steps.length - 1 && ch.steps.length > 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="chdel" aria-label="ลบขั้นนี้">×</button>' : '<span class="chx"></span>') + '</div>').join('') +
+  return '<div class="chainbox">' + ch.steps.map((st, k) => '<div class="chrow2"><span>1</span>' + (k ? '<b class="chprev" data-k="' + k + '">' + esc(ch.steps[k - 1].n || '…') + '</b>' : '<input class="inp chtop" data-i="ch" data-f="top" value="' + esc(ch.top) + '" placeholder="เช่น กป" list="unitlist" aria-label="หน่วยใหญ่สุด">') + '<span>มี</span>' +
+      '<input class="inp mono chper" data-i="ch" data-f="per" data-k="' + k + '" value="' + esc(st.per) + '" inputmode="decimal" placeholder="4" aria-label="จำนวนหน่วยย่อย">' +
+      '<input class="inp chn" data-i="ch" data-f="n" data-k="' + k + '" value="' + esc(st.n) + '" placeholder="เช่น ลิตร" list="unitlist" aria-label="หน่วยย่อย">' +
+      (k === ch.steps.length - 1 && ch.steps.length > 1 ? '<button class="qbtn" style="color:var(--bad)" data-a="chdel" aria-label="ลบขั้นนี้">×</button>' : '') + '</div>').join('') +
     '<div id="chwarn">' + chainWarn(ch) + '</div><div class="chft"><button class="linkbtn" data-a="chadd">+ แบ่งย่อยอีกขั้น</button><span class="mute" id="chsum">' + chainSum(ch) + '</span></div></div>';
 }
+/** กล่องเปิด/ปิด แบ่งหน่วย · แยกส่วน (เปิดได้ทีละอย่าง) */
+function pfOptHtml(n, on, dis, sub, subDis, body) {
+  return '<div class="pfopt' + (on ? ' on' : '') + (dis ? ' dis' : '') + '"><div class="pfoh"><div><b>' + n + '</b><small>' + esc(dis ? subDis : sub) + '</small></div><button class="tgl' + (on ? ' on' : '') + '" data-a="pfmode" data-n="' + n + '" role="switch" aria-checked="' + on + '" aria-label="' + n + '"' + (dis ? ' disabled' : '') + '><i></i></button></div>' + (on ? '<div class="pfob">' + body() + '</div>' : '') + '</div>';
+}
+/** ตั้งหน่วยครบหรือยัง (ทุกขั้นมีชื่อ + จำนวนมากกว่า 1 · ชื่อไม่ซ้ำ) */
+function chainOk(ch) { if (!ch || !String(ch.top || '').trim() || !ch.steps.length) return false; const names = [ch.top].concat(ch.steps.map((x) => x.n)).map((x) => String(x || '').trim()); return ch.steps.every((x) => String(x.n || '').trim() && nm(x.per) > 1) && names.every((x, i) => names.indexOf(x) === i); }
 function chainSum(ch) { const lv = chainLv(ch).filter((l) => l.n); return lv.length > 1 ? 'สรุป: 1 ' + esc(lv[0].n) + ' = ' + lv.slice(1).map((l) => fq(r2(lv[0].x / l.x)) + ' ' + esc(l.n)).join(' = ') : ''; }
 /** ตารางราคาแต่ละหน่วย: แถวละหน่วย · ทุนใส่ช่องเดียวที่หน่วยใหญ่สุด · เลือกหน่วยที่หน้าขายเลือกไว้ก่อน */
 function chainTblHtml(f) {
+  if (!chainOk(f.sub.chain)) return '<div class="pfnone">ใส่ "1 ' + esc(f.sub.chain.top || 'กป') + ' มี … …" ให้ครบก่อน แล้วตารางราคาแต่ละหน่วยจะขึ้นตรงนี้</div>';
   const ch = f.sub.chain, lv = chainLv(ch), T = tiers(), small = lv[lv.length - 1].n || '';
   const defOf = (l, r) => l.n === ch.def || (!lv.some((x) => x.n === ch.def) && r === lv.length - 1);
   return '<div class="ctbl" style="--nt:' + T.length + '"><div class="ctr cth"><span>หน่วย</span><span class="r">ทุน</span>' + T.map((t) => '<span class="r' + (t.id === '6' ? ' b' : '') + '">' + esc(t.name) + '</span>').join('') + '<span class="c">เลือกไว้ก่อน</span></div>' +
@@ -4650,6 +4704,7 @@ function chainTblHtml(f) {
 /** สต็อกของสินค้าแบ่งหน่วย: ใส่เป็นทีละหน่วย (ลัง/แพค/ม้วน) ระบบรวมเป็นหน่วยเล็กสุด */
 function chainStockTotal(f) { const wasU = !!(f._o && f._o.sub && f._o.sub.chain); return f.stock === '' ? '' : wasU ? nm(f.stock) : r2(nm(f.stock) * chainX(f.sub.chain)); }
 function chainStockHtml(f) {
+  if (!chainOk(f.sub.chain)) return '<div id="stuw" class="pfnone">ตั้งหน่วยให้ครบก่อน แล้วใส่สต็อกแยกแต่ละหน่วยได้</div>';
   const ch = f.sub.chain, lv = chainLv(ch), tot = chainStockTotal(f);
   let rest = tot === '' ? 0 : nm(tot); const qs = lv.map((l, i) => { if (tot === '') return ''; if (i === lv.length - 1) return String(r2(rest)); const q = Math.floor(rest / l.x + 1e-9); rest = r2(rest - q * l.x); return String(q); });
   return '<div class="pfg' + Math.min(lv.length + 1, 4) + '" id="stuw">' + lv.map((l, i) => '<label class="lab">' + esc(l.n || '?') + '<input class="inp mono" data-i="stu" data-r="' + i + '" inputmode="decimal" value="' + esc(qs[i]) + '" placeholder="' + (tot === '' ? 'ไม่นับ' : '0') + '"></label>').join('') +
@@ -4690,13 +4745,13 @@ function pformHtml(f, kf, kcur, T) {
     '<div class="pfr"><div class="pfsec">ข้อมูลสินค้า</div>' +
       '<label class="lab">ชื่อสินค้า<input class="inp" data-i="pf" data-n="name" value="' + esc(f.name) + '"></label>' +
       '<div class="pfg3"><label class="lab"><span class="pfll">รหัส' + (!f.orig && f.autoCode && f.code === f.autoCode ? '<span class="pfauto">อัตโนมัติ</span>' : '') + '</span><input class="inp mono" data-i="pf" data-n="code" value="' + esc(f.code) + '" placeholder="ว่าง = ใส่ให้อัตโนมัติ"></label>' +
-        (U ? '<div class="lab">หน่วย<div class="inp pfro">' + esc(f.sub.chain.top || f.unit || '-') + '</div></div>' : '<label class="lab">หน่วย<input class="inp" data-i="pf" data-n="unit" list="unitlist" value="' + esc(f.unit) + '" placeholder="เช่น กป, ชุด"><datalist id="unitlist">' + unitList().map((u) => '<option value="' + esc(u.u) + '">').join('') + '</datalist></label>') +
+        (U ? '<div class="lab">หน่วย<div class="inp pfro">' + esc(f.sub.chain.top || f.unit || '-') + '</div></div>' : '<label class="lab">หน่วย<input class="inp" data-i="pf" data-n="unit" list="unitlist" value="' + esc(f.unit) + '" placeholder="เช่น กป, ชุด"></label>') + '<datalist id="unitlist">' + unitList().map((u) => '<option value="' + esc(u.u) + '">').join('') + '</datalist>' +
         '<label class="lab">บาร์โค้ด<input class="inp mono" data-i="pf" data-n="barcode" value="' + esc(f.barcode) + '" placeholder="ไม่บังคับ"></label></div>' +
       '<div class="pfg2"><label class="lab">หมวด<select class="inp" data-c="pf" data-n="cat">' + B.pcats.map((c) => '<option' + (c === f.cat ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</select></label>' + fold + '</div>' +
-      '<div class="pfsec">ขายแบบ</div><div class="pfseg" role="radiogroup" aria-label="ขายแบบ">' + ['ทีละชิ้น', 'แยกส่วน', 'แบ่งหน่วย', 'ปริมาตร'].map((x) => '<button class="' + (md === x ? 'on' : '') + '" data-a="pfmode" data-n="' + x + '" role="radio" aria-checked="' + (md === x) + '">' + x + '</button>').join('') + '</div>' +
-      (md === 'แยกส่วน' ? '<div class="pfbox2"><div class="mute" style="font-size:13px;margin-bottom:6px">1 ชุดมีหลายส่วน ขายทั้งชุดหรือแยกส่วนได้ เช่น เนื้อ + ตัวเร่ง</div>' + ownEditHtml(f.sub.own, 'pow', true) + '</div>' :
-        md === 'แบ่งหน่วย' ? (U ? '' : '') + chainHtml(f) :
-        md === 'ปริมาตร' ? '<div class="pfbox2"><label class="lab">ปัดราคา<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><div class="mute" style="font-size:12.5px;margin-top:4px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</div></div>' : '') +
+      '<div class="pfsec">ขายแบบ</div><div class="pfseg" role="radiogroup" aria-label="ขายแบบ">' + [['ทีละชิ้น', 'กด 1 ครั้ง = 1 ' + (U ? f.sub.chain.top || 'ชิ้น' : f.unit || 'ชิ้น')], ['ปริมาตร', 'พิมพ์ตัวเลขเอง']].map((x) => { const on = x[0] === 'ปริมาตร' ? md === 'ปริมาตร' : md !== 'ปริมาตร'; return '<button class="' + (on ? 'on' : '') + '" data-a="pfmode" data-n="' + x[0] + '" role="radio" aria-checked="' + on + '">' + x[0] + '<small>' + esc(x[1]) + '</small></button>'; }).join('') + '</div>' +
+      (md === 'ปริมาตร' ? '<div class="pfbox2"><label class="lab">ปัดราคา<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><div class="mute" style="font-size:12.5px;margin-top:4px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</div></div>' :
+        pfOptHtml('แบ่งหน่วย', md === 'แบ่งหน่วย', md === 'แยกส่วน', 'ขายย่อยได้ เช่น 1 กป มี 4 ลิตร', 'เปิดได้ทีละอย่าง · ปิดแยกส่วนก่อน', () => chainHtml(f)) +
+        pfOptHtml('แยกส่วน', md === 'แยกส่วน', md === 'แบ่งหน่วย', '1 ชุดมีหลายส่วน เช่น เนื้อ + ตัวเร่ง', 'เปิดได้ทีละอย่าง · ปิดแบ่งหน่วยก่อน', () => ownEditHtml(f.sub.own, 'pow', true))) +
       '<div class="pfsec">ราคา' + (U ? 'แต่ละหน่วย <small>ใส่ทุนช่องเดียวที่' + esc(f.sub.chain.top || 'หน่วยใหญ่') + ' ระบบคิดทุนหน่วยอื่นให้</small>' : '') + '</div>' + prices +
       '<div class="pfsec">สต็อก</div>' + stock +
       '<div class="pfg3"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
@@ -6533,7 +6588,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-19a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8369,23 +8424,29 @@ const ACT = {
   pendopen: () => pendModal(),
   pendretry: (d) => { LS.set('pendSales', pendList().map((y) => y.payload.uid === d.n ? Object.assign({}, y, { err: '' }) : y)); closeModal(); sendPend(); },
   pendrm: (d) => { const y = pendList().find((x) => x.payload.uid === d.n); if (!y || !confirm('ลบบิล ' + y.no + ' ทิ้ง? บิลนี้จะไม่ถูกบันทึกในระบบ (ใบเสร็จที่พิมพ์ไปแล้วจะไม่มีในระบบ)')) return; LS.set('pendSales', pendList().filter((x) => x.payload.uid !== d.n)); pendModal(); drawPend(); },
-  unitopen: () => { S.bo.unitPick = ''; S.bo.uch = { steps: [] }; unitModal(); },
-  unitpick: (d) => { S.bo.unitPick = d.n; const el = $('#unit_new'); if (el) el.value = d.n; document.querySelectorAll('[data-a="unitpick"]').forEach((b) => b.classList.toggle('on', b.dataset.n === d.n)); },
-  uchadd: () => { const U = S.bo.uch; U.steps.push({ per: '', n: '' }); S.bo.unitPick = (($('#unit_new') || {}).value || '').trim(); unitModal(); },
-  uchdel: () => { S.bo.uch.steps.pop(); S.bo.unitPick = (($('#unit_new') || {}).value || '').trim(); unitModal(); },
+  unitopen: () => { const sel = uaSel(), cnt = {}; sel.forEach((p) => { const t = uaTopOf(p); if (t) cnt[t] = (cnt[t] || 0) + 1; });
+    const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '', c = sel.find((p) => p.sub && p.sub.type === 'แบ่งหน่วย'), ch = c ? chainOf(c.sub) : null;
+    S.bo.ua = { top: ch ? ch.top : top, other: false, split: !!ch, steps: ch ? ch.steps.map((x) => ({ per: x.per, n: x.n })) : [{ per: '', n: '' }] }; unitModal(); },
+  uatop: (d) => { const A = S.bo.ua; A.top = d.n; A.other = false; unitModal(); },
+  uaother: () => { const A = S.bo.ua; A.other = true; A.top = ''; unitModal(); const e = $('#ua_top'); if (e) e.focus(); },
+  uasplit: (d) => { const A = S.bo.ua; A.split = d.n === '1'; if (A.split && !A.steps.length) A.steps = [{ per: '', n: '' }]; unitModal(); if (A.split) { const e = document.querySelector('[data-i="uastep"][data-f="per"]'); if (e && !e.value) e.focus(); } },
+  uaadd: () => { S.bo.ua.steps.push({ per: '', n: '' }); unitModal(); const e = document.querySelector('[data-i="uastep"][data-f="per"][data-k="' + (S.bo.ua.steps.length - 1) + '"]'); if (e) e.focus(); },
+  uadel: () => { S.bo.ua.steps.pop(); unitModal(); },
   unitgo: (d, el) => {
-    const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]);
-    const u = (($('#unit_new') || {}).value || '').trim();
-    if (!u) { toast('เลือกหรือพิมพ์หน่วยก่อน'); return; }
-    const steps = ((B.uch || {}).steps || []).filter((x) => x.n || x.per);
-    if (steps.some((x) => !String(x.n).trim() || !(nm(x.per) > 1))) { toast('หน่วยย่อยต้องมีชื่อ และจำนวนมากกว่า 1', true); return; }
-    const own = steps.length ? ownFromChain({ top: u, steps: steps, def: '' }) : null;
-    closeModal(); B.pdel = {}; B.uch = null; drawBoProducts();
-    bgRun('หน่วย "' + u + '" · ' + ks.length + ' สินค้า', () => call('boSetUnit', S.pin, ks, u, own).then((r) => {
-      toast('ตั้งหน่วย "' + u + '" ให้ ' + r.count + ' สินค้าแล้ว' + (r.skip.length ? ' · ข้าม ' + r.skip.length + ' รายการ (ชื่อ+หน่วยซ้ำกับสินค้าอื่น)' : ''));
-      Object.keys(B.drafts || {}).forEach((k) => { if (ks.includes(k) && B.drafts[k]) B.drafts[k].unit = u; });
-      if (B.pf && ks.includes(B.pf.orig)) B.pf.unit = u;
-      return call('boProducts', S.pin).then((r2) => { B.prods = r2.products; B.pcats = r2.cats; if (B.pk && !B.prods.some((p) => p.key === B.pk)) { B.pk = B.prods[0] ? B.prods[0].key : ''; B.pf = null; } drawBoProducts(); });
+    const B = S.bo, A = B.ua, sel = uaSel(), ks = sel.map((p) => p.key), u = String(A.top || '').trim();
+    if (!u) { toast('เลือกหรือพิมพ์หน่วยที่นับสต็อกก่อน', true); return; }
+    let own = null;
+    if (A.split) {
+      const ch = { top: u, steps: A.steps.map((x) => ({ per: String(x.per || '').trim(), n: String(x.n || '').trim() })), def: '' };
+      if (!chainOk(ch)) { toast(ch.steps.some((x) => !x.n || !(nm(x.per) > 1)) ? 'ใส่ "1 ' + u + ' มี … …" ให้ครบ จำนวนต้องมากกว่า 1' : 'ชื่อหน่วยซ้ำกัน', true); return; }
+      own = ownFromChain(ch);
+    }
+    closeModal(); B.pdel = {}; B.ua = null; drawBoProducts();
+    bgRun((own ? 'ตั้งหน่วย "' + u + '"' : 'หน่วย "' + u + '" ไม่แบ่ง') + ' · ' + ks.length + ' สินค้า', () => call('boSetUnit', S.pin, ks, u, own).then((r) => {
+      toast((own ? 'ตั้งหน่วยให้ ' : 'ตั้งหน่วย "' + u + '" ให้ ') + r.count + ' สินค้าแล้ว' + (r.parts && r.parts.length ? ' · ข้าม ' + r.parts.length + ' สินค้าแยกส่วน' : '') + (r.skip.length ? ' · ข้าม ' + r.skip.length + ' รายการ (ชื่อ+หน่วยซ้ำกับสินค้าอื่น)' : ''));
+      Object.keys(B.drafts || {}).forEach((k) => { if (ks.includes(k)) delete B.drafts[k]; });
+      if (B.pf && ks.includes(B.pf.orig)) B.pf = null;
+      return call('boProducts', S.pin).then((r2) => { B.prods = r2.products; B.pcats = r2.cats; if (B.pk && !B.prods.some((p) => p.key === B.pk)) { B.pk = B.prods[0] ? B.prods[0].key : ''; B.pf = null; } drawBoProducts(); loadInit(true); });
     }));
   },
   pckclear: () => { S.bo.pdel = {}; S.bo.pmsel = false; drawBoProducts(); },
@@ -8443,10 +8504,14 @@ const ACT = {
   pfst: () => { const f = S.bo.pf; if (!f) return; const k = kfOf(f), P = k && k.type === 'แยกส่วน';
     const on = P ? k.parts.some((x, i) => f.sub.st[i] != null && f.sub.st[i] !== '') : f.stock !== '';
     if (P) f.sub.st = k.parts.map(() => (on ? '' : '0')); else f.stock = on ? '' : '0'; drawBoProducts(); updPending(); },
-  pfmode: (d) => { const f = S.bo.pf; if (!f || d.n === pfModeOf(f)) return;
-    if (d.n === 'แยกส่วน') { f.mode = 'จำนวน'; ACT.powtype({ n: 'แยกส่วน' }); return; }
-    if (d.n === 'แบ่งหน่วย') { f.mode = 'จำนวน'; f.sub.own = { type: 'none' }; f.sub.st = []; ACT.chon(); return; }
-    f.mode = d.n === 'ปริมาตร' ? 'ปริมาตร' : 'จำนวน'; if (f.sub.chain && f.sub.chain.top) f.unit = f.sub.chain.top;
+  pfmode: (d) => { const f = S.bo.pf; if (!f) return; const md = pfModeOf(f); let n = d.n;
+    if (n === 'ทีละชิ้น' && md !== 'ปริมาตร') return; // ปุ่ม "ทีละชิ้น": แบ่งหน่วย / แยกส่วน เปิดอยู่ก็ยังเป็นทีละชิ้น
+    if ((n === 'แบ่งหน่วย' || n === 'แยกส่วน') && md === n) n = 'ทีละชิ้น'; // สวิตช์เปิดอยู่ → ปิด
+    else if ((n === 'แบ่งหน่วย' || n === 'แยกส่วน') && md !== 'ทีละชิ้น') { toast('เปิดได้ทีละอย่าง · ปิด' + md + 'ก่อน'); return; }
+    if (n === md) return;
+    if (n === 'แยกส่วน') { f.mode = 'จำนวน'; ACT.powtype({ n: 'แยกส่วน' }); return; }
+    if (n === 'แบ่งหน่วย') { f.mode = 'จำนวน'; f.sub.own = { type: 'none' }; f.sub.st = []; ACT.chon(); return; }
+    f.mode = n === 'ปริมาตร' ? 'ปริมาตร' : 'จำนวน'; if (f.sub.chain && f.sub.chain.top) f.unit = f.sub.chain.top;
     f.sub.chain = null; f.sub.own = { type: 'none' }; f.sub.pr = []; f.sub.st = []; f.sub.mode = 'set'; f.sub.q = ''; drawBoProducts(); updPending(); },
   pdel1: () => { const f = S.bo.pf; if (!f || !f.orig) return; S.bo.pdel = {}; S.bo.pdel[f.orig] = true; if (isMob()) document.body.classList.remove('pedit'); else S.bo.pmodal = false; ACT.pdelask(); },
   pvall: () => { const go = () => { S.bo.pcat = 'ทุกหมวด'; S.bo.pst = 'ทั้งหมด'; S.bo.psub = ''; drawBoProducts(); }; if ((S.bo.pcat || 'ทุกหมวด') !== 'ทุกหมวด' && pending().length) { leaveProducts(go, 'ไปทุกหมวด'); return; } go(); },
@@ -8981,6 +9046,8 @@ const INP = {
     const tw = $('#chtblw'); if (tw) tw.innerHTML = chainTblHtml(f); chainRowsUpd(f); const cd = $('#chdefs'); if (cd) cd.innerHTML = chainDefHtml(ch); const cw = $('#chwarn'); if (cw) cw.innerHTML = chainWarn(ch);
     const cl = document.querySelector('[data-i="pf"][data-n="cost"]'); if (cl && el.dataset.f === 'top' && cl.parentNode.firstChild.nodeType === 3) cl.parentNode.firstChild.textContent = 'ต้นทุน / ' + v; updPending(); },
   uch: (v, el) => { const st = S.bo.uch.steps[Number(el.dataset.k)]; st[el.dataset.f] = v; },
+  uatop: (v) => { S.bo.ua.top = v; uaLive(); },
+  uastep: (v, el) => { const st = S.bo.ua.steps[Number(el.dataset.k)]; if (st) st[el.dataset.f] = v; uaLive(); },
   pk: (v, el) => { S.bo.pf.sub.st[Number(el.dataset.n)] = v; },
   stu: (v, el) => { const f = S.bo.pf, ch = f.sub.chain; if (!ch) return; const lv = chainLv(ch), ins = Array.from(document.querySelectorAll('[data-i="stu"]'));
     const any = ins.some((e) => e.value.trim() !== ''), tot = any ? r2(ins.reduce((a, e) => a + nm(e.value) * lv[Number(e.dataset.r)].x, 0)) : '';
