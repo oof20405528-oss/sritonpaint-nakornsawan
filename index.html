@@ -163,7 +163,7 @@ body.vwd main{padding-bottom:150px}
 .cmhd{display:flex;flex-direction:column;gap:8px;padding:12px}.cmhd input[data-i="cname"]{font-weight:700;font-size:17px}.cmrow{display:flex;align-items:center;gap:8px}
 .cmgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .cmcard{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.cmimg{position:relative;aspect-ratio:4/3;border:0;background:#f6f7f9;display:grid;place-items:center;cursor:pointer;padding:0}.cmimg img{width:100%;height:100%;object-fit:contain}.cmph{font-size:30px;opacity:.35}
+.cmimg{position:relative;aspect-ratio:4/3;border:0;background:#f6f7f9;display:grid;place-items:center;cursor:pointer;padding:0}.cmimg{overflow:hidden}.cmimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.cmph{font-size:30px;opacity:.35}
 .cmbadge{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px #0002;font-size:15px}
 .cmft{display:flex;align-items:center;gap:4px;padding:6px 4px 0 10px}.cmft b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmud{display:flex;gap:4px;padding:4px 8px 8px}.cmud .qbtn{flex:1;height:30px}.cmud .qbtn:disabled{opacity:.25}
@@ -208,6 +208,9 @@ body.vwd main{padding-bottom:150px}
 .wd4go{margin-top:12px;height:54px;border:0;border-radius:12px;background:#6d28d9;color:#fff;font:700 16px Prompt;cursor:pointer;flex:none}.wd4go:disabled{opacity:.45;cursor:default}.wd4go:not(:disabled):hover{background:#5b21b6}
 .wd4foot{color:var(--mute);font-size:12px;text-align:center;margin-top:6px}
 @media (max-width:1180px){.wd4{grid-template-columns:170px minmax(0,1fr) 400px}.wd4grid{grid-template-columns:1fr}}
+
+.cgq{position:relative;overflow:visible!important;background:#f6f7f9!important;padding:0}.cgq img{width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.75}.cgq i{position:absolute;right:-5px;bottom:-5px;font-style:normal;font-size:10px;background:#fff;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;box-shadow:0 1px 3px #0003;color:#b45309}
+.cmwait{position:absolute;left:6px;top:6px;background:#fff7ed;color:#b45309;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;box-shadow:0 1px 3px #0002}.cmwait.bad{background:#fef2f2;color:#b91c1c}
 </style>
 <style>
 :root{--ink:#15171c;--mute:#5d636e;--line:#e2e4e8;--soft:#f3f4f6;--acc:#c2361a;--accs:#fff1ec;--ok:#1d6b3f;--oks:#e9f6ee;--warn:#8a4600;--warns:#fff4e5;--bad:#b3261e;--bads:#fbe9e7}
@@ -5358,7 +5361,7 @@ async function imgWorkLoop() {
     }
   } catch (e) { if (/สิทธิ์ตัดรูป/.test((e && e.message) || '')) LS.set('imgw', null); IW.offUntil = Date.now() + 60 * 1000; }
   IW.busy = false; IW.cur = null; bgShow(); loadInit(true);
-  if (IW.okN) { toast('✓ ตัดพื้นหลังเสร็จ ' + IW.okN + ' รูป · เปลี่ยนรูปสินค้าแล้ว'); setTimeout(() => { if (!IW.busy) { IW.okN = 0; bgShow(); } }, 6000); }
+  if (IW.okN) { toast('✓ ตัดพื้นหลังเสร็จ ' + IW.okN + ' รูป · เปลี่ยนรูปให้แล้ว'); setTimeout(() => { if (!IW.busy) { IW.okN = 0; bgShow(); } }, 6000); }
 }
 // ระหว่างตัดรูป: นับวินาทีบนป้าย ให้เห็นว่ายังทำงานอยู่
 setInterval(() => { if (IW.cur && !BGQ.open) bgShow(); document.querySelectorAll('.bqrt').forEach((e) => { e.textContent = Math.round((Date.now() - Number(e.dataset.t0)) / 1000); }); }, 1000);
@@ -5372,6 +5375,8 @@ function imgqApply(list) {
   if (newJobs.length && imgWorkerOn()) setTimeout(() => toast('📱 มีรูปสินค้าส่งมา ' + newJobs.length + ' รูป · คอมกำลังตัดพื้นหลังให้'), 0);
   setTimeout(() => {
     bgShow(); imgKick();
+    if (S.view === 'bo' && S.bo.page === 'หมวดสินค้า' && $('#bomain') && (catImgSync() || (S.bo.cats || []).some((c) => (c.subs || []).some((f) => f.imgq || subQ(f, c)))) && !typing()) drawBoCats();
+    else catImgSync();
     if (S.view !== 'bo' || S.bo.page !== 'สินค้าและราคา' || !$('#bomain')) return;
     if (S.bo.pf) { pimgRedraw(); return; }
     if (doneNow.length) boProducts(); else drawBoProducts();
@@ -5971,7 +5976,18 @@ const swHtml = (on, attr, lab) => '<label class="cgsw"><input type="checkbox" ' 
 function catDelBar() { const ks = Object.keys(S.bo.cdel || {}).filter((k) => S.bo.cdel[k]); return ks.length ? '<div class="delbar"><span style="flex:1">เลือกไว้ <b>' + ks.length + '</b> หมวด</span><button class="btn2" data-a="cckclear">ยกเลิกที่เลือก</button><button class="btn" style="background:var(--bad)" data-a="cdelask">ลบหมวดที่เลือก (' + ks.length + ')</button></div>' : ''; }
 const CAV = [['#bbf7d0', '#22c55e'], ['#fbcfe8', '#e11d48'], ['#c7d2fe', '#6366f1'], ['#bae6fd', '#0ea5e9'], ['#fde68a', '#ca8a04'], ['#e9d5ff', '#9333ea'], ['#fed7aa', '#ea580c'], ['#99f6e4', '#0d9488']];
 const cavCol = (n) => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return CAV[h % CAV.length]; };
-const cavHtml = (f, cls) => { const th = thumbOf(f.img), c = cavCol(f.name); return th ? '<img class="' + cls + '" alt="" src="' + esc(th) + '">' : '<span class="' + cls + '" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + esc((String(f.name).trim()[0] || '?')) + '</span>'; };
+const subQKey = (cat, name) => 'sub:' + JSON.stringify([String(cat), String(name)]);
+/** รูปหมวดย่อยที่รอตัดอยู่ในคิว → {th, st} (ไม่มี = null) */
+const subQJob = (f, c) => { const ks = c ? [subQKey(c.old || c.name, f.name), subQKey(c.name, f.name)] : []; return (D.imgq || []).filter((x) => x.id === f.imgq || ks.includes(x.key)).sort((a, b) => b.t - a.t)[0]; };
+function subQ(f, c) { if (f.imgq === 'up') return { th: f.imgqTh || '', st: 'กำลังส่ง' }; const q = subQJob(f, c); if (!q) return null; if (q.done) return null; return { th: S.imgTh[q.id] || q.th || '', st: q.st === 'ตัดไม่สำเร็จ' ? 'ตัดไม่สำเร็จ' : 'รอตัด' }; }
+/** คิวรูปอัปเดต: หมวดย่อยที่ตัดเสร็จแล้ว ใช้รูปใหม่ (เซิร์ฟเวอร์ใส่ให้แล้ว ไม่ต้องบันทึกซ้ำ) */
+function catImgSync() {
+  let ch = false;
+  (S.bo.cats || []).forEach((c) => (c.subs || []).forEach((f) => { if (f.imgq === 'up') return; const q = subQJob(f, c); if (q && q.done && q.url && (f.img !== q.url || f.imgq)) { f.img = q.url; delete f.imgq; ch = true; } }));
+  return ch;
+}
+const cavHtml = (f, cls, c) => { const sq = subQ(f, c); if (sq && sq.th) return '<span class="' + cls + ' cgq" title="' + esc(sq.st) + '"><img alt="" src="' + esc(sq.th) + '"><i>' + (sq.st === 'ตัดไม่สำเร็จ' ? '!' : '⏳') + '</i></span>';
+  const th = thumbOf(f.img), cc = cavCol(f.name); return th ? '<img class="' + cls + '" alt="" src="' + esc(th) + '">' : '<span class="' + cls + '" style="background:linear-gradient(135deg,' + cc[0] + ',' + cc[1] + ')">' + esc((String(f.name).trim()[0] || '?')) + '</span>'; };
 function catInfo(c) {
   const mx = (c.subs || []).find((f) => f.type === 'สีผสม'), nb = (c.subs || []).find(isNum), ow = (c.subs || []).find(isOwn);
   return [mx ? 'สีผสม · ' + (mx.types || []).length + ' ประเภท · ' + (mx.sizes || []).length + ' ขนาด' : '', nb ? 'สีขึ้นเบอร์ · ' + (nb.sizes || []).length + ' ขนาด' : '', ow ? 'ผสมจากสินค้า' : ''].filter(Boolean).join(' / ');
@@ -5982,7 +5998,7 @@ function catDeskHtml(C) {
     C.map((c, i) => { const pj = catPlain(c), inf = catInfo(c);
       return '<div class="cgr' + (i === e ? ' on' : '') + '" data-cgi="' + i + '"><span class="cggrip" title="ลากเพื่อเรียงลำดับ" aria-label="ลากเพื่อเรียงหมวด ' + esc(c.name) + '">⋮⋮</span>' +
         '<span class="mute">' + (i + 1) + '</span><span class="cgn"><b>' + esc(c.name) + '</b>' + (inf ? '<small>' + esc(inf) + '</small>' : '') + '</span>' +
-        '<span class="cgchips">' + (pj.length ? pj.slice(0, 3).map((j) => '<span class="cgchip">' + cavHtml(c.subs[j], 'cgav') + esc(c.subs[j].name) + '</span>').join('') + (pj.length > 3 ? '<span class="cgmore">+' + (pj.length - 3) + '</span>' : '') : '<span class="mute">—</span>') + '</span>' +
+        '<span class="cgchips">' + (pj.length ? pj.slice(0, 3).map((j) => '<span class="cgchip">' + cavHtml(c.subs[j], 'cgav', c) + esc(c.subs[j].name) + '</span>').join('') + (pj.length > 3 ? '<span class="cgmore">+' + (pj.length - 3) + '</span>' : '') : '<span class="mute">—</span>') + '</span>' +
         '<span class="r mute">' + (c.np != null ? c.np : '') + '</span><span>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงหมวด ' + c.name + ' บนหน้าขาย') + '</span>' +
         '<span class="r"><button class="btn2 sm" data-a="catedit" data-n="' + i + '">แก้ไข</button></span></div>'; }).join('') +
     '</section>' + (e == null ? '' : '<section class="card cgp">' + catPanelHtml(C[e], e) + '</section>') + '</div>';
@@ -5995,7 +6011,7 @@ function catPanelHtml(c, i) {
     '<label class="cglab">ชื่อหมวด<input class="inp" data-i="cname" data-n="' + i + '" value="' + esc(c.name) + '"></label>' +
     '<div class="cgt"><span>แสดงบนหน้าขาย</span>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงบนหน้าขาย') + '</div>' +
     '<div class="cgsec">หมวดย่อย</div><div class="cgsubs">' +
-    pj.map((j) => { const f = c.subs[j]; return '<div class="subchip cgsrow" data-sci="' + i + '" data-scj="' + j + '"><span class="subgrip" aria-label="ลากเพื่อเรียงลำดับ ' + esc(f.name) + '">⋮⋮</span>' + cavHtml(f, 'cgsav') +
+    pj.map((j) => { const f = c.subs[j]; return '<div class="subchip cgsrow" data-sci="' + i + '" data-scj="' + j + '"><span class="subgrip" aria-label="ลากเพื่อเรียงลำดับ ' + esc(f.name) + '">⋮⋮</span>' + cavHtml(f, 'cgsav', c) +
       '<b>' + esc(f.name) + '</b><label class="cgib" title="ใส่ / เปลี่ยนรูป (ตัดพื้นหลังให้)">🖼<input type="file" accept="image/*" data-c="subimg" data-n="' + i + '" data-j="' + j + '" hidden aria-label="รูปของหมวดย่อย ' + esc(f.name) + '"></label>' +
       '<button class="subx" data-a="sfdel" data-n="' + i + '" data-j="' + j + '" aria-label="ลบหมวดย่อย ' + esc(f.name) + '">✕</button></div>'; }).join('') + '</div>' +
     '<input class="inp cgnew" data-k="subnew" data-n="' + i + '" placeholder="+ พิมพ์ชื่อหมวดย่อย แล้วกด Enter" aria-label="เพิ่มหมวดย่อยของ ' + esc(c.name) + '" autocomplete="off">' +
@@ -6015,7 +6031,7 @@ function catMobHtml(C) {
     '<span style="flex:1"></span><button class="qbtn" data-a="cup" data-n="' + i + '" aria-label="ย้ายหมวดขึ้น">◀</button><button class="qbtn" data-a="cdown" data-n="' + i + '" aria-label="ย้ายหมวดลง">▶</button></div>' +
     '<div class="cmrow"><span class="cextra" style="flex:1">' + (catTags(c) || '<span class="mute" style="font-size:13px">ไม่มีตั้งค่าเพิ่ม</span>') + '</span><button class="btn2 sm" data-a="cxopen" data-n="' + i + '">ตั้งค่าเพิ่ม</button></div></section>' +
     '<div class="cgsec">หมวดย่อย ' + pj.length + ' <small class="mute">· กดรูปเพื่อถ่าย/เปลี่ยนรูป · ▲▼ เรียง</small></div><div class="cmgrid">' +
-    pj.map((j, k) => { const f = c.subs[j], th = thumbOf(f.img); return '<div class="cmcard"><button class="cmimg" data-a="sfmenu" data-n="' + i + '" data-j="' + j + '" aria-label="รูป ' + esc(f.name) + '">' + (th ? '<img alt="" src="' + esc(th) + '">' : '<span class="cmph">🖼</span>') + '<span class="cmbadge">📷</span></button>' +
+    pj.map((j, k) => { const f = c.subs[j], sq = subQ(f, c), th = sq && sq.th ? sq.th : thumbOf(f.img); return '<div class="cmcard"><button class="cmimg" data-a="sfmenu" data-n="' + i + '" data-j="' + j + '" aria-label="รูป ' + esc(f.name) + '">' + (th ? '<img alt="" src="' + esc(th) + '">' : '<span class="cmph">🖼</span>') + (sq ? '<span class="cmwait' + (sq.st === 'ตัดไม่สำเร็จ' ? ' bad' : '') + '">' + (sq.st === 'ตัดไม่สำเร็จ' ? '⚠ ตัดไม่สำเร็จ' : '⏳ ' + esc(sq.st)) + '</span>' : '') + '<span class="cmbadge">📷</span></button>' +
       '<div class="cmft"><b>' + esc(f.name) + '</b><button class="qbtn" data-a="sfmenu" data-n="' + i + '" data-j="' + j + '" aria-label="เมนู ' + esc(f.name) + '">⋯</button></div>' +
       '<div class="cmud"><button class="qbtn" data-a="sfmv" data-n="' + i + '" data-j="' + j + '" data-d="-1"' + (k ? '' : ' disabled') + ' aria-label="เลื่อนขึ้น">▲</button><button class="qbtn" data-a="sfmv" data-n="' + i + '" data-j="' + j + '" data-d="1"' + (k < pj.length - 1 ? '' : ' disabled') + ' aria-label="เลื่อนลง">▼</button></div></div>'; }).join('') + '</div>' +
     '<input class="inp subnew cmnew" data-k="subnew" data-n="' + i + '" placeholder="+ พิมพ์ชื่อหมวดย่อย แล้วกด Enter" enterkeyhint="done" autocomplete="off"><span id="subst' + i + '" class="mute" style="font-size:12px"></span>' +
@@ -7007,7 +7023,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-19f'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19g'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8990,7 +9006,7 @@ const ACT = {
   sfmv: (d, el) => { const i = Number(d.n), j = Number(el.dataset.j), c = S.bo.cats[i], pj = catPlain(c), k = pj.indexOf(j), t = pj[k + Number(el.dataset.d)]; if (t == null) return; const x = c.subs[j]; c.subs[j] = c.subs[t]; c.subs[t] = x; markDirty(); drawBoCats(); },
   sfmenu: (d, el) => sfMenu(Number(d.n), Number(el.dataset.j)),
   sfimgdel: (d, el) => { const f = S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]; f.img = ''; markDirty(); closeModal(); drawBoCats(); },
-  sfren: (d, el) => { const c = S.bo.cats[Number(d.n)], f = c.subs[Number(el.dataset.j)], v = ($('#sfren') || {}).value.trim(); if (!v) return; if (v !== f.name && c.subs.some((x) => x.name === v)) { toast('ชื่อ "' + v + '" มีอยู่แล้ว', true); return; } f.name = v; markDirty(); closeModal(); drawBoCats(); },
+  sfren: (d, el) => { const c = S.bo.cats[Number(d.n)], f = c.subs[Number(el.dataset.j)], v = ($('#sfren') || {}).value.trim(); if (!v) return; { const q = f.imgq ? null : subQJob(f, c); if (q) f.imgq = q.id; } if (v !== f.name && c.subs.some((x) => x.name === v)) { toast('ชื่อ "' + v + '" มีอยู่แล้ว', true); return; } f.name = v; markDirty(); closeModal(); drawBoCats(); },
   cad1: (d, el) => { const c = S.bo.cats[Number(d.n)], g = el.dataset.g; c.addons = (c.addons || []).includes(g) ? c.addons.filter((x) => x !== g) : (c.addons || []).concat([g]); markDirty(); drawBoCats(); },
   cdel1: (d) => { const c = S.bo.cats[Number(d.n)]; S.bo.cdel = {}; S.bo.cdel[c.old || c.name] = true; ACT.cdelask(); },
   cup: (d) => { markDirty(); const i = Number(d.n), C = S.bo.cats; if (i > 0) { const t = C[i]; C[i] = C[i - 1]; C[i - 1] = t; if (S.bo.cedit === i) S.bo.cedit = i - 1; else if (S.bo.cedit === i - 1) S.bo.cedit = i; if (S.bo.cmi === i) S.bo.cmi = i - 1; drawBoCats(); } },
@@ -9106,7 +9122,7 @@ const ACT = {
   sudel: (d, el) => { markDirty(); S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)].units.splice(Number(el.dataset.k), 1); drawBoCats(); },
 
   cadd: () => { markDirty(); S.bo.cats.push({ name: 'หมวดใหม่', old: '', group: 'อุปกรณ์', show: true, mode: 'จำนวน', round: '', addons: [], subs: [] }); S.bo.cedit = S.bo.cats.length - 1; S.bo.cmi = S.bo.cedit; drawBoCats(); const x = document.querySelector('[data-i="cname"][data-n="' + S.bo.cedit + '"]'); if (x) { x.focus(); x.select(); } },
-  csave: (d, el) => { bgRun('หมวดสินค้า', () => call('appVer').then((v) => { if (v !== APP_VER) throw new Error('Code.gs บนเซิร์ฟเวอร์ยังเป็นรุ่น ' + (v || 'เก่า') + ' (หน้าเว็บ ' + APP_VER + ') · วาง Code.gs ใหม่ → Ctrl+S → Deploy → New version ก่อน แล้วกดบันทึกอีกครั้ง (ยังไม่ได้บันทึก กันราคาหาย)'); }).then(() => call('boSaveCats', S.pin, S.bo.cats)).then(() => { S.bo.catDirty = false; toast('บันทึกหมวดแล้ว'); loadInit(true); boCats(); }), el); },
+  csave: (d, el) => { (S.bo.cats || []).forEach((c) => (c.subs || []).forEach((f) => { const q = f.imgq ? null : subQJob(f, c); if (q) f.imgq = q.id; })); bgRun('หมวดสินค้า', () => call('appVer').then((v) => { if (v !== APP_VER) throw new Error('Code.gs บนเซิร์ฟเวอร์ยังเป็นรุ่น ' + (v || 'เก่า') + ' (หน้าเว็บ ' + APP_VER + ') · วาง Code.gs ใหม่ → Ctrl+S → Deploy → New version ก่อน แล้วกดบันทึกอีกครั้ง (ยังไม่ได้บันทึก กันราคาหาย)'); }).then(() => call('boSaveCats', S.pin, S.bo.cats)).then(() => { S.bo.catDirty = false; toast('บันทึกหมวดแล้ว'); loadInit(true); boCats(); }), el); },
   stab: (d) => { S.bo.stab = d.n; if (d.n === 'ปฏิทินรับเข้า' && S.bo.cal) S.bo.cal.data = null; drawBoStock(); },
   calday: (d) => { S.bo.cal.day = Number(d.n); S.bo.cal.open = {}; drawBoStock(); },
   calbill: (d) => { const o = S.bo.cal.open = S.bo.cal.open || {}; o[d.n] = !o[d.n]; drawBoStock(); },
@@ -9615,15 +9631,28 @@ const CHG = {
   subimg: (el) => {
     const file = el.files && el.files[0]; if (!file) return;
     if (!/^image\//.test(file.type)) { toast('เลือกได้เฉพาะไฟล์รูป', true); return; }
-    const i = Number(el.dataset.n), j = Number(el.dataset.j), f = S.bo.cats[i].subs[j];
+    const i = Number(el.dataset.n), j = Number(el.dataset.j), c = S.bo.cats[i], f = c.subs[j];
     if (el.closest('#modal')) closeModal();
-    const st = $('#subst' + i); if (st) st.textContent = 'กำลังอัปโหลดรูป ' + f.name + '…';
     const say = (t) => { const x = $('#subst' + i); if (x) x.textContent = t; };
-    // คอม: ตัดพื้นหลัง + จัดกลางแบบเดียวกับรูปสินค้า · มือถือ: อัปโหลดรูปเดิม (ตัดบนคอมเร็วกว่า)
-    const cut = !isMob() || window.POS_IMG_PROC;
-    (cut ? shrinkImage(file, 1200, 0.9).then((d) => { say('กำลังตัดพื้นหลังรูป ' + f.name + '…'); return imgStyleLoad().catch(() => {}).then(() => (window.POS_IMG_PROC || processImg)(d, (m) => say(m + ' · ' + f.name + '…'))).then((r) => r.final).catch((e) => { say('ตัดพื้นหลังไม่ได้ ใช้รูปเดิมแทน'); return shrinkImage(file, 400); }); }) : shrinkImage(file, 400))
-      .then((d) => { say('กำลังอัปโหลดรูป ' + f.name + '…'); return call('boUploadImage', S.pin, S.bo.cats[i].name + ' - ' + f.name, d); })
-      .then((r) => { f.img = r.url; markDirty(); drawBoCats(); say((cut ? 'ตัดพื้นหลังแล้ว · ' : '') + 'ใส่รูป ' + f.name + ' แล้ว · กดบันทึกทั้งหมดเพื่อใช้'); }).catch((e) => { say(''); boFail(e); });
+    if (isMob()) { // มือถือ: ส่งรูปเดิมเข้าคิว → คอมที่เปิดอยู่ตัดพื้นหลังให้ แล้วเปลี่ยนรูปหมวดย่อยเอง (เหมือนรูปสินค้า)
+      const key = subQKey(c.old || c.name, f.name), nm0 = c.name + ' - ' + f.name;
+      say('กำลังส่งรูป ' + f.name + '…');
+      fileToData(file).then((src) => Promise.all([shrinkData(src, 1600, 'image/jpeg', 0.9), shrinkData(src, 360, 'image/jpeg', 0.8)])).then(([big, th]) => {
+        f.imgq = 'up'; f.imgqTh = th; drawBoCats();
+        bgRun('อัปโหลดรูปหมวดย่อย · ' + f.name, () => call('imgQueueAdd', S.pin, key, big).then((r) => {
+          S.imgTh[r.id] = th; delete f.imgqTh; f.imgq = r.id;
+          const c2 = (S.bo.cats || []).find((x) => (x.old || x.name) === (c.old || c.name)), f2 = c2 && (c2.subs || []).find((x) => x.name === f.name); if (f2 && f2 !== f) { f2.imgq = r.id; delete f2.imgqTh; }
+          D.imgq = (D.imgq || []).filter((x) => !(x.key === key && !x.done)).concat([{ id: r.id, key: key, name: nm0, st: 'รอตัด', t: Date.now(), done: 0, th: th }]);
+          drawBoCats(); say('ส่งรูป ' + f.name + ' แล้ว · รอคอมตัดพื้นหลัง แล้วเปลี่ยนรูปให้เอง'); bgShow();
+        }).catch((e) => { delete f.imgq; delete f.imgqTh; drawBoCats(); throw e; }), null, { kind: 'img', note: 'รูปหมวดย่อย' });
+      }).catch(boFail);
+      return;
+    }
+    say('กำลังตัดพื้นหลังรูป ' + f.name + '…');
+    let cutOk = true;
+    shrinkImage(file, 1200, 0.9).then((d) => imgStyleLoad().catch(() => {}).then(() => (window.POS_IMG_PROC || processImg)(d, (m) => say(m + ' · ' + f.name + '…'))).then((r) => r.final).catch(() => { cutOk = false; say('ตัดพื้นหลังไม่ได้ ใช้รูปเดิมแทน'); return shrinkImage(file, 400); }))
+      .then((d) => { say('กำลังอัปโหลดรูป ' + f.name + '…'); return call('boUploadImage', S.pin, c.name + ' - ' + f.name, d); })
+      .then((r) => { f.img = r.url; delete f.imgq; markDirty(); drawBoCats(); say((cutOk ? 'ตัดพื้นหลังแล้ว · ' : 'ตัดพื้นหลังไม่สำเร็จ ใช้รูปเดิม · ') + 'ใส่รูป ' + f.name + ' แล้ว · กดบันทึกเพื่อใช้'); }).catch((e) => { say(''); boFail(e); });
   },
   cmixt: (el) => { markDirty(); const c = S.bo.cats[Number(el.dataset.n)]; c.subs = c.subs || [];
     if (el.checked) { if (!c.subs.some((f) => f.type === 'สีผสม')) c.subs.push(SUB_MIX0(c.subs.some((f) => f.name === 'สีผสม') ? 'สีผสม ' + c.name : 'สีผสม')); toast('เปิดสีผสมให้หมวด ' + c.name + ' แล้ว · ไปตั้งยี่ห้อ/ราคาที่หัวข้อ สีผสม แล้วกดบันทึกทั้งหมด'); }
