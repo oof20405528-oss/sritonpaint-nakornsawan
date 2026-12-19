@@ -122,24 +122,42 @@ body.vwd main{padding-bottom:150px}
 @media (max-width:760px){.bhrow{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:9px 6px}.bhact>*{flex:1 1 auto}.bhact .bhvoid{margin-left:0}}
 
 /* ---- หมวดสินค้า ---- */
-.cg{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
-.cgl{padding:6px}
-.cgr{display:grid;grid-template-columns:34px 96px 26px minmax(0,1fr) 60px minmax(0,220px) 70px;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #f1f2f4;border-radius:10px}
-.cgr.cgh{font-size:12.5px;color:var(--mute);padding:6px 8px}
-.cgr.on{background:#f1f5ff;box-shadow:inset 3px 0 0 var(--ink)}.cgr.drag{opacity:.45}.cgr.over{box-shadow:inset 0 3px 0 var(--acc)}.cgr.over.aft{box-shadow:inset 0 -3px 0 var(--acc)}
-.cgmv{display:flex;align-items:center;gap:2px}.cggrip{cursor:grab;touch-action:none;user-select:none;color:#9aa3af;letter-spacing:-3px;padding:4px 6px 4px 0;font-weight:700}
-.cgn{min-width:0;display:flex;flex-direction:column}.cgn small{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cgadd{margin:8px;height:42px;border:1.5px dashed #cfd3da;border-radius:10px;background:none;font:inherit;color:var(--mute);cursor:pointer;width:calc(100% - 16px)}.cgadd:hover{border-color:var(--ink);color:var(--ink)}
-.cgsw{position:relative;display:inline-block;width:42px;height:24px;flex:none;cursor:pointer}.cgsw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
-.cgsw span{position:absolute;inset:0;border-radius:999px;background:#d1d5db;transition:.15s}.cgsw span::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px #0003}
-.cgsw input:checked+span{background:#16a34a}.cgsw input:checked+span::after{left:21px}.cgsw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-.cgp{padding:16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
-.cgph{display:flex;justify-content:space-between;align-items:center}
-.cgsec{font-weight:700;margin-top:6px}.cgsec small{font-weight:400}
-.cgsubs{display:flex;flex-direction:column;gap:6px}.cgsubs .subchip{display:flex;height:44px;border-radius:12px;padding:0 6px}.cgsubs .subchip b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cgsubs .subchip.over{box-shadow:0 -3px 0 var(--acc)}.cgsubs .subchip.over.aft{box-shadow:0 3px 0 var(--acc)}.cgsubs .subnew{width:100%;border-radius:12px}
-.cgud{display:flex}.cgud .qbtn{width:28px;height:28px;font-size:11px}.cgud .qbtn:disabled{opacity:.25}
-.cgt{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border:1px solid #eceef1;border-radius:12px}.cgt>div:first-child{display:flex;flex-direction:column}.cgt small{color:var(--mute);font-size:12.5px}
+.cgtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cgtop h2{margin:0;font-size:24px}.cgtop .mute{font-size:14px;margin-top:4px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.cg.nop{grid-template-columns:1fr}
+.cgl{padding:4px 8px 8px;border-radius:16px}
+.cgr{display:grid;grid-template-columns:16px 20px minmax(140px,1fr) minmax(0,2.3fr) 40px 44px 62px;gap:10px;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid #f0f1f3}
+.cgr:last-child{border-bottom:0}.cgr .r{text-align:right}
+.cgr.cgh{font-size:12.5px;color:var(--mute);padding:14px 10px 10px}
+.cgr.on{background:#eef4ff;border-radius:0}.cgr.drag{opacity:.45}.cgr.over{box-shadow:inset 0 3px 0 var(--acc)}.cgr.over.aft{box-shadow:inset 0 -3px 0 var(--acc)}
+.cggrip,.cgsubs .subgrip{cursor:grab;touch-action:none;user-select:none;color:#c3c7ce;letter-spacing:-2px;font-weight:700;font-size:14px}
+.cgn{min-width:0;display:flex;flex-direction:column}.cgn b{font-size:15px}.cgn small{color:#7c3aed;font-size:12.5px;line-height:1.5}
+.cgchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.cgchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 4px;border:1px solid #e5e7eb;border-radius:999px;font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden}
+.cgav{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none;object-fit:cover}
+.cgmore{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#f1f2f4;color:#4b5563;font-size:12.5px;align-self:center}
+.cgsw{position:relative;display:inline-block;width:38px;height:22px;flex:none;cursor:pointer}.cgsw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.cgsw span{position:absolute;inset:0;border-radius:999px;background:#e5e7eb;transition:.15s}.cgsw span::after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px #0003}
+.cgsw input:checked+span{background:#16a34a}.cgsw input:checked+span::after{left:18px}.cgsw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.cgp{padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;border-radius:16px;box-shadow:0 6px 24px #0000000d}
+.cgph{display:flex;justify-content:space-between;align-items:center}.cgph>b{font:600 18px Prompt}
+.cgx{border:0;background:none;font-size:20px;cursor:pointer;line-height:1;padding:2px 4px}
+.cglab{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.cglab .inp{color:var(--ink)}
+.cgsec{font-weight:700;font-size:15px;margin-top:2px}
+.cgt{display:flex;align-items:center;gap:10px;justify-content:space-between}.cgt>div:first-child{display:flex;flex-direction:column}.cgt b{font-weight:500}.cgt small{color:var(--mute);font-size:12px}
+.cgsubs{display:flex;flex-direction:column}
+.cgsubs .subchip.cgsrow{display:flex;align-items:center;gap:10px;height:auto;padding:10px 4px;border:0;border-bottom:1px solid #f0f1f3;border-radius:0;background:none;font-size:15px}
+.cgsrow b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cgsav{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:none;object-fit:cover;background:#f6f7f9}
+.cgib{cursor:pointer;font-size:15px;opacity:.7;padding:2px}.cgib:hover{opacity:1}
+.cgsrow .subx{border:0;background:none;color:#dc2626;font-size:15px;cursor:pointer;padding:2px 4px;width:auto;height:auto}
+.cgsubs .subchip.over{box-shadow:0 -3px 0 var(--acc)}.cgsubs .subchip.over.aft{box-shadow:0 3px 0 var(--acc)}
+.inp.cgnew{border-style:dashed;width:100%}
+.cghint{font-size:12.5px;color:var(--mute)}.cghr{border:0;border-top:1px solid #eceef1;margin:2px 0;width:100%}
+.cgad small{color:var(--mute);font-size:12px}.cgad b{font-weight:500}
+.cgadc{display:flex;flex-wrap:wrap;gap:8px}
+.cgac{height:30px;padding:0 12px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;font:inherit;font-size:13px;cursor:pointer}.cgac.add{border-style:dashed;color:var(--mute)}.cgac:hover{border-color:var(--ink)}
+.cgft .linkbtn{text-decoration:none}.cgsrow b{font-weight:500!important}
+.cgft{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 @media (max-width:1200px){.cg{grid-template-columns:1fr}.cgp{position:static;max-height:none}}
 .cmtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.cmtabs .chip{flex:none}.cmtabs .chip.off{opacity:.55;text-decoration:line-through}
 .cmhd{display:flex;flex-direction:column;gap:8px;padding:12px}.cmhd input[data-i="cname"]{font-weight:700;font-size:17px}.cmrow{display:flex;align-items:center;gap:8px}
@@ -5857,33 +5875,42 @@ const catPlain = (c) => (c.subs || []).map((f, j) => j).filter((j) => c.subs[j].
 const catTags = (c) => [(c.subs || []).some((f) => f.type === 'สีผสม') ? '<span class="xtag mix">สีผสม</span>' : '', (c.subs || []).some(isNum) ? '<span class="xtag num">สีขึ้นเบอร์</span>' : '', (c.subs || []).some(isOwn) ? '<span class="xtag mix">ผสมจากสินค้า</span>' : ''].concat((c.addons || []).map((g) => '<span class="xtag">' + esc(g) + '</span>')).join('');
 const swHtml = (on, attr, lab) => '<label class="cgsw"><input type="checkbox" ' + attr + (on ? ' checked' : '') + ' aria-label="' + esc(lab) + '"><span></span></label>';
 function catDelBar() { const ks = Object.keys(S.bo.cdel || {}).filter((k) => S.bo.cdel[k]); return ks.length ? '<div class="delbar"><span style="flex:1">เลือกไว้ <b>' + ks.length + '</b> หมวด</span><button class="btn2" data-a="cckclear">ยกเลิกที่เลือก</button><button class="btn" style="background:var(--bad)" data-a="cdelask">ลบหมวดที่เลือก (' + ks.length + ')</button></div>' : ''; }
+const CAV = [['#bbf7d0', '#22c55e'], ['#fbcfe8', '#e11d48'], ['#c7d2fe', '#6366f1'], ['#bae6fd', '#0ea5e9'], ['#fde68a', '#ca8a04'], ['#e9d5ff', '#9333ea'], ['#fed7aa', '#ea580c'], ['#99f6e4', '#0d9488']];
+const cavCol = (n) => { let h = 0; for (const ch of String(n)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return CAV[h % CAV.length]; };
+const cavHtml = (f, cls) => { const th = thumbOf(f.img), c = cavCol(f.name); return th ? '<img class="' + cls + '" alt="" src="' + esc(th) + '">' : '<span class="' + cls + '" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + esc((String(f.name).trim()[0] || '?')) + '</span>'; };
+function catInfo(c) {
+  const mx = (c.subs || []).find((f) => f.type === 'สีผสม'), nb = (c.subs || []).find(isNum), ow = (c.subs || []).find(isOwn);
+  return [mx ? 'สีผสม · ' + (mx.types || []).length + ' ประเภท · ' + (mx.sizes || []).length + ' ขนาด' : '', nb ? 'สีขึ้นเบอร์ · ' + (nb.sizes || []).length + ' ขนาด' : '', ow ? 'ผสมจากสินค้า' : ''].filter(Boolean).join(' / ');
+}
 function catDeskHtml(C) {
-  const e = S.bo.cedit != null && C[S.bo.cedit] ? S.bo.cedit : null, n = C.filter((c) => (S.bo.cdel || {})[c.old || c.name]).length;
-  return catDelBar() + '<div class="cg"><section class="card cgl"><div class="cgr cgh"><span>' + ckBtn(n && n === C.length, 'cckall', null, 'เลือกทุกหมวด', n > 0) + '</span><span></span><span>#</span><span>ชื่อหมวด</span><span>แสดง</span><span>ตั้งค่าเพิ่ม</span><span></span></div>' +
-    C.map((c, i) => { const pj = catPlain(c);
-      return '<div class="cgr' + (i === e ? ' on' : '') + '" data-cgi="' + i + '"><span>' + ckBtn((S.bo.cdel || {})[c.old || c.name], 'cck', c.old || c.name, 'เลือกหมวด ' + c.name) + '</span>' +
-        '<span class="cgmv"><span class="cggrip" title="ลากเพื่อเรียงลำดับ" aria-label="ลากเพื่อเรียงหมวด ' + esc(c.name) + '">⋮⋮</span><button class="qbtn" data-a="cup" data-n="' + i + '" aria-label="เลื่อนขึ้น">↑</button><button class="qbtn" data-a="cdown" data-n="' + i + '" aria-label="เลื่อนลง">↓</button></span>' +
-        '<span class="mono mute">' + (i + 1) + '</span><span class="cgn"><b>' + esc(c.name) + '</b><small>' + (pj.length ? pj.length + ' หมวดย่อย · ' + pj.slice(0, 4).map((j) => esc(c.subs[j].name)).join(', ') + (pj.length > 4 ? ' …' : '') : 'ไม่มีหมวดย่อย') + '</small></span>' +
-        '<span>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงหมวด ' + c.name + ' บนหน้าขาย') + '</span><span class="cextra">' + (catTags(c) || '<span class="mute">-</span>') + '</span>' +
-        '<span><button class="btn2 sm" data-a="catedit" data-n="' + i + '">แก้ไข</button></span></div>'; }).join('') +
-    '<button class="cgadd" data-a="cadd">+ เพิ่มหมวด</button></section>' +
-    '<section class="card cgp">' + (e == null ? '<div class="empty">กด <b>แก้ไข</b> ที่หมวด เพื่อแก้ชื่อ หมวดย่อย รูป และตั้งค่าเพิ่ม</div>' : catPanelHtml(C[e], e)) + '</section></div>';
+  const e = S.bo.cedit != null && C[S.bo.cedit] ? S.bo.cedit : null;
+  return '<div class="cg' + (e == null ? ' nop' : '') + '"><section class="card cgl"><div class="cgr cgh"><span></span><span>#</span><span>หมวด</span><span>หมวดย่อย</span><span class="r">สินค้า</span><span>หน้าขาย</span><span></span></div>' +
+    C.map((c, i) => { const pj = catPlain(c), inf = catInfo(c);
+      return '<div class="cgr' + (i === e ? ' on' : '') + '" data-cgi="' + i + '"><span class="cggrip" title="ลากเพื่อเรียงลำดับ" aria-label="ลากเพื่อเรียงหมวด ' + esc(c.name) + '">⋮⋮</span>' +
+        '<span class="mute">' + (i + 1) + '</span><span class="cgn"><b>' + esc(c.name) + '</b>' + (inf ? '<small>' + esc(inf) + '</small>' : '') + '</span>' +
+        '<span class="cgchips">' + (pj.length ? pj.slice(0, 3).map((j) => '<span class="cgchip">' + cavHtml(c.subs[j], 'cgav') + esc(c.subs[j].name) + '</span>').join('') + (pj.length > 3 ? '<span class="cgmore">+' + (pj.length - 3) + '</span>' : '') : '<span class="mute">—</span>') + '</span>' +
+        '<span class="r mute">' + (c.np != null ? c.np : '') + '</span><span>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงหมวด ' + c.name + ' บนหน้าขาย') + '</span>' +
+        '<span class="r"><button class="btn2 sm" data-a="catedit" data-n="' + i + '">แก้ไข</button></span></div>'; }).join('') +
+    '</section>' + (e == null ? '' : '<section class="card cgp">' + catPanelHtml(C[e], e) + '</section>') + '</div>';
 }
 function catPanelHtml(c, i) {
-  const pj = catPlain(c), has = (t) => t === 'mix' ? (c.subs || []).some((f) => f.type === 'สีผสม') : t === 'num' ? (c.subs || []).some(isNum) : (c.subs || []).some(isOwn), G = Object.keys(S.bo.addons || {});
+  const pj = catPlain(c), has = (t) => t === 'mix' ? (c.subs || []).some((f) => f.type === 'สีผสม') : t === 'num' ? (c.subs || []).some(isNum) : (c.subs || []).some(isOwn), G = Object.keys(S.bo.addons || {}), ad = c.addons || [];
   const tg = (t, lab, sub) => '<div class="cgt"><div><b>' + lab + '</b><small>' + sub + '</small></div>' + swHtml(has(t), 'data-c="cxt" data-n="' + i + '" data-t="' + t + '"', lab) + '</div>';
-  return '<div class="cgph"><span class="mute">แก้ไขหมวด</span><button class="qbtn" data-a="catedit" data-n="-1" aria-label="ปิด">✕</button></div>' +
-    '<label class="lab">ชื่อหมวด<input class="inp" data-i="cname" data-n="' + i + '" value="' + esc(c.name) + '"></label>' +
-    '<div class="cgt"><div><b>แสดงบนหน้าขาย</b></div>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงบนหน้าขาย') + '</div>' +
-    '<div class="cgsec">หมวดย่อย <small class="mute">ลาก ⠿ หรือกด ▲▼ เพื่อเรียง · 📷 ใส่รูป (ตัดพื้นหลังให้)</small></div><div class="cgsubs">' +
-    pj.map((j, k) => { const f = c.subs[j], th = thumbOf(f.img); return '<span class="subchip" data-sci="' + i + '" data-scj="' + j + '"><span class="subgrip" aria-label="ลากเพื่อเรียงลำดับ ' + esc(f.name) + '">⠿</span>' +
-      '<label class="subimg" title="ใส่ / เปลี่ยนรูป">' + (th ? '<img alt="" src="' + esc(th) + '">' : '<span aria-hidden="true">📷</span>') + '<input type="file" accept="image/*" data-c="subimg" data-n="' + i + '" data-j="' + j + '" hidden aria-label="รูปของหมวดย่อย ' + esc(f.name) + '"></label>' +
-      '<b>' + esc(f.name) + '</b><span class="cgud"><button class="qbtn" data-a="sfmv" data-n="' + i + '" data-j="' + j + '" data-d="-1" aria-label="เลื่อนขึ้น"' + (k ? '' : ' disabled') + '>▲</button><button class="qbtn" data-a="sfmv" data-n="' + i + '" data-j="' + j + '" data-d="1" aria-label="เลื่อนลง"' + (k < pj.length - 1 ? '' : ' disabled') + '>▼</button></span>' +
-      '<button class="subx" data-a="sfdel" data-n="' + i + '" data-j="' + j + '" aria-label="ลบหมวดย่อย ' + esc(f.name) + '">×</button></span>'; }).join('') +
-    '<input class="inp subnew" data-k="subnew" data-n="' + i + '" placeholder="+ พิมพ์ชื่อหมวดย่อย แล้วกด Enter" aria-label="เพิ่มหมวดย่อยของ ' + esc(c.name) + '" autocomplete="off"><span id="subst' + i + '" class="mute" style="font-size:12px"></span></div>' +
-    '<div class="cgsec">ตั้งค่าเพิ่ม</div>' + tg('mix', 'สีผสม', 'เลือกยี่ห้อ → รหัสสี → ประเภท → ขนาด') + tg('num', 'สีขึ้นเบอร์', 'ราคาตามดาว × ลิตร') + tg('own', 'ผสมจากสินค้าในร้าน', 'เอาสินค้าในร้านมาผสม เบิกให้เอง') +
-    '<div class="cgt" style="flex-wrap:wrap"><div><b>ส่วนขยาย</b><small>ให้ติ๊กเพิ่มตอนขาย เช่น ภาชนะ</small></div><div class="xopt" style="width:100%">' + (G.length ? G.map((g) => '<button class="' + ((c.addons || []).includes(g) ? 'on' : '') + '" data-a="cad1" data-n="' + i + '" data-g="' + esc(g) + '">' + ((c.addons || []).includes(g) ? '✓ ' : '') + esc(g) + '</button>').join('') : '<span class="mute">ยังไม่มี · สร้างที่ <button class="linkbtn" data-a="ctabs" data-n="ส่วนขยาย">ส่วนขยาย</button></span>') + '</div></div>' +
-    ((c.subs || []).some((f) => f.type === 'สีผสม') ? '<button class="linkbtn" data-a="ctabs" data-n="สีผสม">ตั้งราคาสีผสม ›</button>' : '') + ((c.subs || []).some(isNum) ? '<button class="linkbtn" data-a="ctabs" data-n="สีขึ้นเบอร์">ตั้งราคาดาว ›</button>' : '');
+  const rest = G.filter((g) => !ad.includes(g));
+  return '<div class="cgph"><b>แก้ไขหมวด · <span id="cgpt">' + esc(c.name) + '</span></b><button class="cgx" data-a="catedit" data-n="-1" aria-label="ปิด">✕</button></div>' +
+    '<label class="cglab">ชื่อหมวด<input class="inp" data-i="cname" data-n="' + i + '" value="' + esc(c.name) + '"></label>' +
+    '<div class="cgt"><span>แสดงบนหน้าขาย</span>' + swHtml(c.show, 'data-c="cshow" data-n="' + i + '"', 'แสดงบนหน้าขาย') + '</div>' +
+    '<div class="cgsec">หมวดย่อย</div><div class="cgsubs">' +
+    pj.map((j) => { const f = c.subs[j]; return '<div class="subchip cgsrow" data-sci="' + i + '" data-scj="' + j + '"><span class="subgrip" aria-label="ลากเพื่อเรียงลำดับ ' + esc(f.name) + '">⋮⋮</span>' + cavHtml(f, 'cgsav') +
+      '<b>' + esc(f.name) + '</b><label class="cgib" title="ใส่ / เปลี่ยนรูป (ตัดพื้นหลังให้)">🖼<input type="file" accept="image/*" data-c="subimg" data-n="' + i + '" data-j="' + j + '" hidden aria-label="รูปของหมวดย่อย ' + esc(f.name) + '"></label>' +
+      '<button class="subx" data-a="sfdel" data-n="' + i + '" data-j="' + j + '" aria-label="ลบหมวดย่อย ' + esc(f.name) + '">✕</button></div>'; }).join('') + '</div>' +
+    '<input class="inp cgnew" data-k="subnew" data-n="' + i + '" placeholder="+ พิมพ์ชื่อหมวดย่อย แล้วกด Enter" aria-label="เพิ่มหมวดย่อยของ ' + esc(c.name) + '" autocomplete="off">' +
+    '<div class="cghint">ลาก ⋮⋮ ขึ้น-ลง เพื่อเรียงปุ่มหมวดย่อยบนหน้าขาย <span id="subst' + i + '"></span></div><hr class="cghr">' +
+    '<div class="cgsec">ตั้งค่าเพิ่ม</div>' + tg('mix', 'สีผสม', 'หน้าขายเป็นหน้าผสมสี (ยี่ห้อ → รหัสสี → ประเภท → ขนาด)') + tg('num', 'สีขึ้นเบอร์', 'คิดราคาตามดาว × ลิตร') + tg('own', 'ผสมจากสินค้าในร้าน', 'เอาสินค้าที่ขายอยู่มาผสม ระบบเบิกให้เอง') +
+    '<div class="cgad"><b>ส่วนขยาย</b> <small>ของที่ติ๊กเพิ่มตอนขาย</small></div><div class="cgadc">' + ad.map((g) => '<button class="cgac" data-a="cad1" data-n="' + i + '" data-g="' + esc(g) + '" title="กดเพื่อเอาออก" aria-label="เอา ' + esc(g) + ' ออก">' + esc(g) + '</button>').join('') +
+      (S.bo.cadpick ? rest.map((g) => '<button class="cgac add" data-a="cad1" data-n="' + i + '" data-g="' + esc(g) + '">+ ' + esc(g) + '</button>').join('') + (rest.length ? '' : '<span class="mute" style="font-size:13px">' + (G.length ? 'เลือกครบแล้ว' : 'ยังไม่มีกลุ่ม · สร้างที่ <button class="linkbtn" data-a="ctabs" data-n="ส่วนขยาย">ส่วนขยาย</button>') + '</span>') : '<button class="cgac add" data-a="cadpick">+ เลือก</button>') + '</div>' +
+    ((c.subs || []).some((f) => f.type === 'สีผสม') ? '<button class="linkbtn" style="align-self:flex-start" data-a="ctabs" data-n="สีผสม">ตั้งราคาสีผสม ›</button>' : '') + ((c.subs || []).some(isNum) ? '<button class="linkbtn" style="align-self:flex-start" data-a="ctabs" data-n="สีขึ้นเบอร์">ตั้งราคาดาว ›</button>' : '') +
+    '<div class="cgft"><button class="linkbtn" style="color:var(--bad)" data-a="cdel1" data-n="' + i + '">ลบหมวด</button><button class="btn" data-a="catedit" data-n="-1">เสร็จ</button></div>';
 }
 function catMobHtml(C) {
   const i = Math.min(S.bo.cmi || 0, C.length - 1), c = C[i];
@@ -5916,9 +5943,11 @@ function drawBoCats() {
   const C = S.bo.cats, tab = S.bo.ctabs || 'หมวดหลัก';
   document.querySelectorAll('.bonav .bosub').forEach((b) => b.classList.toggle('on', b.dataset.n === tab));
   const isMx = (f) => f.type === 'สีผสม';
-  let h = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">หมวดสินค้า <span class="mute" style="font-size:18px;font-weight:500">› ' + esc(tab) + '</span></h2>' +
-    (tab === 'หมวดหลัก' ? '<button class="btn2" data-a="cadd">+ เพิ่มหมวด</button>' : '') + '<button class="btn" data-a="csave">' + (tab === 'ส่วนขยาย' ? 'บันทึกการเลือกของหมวด' : 'บันทึกทั้งหมด') + '</button></div>' +
-    '<div class="chips ctabs">' + CTABS.map((x) => '<button class="chip' + (x === tab ? ' on' : '') + '" data-a="ctabs" data-n="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' +
+  const deskMain = tab === 'หมวดหลัก' && !isMob(), nSub = C.reduce((a, c) => a + catPlain(c).length, 0);
+  let h = (deskMain ? '<div class="cgtop"><h2>หมวดสินค้า</h2><span class="mute">' + C.length + ' หมวด · ' + nSub + ' หมวดย่อย</span><span style="flex:1"></span><button class="btn2" data-a="cadd">+ เพิ่มหมวด</button><button class="btn" data-a="csave">บันทึก</button></div>' :
+'<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="flex:1">หมวดสินค้า <span class="mute" style="font-size:18px;font-weight:500">› ' + esc(tab) + '</span></h2>' +
+    (tab === 'หมวดหลัก' ? '<button class="btn2" data-a="cadd">+ เพิ่มหมวด</button>' : '') + '<button class="btn" data-a="csave">' + (tab === 'ส่วนขยาย' ? 'บันทึกการเลือกของหมวด' : 'บันทึกทั้งหมด') + '</button></div>') +
+    (deskMain ? '' : '<div class="chips ctabs">' + CTABS.map((x) => '<button class="chip' + (x === tab ? ' on' : '') + '" data-a="ctabs" data-n="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>') +
     '<div id="catdirty" class="warnbox"' + (S.bo.catDirty ? '' : ' hidden') + '>มีการแก้ไขหมวดที่ยังไม่ได้บันทึก กด <b>บันทึกทั้งหมด</b> ก่อน (ใช้ได้กับทุกหัวข้อในหมวดสินค้า)</div>';
   if (tab === 'หมวดหลัก') {
     h += isMob() ? catMobHtml(C) : catDeskHtml(C);
@@ -6884,7 +6913,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-19d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19e'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8861,8 +8890,9 @@ const ACT = {
   stimpgo: (d, el) => { const L = S.bo.stimp; if (!L || !L.length) return; el.disabled = true; el.textContent = 'กำลังปรับสต็อก…'; call('boImportStock', S.pin, L.map((c) => ({ key: c.key, qty: c.qty })), staff()).then((r) => { closeModal(); toast('ปรับสต็อกจากไฟล์ ' + r.count + ' รายการแล้ว'); S.bo.stimp = null; S.bo.stText = ''; loadInit(true); if (S.bo.stab) boStock(); }).catch((e) => { el.disabled = false; el.textContent = 'ปรับสต็อก'; boFail(e); }); },
   pimgdel: () => { S.bo.pf.img = ''; drawBoProducts(); },
   impgo: (d, el) => { if (!S.bo.imp) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…'; call('boImportLoyverse', S.pin, S.bo.imp.items).then((r) => { closeModal(); toast('นำเข้าแล้ว · เพิ่มใหม่ ' + r.added + ' · อัปเดต ' + r.updated + (r.newCats.length ? ' · หมวดใหม่ ' + r.newCats.length : '')); S.bo.pf = null; S.bo.pk = undefined; loadInit(true); boProducts(); }).catch((e) => { el.disabled = false; el.textContent = 'นำเข้า'; boFail(e); }); },
-  catedit: (d) => { const n = Number(d.n); S.bo.cedit = n < 0 || S.bo.cedit === n ? null : n; drawBoCats(); },
+  catedit: (d) => { S.bo.cadpick = false; const n = Number(d.n); S.bo.cedit = n < 0 || S.bo.cedit === n ? null : n; drawBoCats(); },
   cmi: (d) => { S.bo.cmi = Number(d.n); drawBoCats(); },
+  cadpick: () => { S.bo.cadpick = true; drawBoCats(); },
   sfmv: (d, el) => { const i = Number(d.n), j = Number(el.dataset.j), c = S.bo.cats[i], pj = catPlain(c), k = pj.indexOf(j), t = pj[k + Number(el.dataset.d)]; if (t == null) return; const x = c.subs[j]; c.subs[j] = c.subs[t]; c.subs[t] = x; markDirty(); drawBoCats(); },
   sfmenu: (d, el) => sfMenu(Number(d.n), Number(el.dataset.j)),
   sfimgdel: (d, el) => { const f = S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]; f.img = ''; markDirty(); closeModal(); drawBoCats(); },
@@ -9380,7 +9410,7 @@ const INP = {
   stfp: (v, el) => { S.bo.stf.list[Number(el.dataset.n)].pin = v.replace(/\D/g, ''); S.bo.stfDirty = true; },
   advgoal: (v) => { S.bo.advGoal = v; },
   advq: (v, el) => { S.bo.advEdit[el.dataset.n] = v; const r = S.bo.adv.order.find((x) => x.key === el.dataset.n), c = $('#advc_' + el.dataset.n.replace(/[^\w-]/g, '_')); if (r && c) c.textContent = r.cost ? fm(nm(v) * r.cost) : '-'; },
-  cname: (v, el) => { markDirty(); const i = Number(el.dataset.n); S.bo.cats[i].name = v; const t = document.querySelector('.cgr[data-cgi="' + i + '"] .cgn b'); if (t) t.textContent = v; const m = document.querySelectorAll('.cmtabs [data-a="cmi"]')[i]; if (m) m.textContent = v; },
+  cname: (v, el) => { markDirty(); const i = Number(el.dataset.n); S.bo.cats[i].name = v; const t = document.querySelector('.cgr[data-cgi="' + i + '"] .cgn b'); if (t) t.textContent = v; const pt = $('#cgpt'); if (pt) pt.textContent = v; const m = document.querySelectorAll('.cmtabs [data-a="cmi"]')[i]; if (m) m.textContent = v; },
   rc: (v, el) => { S.bo.rc[el.dataset.n] = v; },
   wdlq: (v) => { S.bo.wdl.q = v; clearTimeout(S.bo.wdlT); S.bo.wdlT = setTimeout(() => { drawBoStock(); const i = $('[data-i="wdlq"]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 300); },
   wdq: (v) => { const W = wdS(); W.q = v; drawWdCats(); drawWdGrid(); },
