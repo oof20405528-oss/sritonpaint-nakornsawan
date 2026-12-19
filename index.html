@@ -211,6 +211,24 @@ body.vwd main{padding-bottom:150px}
 
 .cgq{position:relative;overflow:visible!important;background:#f6f7f9!important;padding:0}.cgq img{width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.75}.cgq i{position:absolute;right:-5px;bottom:-5px;font-style:normal;font-size:10px;background:#fff;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;box-shadow:0 1px 3px #0003;color:#b45309}
 .cmwait{position:absolute;left:6px;top:6px;background:#fff7ed;color:#b45309;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;box-shadow:0 1px 3px #0002}.cmwait.bad{background:#fef2f2;color:#b91c1c}
+
+/* ---- ย้ายหมวด ---- */
+#bmv{display:flex;flex-direction:column;gap:10px}
+.bmvh{display:flex;align-items:center;justify-content:space-between}.bmvh b{font:700 21px Prompt}
+.bmvi{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;padding-bottom:12px;border-bottom:1px solid #eceef1}
+.bmvn{background:#f1f2f4;border-radius:7px;padding:2px 9px;font-weight:600;font-size:12.5px}
+.bmvl{font-weight:700;margin-top:4px}.bmvl .mute{font-weight:400;font-size:13px}
+.bmvcs{display:flex;flex-wrap:wrap;gap:7px}
+.bmvc{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.bmvc i{width:8px;height:8px;border-radius:50%}.bmvc small{opacity:.6;font-size:12px}.bmvc:hover{border-color:#9ca3af}
+.bmvc.on{background:#111318;border-color:#111318;color:#fff}.bmvc.new{border-style:dashed;color:var(--mute)}
+.bmvnm{height:36px;width:220px}
+.bmvsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f6f7f9;border-radius:12px;padding:12px 14px;margin-top:4px}
+.bmvp{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.bmvnote{margin-left:auto;font-size:13px}
+.bmvb{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}.bmvb .btn:disabled{opacity:.4}
+#modal .box:has(#bmv){width:min(740px,calc(100vw - 32px));max-width:none}
+@media (max-width:760px){#modal.sheet .box:has(#bmv){width:100%}.bmvb .btn{flex:1;height:50px;font-size:16px}.bmvc{height:34px;font-size:13.5px;padding:0 11px}.bmvnm{width:100%}}
 </style>
 <style>
 :root{--ink:#15171c;--mute:#5d636e;--line:#e2e4e8;--soft:#f3f4f6;--acc:#c2361a;--accs:#fff1ec;--ok:#1d6b3f;--oks:#e9f6ee;--warn:#8a4600;--warns:#fff4e5;--bad:#b3261e;--bads:#fbe9e7}
@@ -1614,7 +1632,7 @@ const MIXTYPES = ['สีพื้น', 'เมทัลลิก', 'มุก',
 
 /* ฟังก์ชันที่แค่อ่าน: เก็บผลไว้ใช้ซ้ำจนกว่าข้อมูลจะเปลี่ยน (หลังบ้านเปิดหน้าไวขึ้น) */
 /** คำสั่งที่เขียนข้อมูล (หลังเรียกต้องล้างแคชและเช็กเวอร์ชันใหม่) · ที่เหลือเป็นคำสั่งอ่านอย่างเดียว */
-const WRITES = {}; ['custAdd', 'returnBill', 'boBulkGroup', 'boFillCodes', 'boSaveRecipe', 'boDeleteRecipe', 'boImportRecipes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
+const WRITES = {}; ['custAdd', 'returnBill', 'boBulkGroup', 'boBulkMove', 'boFillCodes', 'boSaveRecipe', 'boDeleteRecipe', 'boImportRecipes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
 const READS = { boRecipes: 1, boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
 const CACHE = {};
 let BC = null; try { BC = new BroadcastChannel(LSP + 'data'); BC.onmessage = () => checkVer(true); } catch (e) { BC = null; }
@@ -5122,6 +5140,28 @@ function ptPagerHtml(n, pg, pages, psz, k) {
     '<span class="mute">แสดง ' + from + '–' + to + ' จาก ' + n + ' รายการ</span>' +
     '<span class="ptpg"><button class="btn2" data-a="' + gg + '" data-n="-1"' + (pg <= 1 ? ' disabled' : '') + '>‹ ก่อนหน้า</button><span>หน้า ' + pg + ' / ' + pages + '</span><button class="btn2" data-a="' + gg + '" data-n="1"' + (pg >= pages ? ' disabled' : '') + '>ถัดไป ›</button></span></div>';
 }
+
+/** ป๊อปอัพย้ายหมวดสินค้าที่ติ๊ก (คอม = กลางจอ · มือถือ = เด้งจากล่าง) */
+function bmvDraw() {
+  const B = S.bo, M = B.bmv, el = $('#bmv'); if (!M || !el) return;
+  const ps = M.keys.map((k) => B.prods.find((p) => p.key === k)).filter(Boolean), mob = isMob();
+  const from = {}; ps.forEach((p) => { from[p.cat] = (from[p.cat] || 0) + 1; });
+  const cnt = {}; (B.prods || []).forEach((p) => { cnt[p.cat] = (cnt[p.cat] || 0) + 1; });
+  const col = (c) => GC[((D.cats || []).find((x) => x.name === c) || {}).group] || GC['อุปกรณ์'];
+  let cats = (D.cats || []).map((c) => c.name); const lim = mob && !M.all ? 8 : 999, more = cats.length > lim;
+  if (more) { cats = cats.slice(0, lim); if (M.cat && !cats.includes(M.cat)) cats.push(M.cat); }
+  const subs = M.cat ? ((B.subForms || {})[M.cat] || []).filter((x) => x.type === 'ธรรมดา').map((x) => x.name) : [];
+  const pill = (c) => '<span class="bmvp" style="--c:' + col(c) + '">' + esc(c) + '</span>';
+  el.innerHTML = '<div class="bmvh"><b>ย้ายหมวด ' + ps.length + ' รายการ</b><button class="qbtn" data-a="close" aria-label="ปิด">✕</button></div>' +
+    '<div class="bmvi">' + (mob ? '<span class="mute">' + esc(ps.slice(0, 3).map((p) => p.name).join(', ')) + (ps.length > 3 ? ' +' + (ps.length - 3) : '') + '</span>' : ps.slice(0, 6).map((p) => '<span class="bmvn">' + esc(p.name) + '</span>').join('') + (ps.length > 6 ? '<span class="bmvn">+' + (ps.length - 6) + '</span>' : '')) +
+    '<span class="mute">· ตอนนี้อยู่หมวด ' + Object.keys(from).map((c) => '<b>' + esc(c) + '</b> ' + from[c]).join(' · ') + '</span></div>' +
+    '<div class="bmvl">1. ย้ายไปหมวด</div><div class="bmvcs">' + cats.map((c) => '<button class="bmvc' + (c === M.cat ? ' on' : '') + '" data-a="bmvcat" data-n="' + esc(c) + '"><i style="background:' + col(c) + '"></i>' + esc(c) + (mob ? '' : '<small>' + (cnt[c] || 0) + '</small>') + '</button>').join('') + (more ? '<button class="bmvc" data-a="bmvall">อื่นๆ ▾</button>' : '') + '</div>' +
+    '<div class="bmvl">2. หมวดย่อย ' + (M.cat ? '<span class="mute">ของหมวด ' + esc(M.cat) + '</span>' : '<span class="mute">เลือกหมวดก่อน</span>') + '</div>' +
+    (M.cat ? '<div class="bmvcs"><button class="bmvc' + (!M.g && !M.nw ? ' on' : '') + '" data-a="bmvsub" data-n="">ไม่ใส่หมวดย่อย</button>' + subs.map((g) => '<button class="bmvc' + (g === M.g && !M.nw ? ' on' : '') + '" data-a="bmvsub" data-n="' + esc(g) + '">' + esc(g) + '</button>').join('') +
+      (M.nw ? '<input class="inp bmvnm" id="bmvnm" placeholder="ชื่อหมวดย่อยใหม่" aria-label="ชื่อหมวดย่อยใหม่" autocomplete="off">' : '<button class="bmvc new" data-a="bmvnew">+ ' + (mob ? 'ใหม่' : 'หมวดย่อยใหม่') + '</button>') + '</div>' : '') +
+    (M.cat ? '<div class="bmvsum">' + Object.keys(from).map(pill).join(' ') + ' <b>→</b> ' + pill(M.cat) + ((M.g && !M.nw) ? ' <span class="mute">›</span> <b>' + esc(M.g) + '</b>' : M.nw ? ' <span class="mute">›</span> <b>(หมวดย่อยใหม่)</b>' : '') + (mob ? '' : '<span class="mute bmvnote">ราคา สต็อก ทุน ไม่เปลี่ยน</span>') + '</div>' : '') +
+    '<div class="bmvb">' + (mob ? '' : '<button class="btn2" data-a="close">ยกเลิก</button>') + '<button class="btn" data-a="bmvgo"' + (M.cat ? '' : ' disabled') + '>ย้าย ' + ps.length + ' รายการ</button></div>';
+}
 function drawBoProducts() {
   if (S.view === 'bo' && S.bo.page !== 'สินค้าและราคา') return; // คิวบันทึกเสร็จทีหลังตอนอยู่หน้าอื่น: ไม่วาดทับหน้าที่เปิดอยู่
   const B = S.bo, q = (B.pq || '').trim().toLowerCase(), fc = B.pcat || 'ทุกหมวด', fs = B.pst || 'ทั้งหมด', mob = isMob();
@@ -5170,7 +5210,7 @@ function drawBoProducts() {
   const subChips = psubs.length ? '<div class="pvsubs"><span class="mute">หมวดย่อย</span>' + [['', 'ทั้งหมด']].concat(psubs.map((g) => [g, g])).concat(noGrp ? [['-', 'ไม่อยู่ในหมวดย่อย']] : []).map((x) => '<button class="chip' + (x[0] === fg ? ' on' : '') + '" data-a="pvsub" data-n="' + esc(x[0]) + '">' + esc(x[1]) + (x[0] && x[0] !== '-' ? ' <small>' + B.prods.filter((p) => p.cat === fc && p.group === x[0]).length + '</small>' : '') + '</button>').join('') + '</div>' : '';
   const nSel = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]).length;
   const bulk = sel ? '<div class="pvbulk" role="toolbar" aria-label="จัดการสินค้าที่เลือก"><div class="pvbh"><b>' + (nSel ? 'เลือกแล้ว ' + nSel + ' รายการ' : 'แตะสินค้าเพื่อเลือก') + '</b><button class="linkbtn" data-a="pvselall">' + (list.length && list.every((p) => (B.pdel || {})[p.key]) ? 'ไม่เลือกทั้งหมด' : 'เลือกทั้งหมด (' + list.length + ')') + '</button><button class="pvbx" data-a="pckclear" aria-label="เลิกเลือก">✕</button></div><div class="pvbb">' +
-    [['bgrpopen', '📁 ใส่หมวดย่อย', ' hi'], ['unitopen', 'ตั้งหน่วย', ''], ['bfopen" data-n="แยกส่วน', 'แยกส่วน', ''], ['boopen', 'ขายแบบ / อายุ', ''], ['pdelask', 'ลบ', ' del']].map((x) => '<button class="pvbt' + x[2] + '" data-a="' + x[0] + '"' + (nSel ? '' : ' disabled') + '>' + x[1] + '</button>').join('') + '</div></div>' : '';
+    [['bmvopen', '📁 ย้ายหมวด / หมวดย่อย', ' hi'], ['unitopen', 'ตั้งหน่วย', ''], ['bfopen" data-n="แยกส่วน', 'แยกส่วน', ''], ['boopen', 'ขายแบบ / อายุ', ''], ['pdelask', 'ลบ', ' del']].map((x) => '<button class="pvbt' + x[2] + '" data-a="' + x[0] + '"' + (nSel ? '' : ' disabled') + '>' + x[1] + '</button>').join('') + '</div></div>' : '';
   const codeBar = noCode ? '<div class="pvnote">มีสินค้า <b>' + noCode + '</b> รายการที่ยังไม่มีรหัส <button class="linkbtn" data-a="fillcodes">ใส่รหัสให้เลย</button></div>' : '';
   const empty = '<div class="empty">ไม่พบสินค้า</div>';
   BM(mob ?
@@ -7023,7 +7063,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-19g'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19h'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8955,6 +8995,24 @@ const ACT = {
   fillcodes: () => { const n = S.bo.prods.filter((p) => !String(p.code || '').trim()).length; if (!n) { toast('สินค้าทุกตัวมีรหัสแล้ว'); return; }
     openModal('<h2>ใส่รหัสให้สินค้า ' + n + ' รายการ?</h2><div>ระบบจะใส่เลขต่อจากรหัสที่มากที่สุดในร้านให้ทีละตัว เช่น ' + esc(nextCode()) + ', ' + esc(nextCode([nextCode()])) + ' … · ราคา สต็อก รูป และหมวดย่อยยังอยู่ครบ</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="fillcodesgo">ใส่รหัสให้ ' + n + ' รายการ</button></div>'); },
   fillcodesgo: (d, el) => { closeModal(); bgRun('ใส่รหัสสินค้า', () => call('boFillCodes', S.pin).then((r) => { toast('ใส่รหัสให้ ' + r.count + ' สินค้าแล้ว'); const m = r.map || {}; if (S.bo.pk && m[S.bo.pk]) S.bo.pk = m[S.bo.pk]; boProducts(); loadInit(true); }), el); },
+  bmvopen: () => { const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]), ps = ks.map((k) => B.prods.find((p) => p.key === k)).filter(Boolean);
+    if (!ps.length) { toast('เลือกสินค้าก่อน', true); return; }
+    const cs = [...new Set(ps.map((p) => p.cat))], gs = [...new Set(ps.map((p) => p.group || ''))];
+    B.bmv = { keys: ps.map((p) => p.key), cat: cs.length === 1 ? cs[0] : '', g: cs.length === 1 && gs.length === 1 ? gs[0] : '', nw: false, all: false };
+    openModal('<div id="bmv"></div>'); if (isMob()) $('#modal').classList.add('sheet'); bmvDraw(); },
+  bmvcat: (d) => { const M = S.bo.bmv; if (!M) return; if (M.cat !== d.n) { M.cat = d.n; M.g = ''; M.nw = false; } bmvDraw(); },
+  bmvsub: (d) => { const M = S.bo.bmv; if (!M) return; M.g = d.n; M.nw = false; bmvDraw(); },
+  bmvnew: () => { const M = S.bo.bmv; if (!M) return; M.nw = true; M.g = ''; bmvDraw(); const x = $('#bmvnm'); if (x) x.focus(); },
+  bmvall: () => { const M = S.bo.bmv; if (M) { M.all = true; bmvDraw(); } },
+  bmvgo: () => { const B = S.bo, M = B.bmv; if (!M || !M.cat) { toast('เลือกหมวดปลายทางก่อน', true); return; }
+    const nw = M.nw ? (($('#bmvnm') || {}).value || '').trim() : '', g = M.nw ? nw : M.g, ks = M.keys.slice(), cat = M.cat;
+    if (M.nw && !nw) { toast('พิมพ์ชื่อหมวดย่อยใหม่ก่อน', true); return; }
+    if (M.nw && ((B.subForms || {})[cat] || []).some((x) => x.name === nw && x.type !== 'ธรรมดา')) { toast('ชื่อ "' + nw + '" ซ้ำกับที่ตั้งไว้แล้วในหมวด ' + cat, true); return; }
+    closeModal(); B.bmv = null;
+    ks.forEach((k) => { const p = B.prods.find((x) => x.key === k); if (p) { p.cat = cat; p.group = g; } });
+    if (g && M.nw) { B.subForms = B.subForms || {}; const L = B.subForms[cat] = B.subForms[cat] || []; if (!L.some((x) => x.name === g)) L.push({ name: g, type: 'ธรรมดา' }); }
+    B.pdel = {}; B.pmsel = false; drawBoProducts();
+    bgRun('ย้าย ' + ks.length + ' สินค้าไป ' + cat + (g ? ' › ' + g : ''), () => call('boBulkMove', S.pin, ks, cat, g, !!M.nw).then((r) => { toast('ย้าย ' + r.count + ' สินค้าไปหมวด ' + cat + (g ? ' › ' + g : '') + ' แล้ว'); boProducts(); loadInit(true); }).catch((e) => { boProducts(); throw e; })); },
   bgrpopen: () => { const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]), ps = ks.map((k) => B.prods.find((p) => p.key === k)).filter(Boolean);
     if (!ps.length) { toast('เลือกสินค้าก่อน', true); return; }
     const cats = ps.map((p) => p.cat).filter((c, i, a) => a.indexOf(c) === i);
