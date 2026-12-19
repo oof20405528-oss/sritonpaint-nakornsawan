@@ -1233,7 +1233,27 @@ body.sheet #brnote,body.mcatopen #brnote{display:none}
 .pv0{background:var(--soft);display:flex;align-items:center;justify-content:center}
 .pvn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pvn>b{font-weight:600;font-size:15.5px;line-height:1.3}
 .pvm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute)}
-.pvsd{color:var(--ink);font-size:12px}.pvc{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pvsd{color:var(--ink);font-size:12px}
+.rctg{display:inline-flex;gap:4px;align-items:center}
+#modal .box.rcmbox{width:min(1120px,96vw);max-height:92vh;overflow:auto}
+.rcmh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rcmh h2{margin:0}
+.rcmg{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;min-height:360px}
+.rcml{display:flex;flex-direction:column;gap:8px;min-width:0}.rcmll{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:60vh}
+.rcmi{display:flex;gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid #f0f1f3;background:#fff;padding:10px 12px;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;color:var(--ink)}
+.rcmi:hover{background:var(--soft)}.rcmi.on{background:#fff7ed;box-shadow:inset 3px 0 #ea580c}.rcmi small{margin-left:auto;color:var(--mute);font-size:12.5px;white-space:nowrap}.rcmi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcme{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcmf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.rcmf .lab{min-width:120px}
+.rcms{font-size:14px}.rcms .mute{font-size:12.5px}
+.rcmr{display:grid;grid-template-columns:minmax(0,1fr) 100px 110px 32px;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #f2f3f5}
+.rcmc{grid-column:1 / -1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.rcmc:empty{display:none}
+.rcmft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rcmsum{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;background:var(--soft);border-radius:10px;padding:9px 12px}
+.rcmmiss{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto}.rcmr2{display:grid;grid-template-columns:140px 70px minmax(0,1fr);gap:8px;align-items:center}
+@media (max-width:760px){.rcmg{grid-template-columns:1fr}.rcmll{max-height:30vh}.rcmr{grid-template-columns:minmax(0,1fr) 80px 90px 30px}.rcmr2{grid-template-columns:1fr 60px}.rcmr2 input{grid-column:1 / -1}}
+.rcres button{display:flex;gap:10px;align-items:center;width:100%}
+.rccut{border:1px solid #fed7aa;background:#fffbf5;border-radius:12px;overflow:hidden}.rccut.bad{border-color:#fecaca;background:#fef2f2}
+.rcch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #fde3c7;font-size:13px}.rcch b{font-size:14.5px}
+.rccut table{width:100%;border-collapse:collapse}.rccut th{font-size:12px;color:var(--mute);text-align:left;padding:6px 12px;font-weight:600}.rccut td{padding:7px 12px;border-top:1px solid #f6e8d8;font-size:14px}.rccut .r{text-align:right}.rccut .rct td{background:#fff3e6}.pvc{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
 .pvp{display:flex;gap:6px;flex:none}
 .pvb{display:flex;flex-direction:column;align-items:flex-end;background:var(--soft);border-radius:9px;padding:3px 8px 4px;width:88px;cursor:text;margin:0}
 .pvb small{font-size:11px;color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -1402,8 +1422,8 @@ const MIXTYPES = ['สีพื้น', 'เมทัลลิก', 'มุก',
 
 /* ฟังก์ชันที่แค่อ่าน: เก็บผลไว้ใช้ซ้ำจนกว่าข้อมูลจะเปลี่ยน (หลังบ้านเปิดหน้าไวขึ้น) */
 /** คำสั่งที่เขียนข้อมูล (หลังเรียกต้องล้างแคชและเช็กเวอร์ชันใหม่) · ที่เหลือเป็นคำสั่งอ่านอย่างเดียว */
-const WRITES = {}; ['custAdd', 'returnBill', 'boBulkGroup', 'boFillCodes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
-const READS = { boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
+const WRITES = {}; ['custAdd', 'returnBill', 'boBulkGroup', 'boFillCodes', 'boSaveRecipe', 'boDeleteRecipe', 'boImportRecipes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
+const READS = { boRecipes: 1, boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
 const CACHE = {};
 let BC = null; try { BC = new BroadcastChannel(LSP + 'data'); BC.onmessage = () => checkVer(true); } catch (e) { BC = null; }
 /** อุ่นหลังบ้านล่วงหน้า: ver = เวอร์ชันที่อุ่นแล้ว · lastWrite = เวลาที่บันทึกข้อมูลล่าสุด (ไว้รอให้ว่างก่อน) */
@@ -1573,7 +1593,7 @@ function afterInit() {
 function applyInit(d) {
     D.drawer = d.drawer || { on: false };
     D.settings = d.settings; D.staff = d.staff; D.products = d.products; D.cats = d.cats; D.custs = d.custs; D.today = d.today; D.tiers = d.tiers || TIERS0; D.url = API_URL ? location.origin + location.pathname : (d.url || ''); D.addons = d.addons || {}; D.ver = d.ver || D.ver; D.dataVer = d.ver || '';
-    D.inbox = d.inbox || []; D.brMain = d.brMain || null; imgqApply(d.imgq || []); if (d.brOut) setTimeout(() => brKick(true), 4000); setTimeout(drawBrNote, 0);
+    D.inbox = d.inbox || []; D.rc = d.rc || []; D.brMain = d.brMain || null; imgqApply(d.imgq || []); if (d.brOut) setTimeout(() => brKick(true), 4000); setTimeout(drawBrNote, 0);
     S.tier = tierId(S.tier);
     $('#shop').firstChild.textContent = D.settings['ชื่อร้าน'] || 'ระบบขาย';
     { const hd = document.querySelector('header'); if (hd) hd.dataset.logo = String(D.settings['ชื่อร้าน'] || 'ร').trim().charAt(0) || 'ร'; }
@@ -2566,24 +2586,68 @@ function drawMixCfg(cfg) {
   const c = cust();
   const b = cfg.brands[M.pb];
   const colorOk = !!(M.pick || (M.manual && (M.code.trim() || M.name.trim())));
+  const rcOn = rcTypeOn(cfg);
   const step = (n, t, body, ok, extra) => '<div class="mstep"><div class="mhead"><span class="mnum' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : n) + '</span><b>' + t + '</b>' + (extra || '') + '</div>' + body + '</div>';
   const sizeLab = (z, i) => { const p = b && M.ty != null ? nm((b.p[M.ty] || [])[i]) : 0; return esc(z.n) + '<small>' + (p > 0 ? fm(p) : b && M.ty != null ? 'ใส่ราคาเอง' : '&nbsp;') + '</small>'; };
   $('#grid').innerHTML = '<div class="mix">' +
     (D.colorsErr ? '<div class="warnbox">' + esc(D.colorsErr) + '</div>' : '') +
     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + (c ? '<div class="mute" style="flex:1">ลูกค้า: ' + esc(c.name) + (c.plate ? ' · ทะเบียน ' + esc(c.plate) : '') + '</div>' : '<span style="flex:1"></span>') + '<button class="btn2" data-a="mixfix">🎨 แก้สี (ผสมไปแล้วมาแก้)</button></div>' +
     step(1, 'ยี่ห้อสี', '<div class="mchips">' + cfg.brands.map((x, i) => '<button class="chipb' + (i === M.pb ? ' on' : '') + '" data-a="mixpb" data-n="' + i + '">' + esc(x.n) + '</button>').join('') + '</div>', M.pb != null) +
-    step(2, 'ยี่ห้อรถ / รหัสสี', mixColorHtml(), colorOk, ' <span class="mute" style="font-weight:400;font-size:13px">(ไม่บังคับ)</span>') +
-    step(3, cfg.star ? 'ดาว' : 'ประเภทสี', '<div class="mchips">' + cfg.types.map((x, i) => '<button class="chipb' + (i === M.ty ? ' on' : '') + '" data-a="mixty" data-n="' + i + '">' + (cfg.star && i ? '⭐ ' : '') + esc(x) + (cfg.star ? '<small>' + (i ? '*'.repeat(i) : '&nbsp;') + '</small>' : '') + '</button>').join('') + '</div>', M.ty != null) +
+    (rcOn ? '' : step(2, 'ยี่ห้อรถ / รหัสสี', mixColorHtml(), colorOk, ' <span class="mute" style="font-weight:400;font-size:13px">(ไม่บังคับ)</span>')) +
+    step(rcOn ? 2 : 3, cfg.star ? 'ดาว' : 'ประเภทสี', '<div class="mchips">' + cfg.types.map((x, i) => '<button class="chipb' + (i === M.ty ? ' on' : '') + '" data-a="mixty" data-n="' + i + '">' + (cfg.star && i ? '⭐ ' : '') + esc(x) + (cfg.star ? '<small>' + (i ? '*'.repeat(i) : '&nbsp;') + '</small>' : '') + '</button>').join('') + '</div>', M.ty != null) +
+    (rcOn ? step(3, 'รหัส' + esc(cfg.types[M.ty]), stpPickHtml(cfg), !!rcCur(cfg), ' <span class="mute" style="font-weight:400;font-size:13px">พิมพ์รหัสจากโมเดลหน้าร้าน</span>') : '') +
     step(4, 'ขนาด', '<div class="mchips">' + cfg.sizes.map((z, i) => '<button class="chipb' + (i === M.sz ? ' on' : '') + '" data-a="mixsz" data-n="' + i + '">' + sizeLab(z, i) + '</button>').join('') +
       '<button class="chipb' + (M.sz === 'c' ? ' on' : '') + '" data-a="mixsz" data-n="c">ขนาดอื่น<small>ใส่ลิตรเอง</small></button></div>' +
       (M.sz === 'c' ? '<label class="lab" style="width:200px">จำนวนลิตร<input class="inp mono" data-i="mixszc" inputmode="decimal" value="' + esc(M.szc || '') + '" placeholder="เช่น 0.75" autofocus></label>' : ''), M.sz != null && (M.sz !== 'c' || nm(M.szc) > 0)) +
+    (rcOn ? '<div id="rccut">' + rcCutHtml(cfg) + '</div>' : '') +
     mixAddonStep() +
     '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="lab" style="flex:1 1 220px">หมายเหตุ (ไม่บังคับ)<input class="inp" data-i="mixnote" value="' + esc(M.note) + '" placeholder="เช่น เทียบสีฝาถังน้ำมัน"></label>' +
     '<label class="lab" style="width:160px">ราคา (บาท)<input class="inp mono" id="mixprice" data-i="mixprice" inputmode="decimal" value="' + esc(M.price) + '" placeholder="ใส่ราคา" style="font-size:20px"></label>' +
     '<button class="btn" style="min-height:48px" data-a="mixadd">+ เพิ่มลงบิล</button></div>' +
     (mixAddSum() > 0 ? '<div style="font-size:14px">ราคาสี ' + fm(nm(S.mix.price)) + ' + ส่วนขยาย ' + fm(mixAddSum()) + ' = <b>' + fm(r2(nm(S.mix.price) + mixAddSum())) + '</b></div>' : '') +
     '<div class="mute" style="font-size:13px">ราคา' + esc(tierName(S.tier)) + (S.tier !== tiers()[0].id && nm(D.settings['ส่วนลดสีผสมสำหรับราคาส่ง (%)']) ? ' (ลด ' + nm(D.settings['ส่วนลดสีผสมสำหรับราคาส่ง (%)']) + '% จากตาราง)' : '') + ' · แก้ราคาได้ก่อนเพิ่มลงบิล</div></div>';
-  drawMixRes();
+  if (rcOn) rcResDraw(cfg); else drawMixRes();
+}
+/* ----- สูตรสี (ประเภทที่เปิด "ผูกสูตร" เช่น สีซิ่ง): พิมพ์รหัส → รู้ว่าใช้สินค้าอะไร → ตัดสต็อกตอนรับเงิน ----- */
+const rcTypeOn = (cfg) => !!(cfg && !cfg.star && S.mix.ty != null && (cfg.rct || []).indexOf(cfg.types[S.mix.ty]) >= 0);
+const rcNorm = (x) => String(x || '').toUpperCase().replace(/[\s\-_.]+/g, '');
+const rcAll = (cfg) => (D.rc || []).filter((r) => r.c === S.cat && r.t === cfg.types[S.mix.ty]);
+const rcCur = (cfg) => { const M = S.mix; return M.rc ? rcAll(cfg).find((r) => r.k === M.rc) || null : null; };
+function rcLit(cfg) { const M = S.mix; if (M.sz == null) return 0; return M.sz === 'c' ? nm(M.szc) : (cfg.sizes[M.sz] || {}).x || 0; }
+/** สินค้าที่ใช้ของสูตร r สำหรับ lit ลิตร → [{p, g, qty, err, left, short}] */
+function rcNeed(r, lit) {
+  const f = lit / (r.per || 1);
+  return (r.ing || []).map((x) => { const p = prodBy(x.key); if (!p) return { p: null, err: 'ไม่พบสินค้า' };
+    const g = nm(x.g) > 0 ? nm(x.g) * f : 0, gw = nm(p.gw);
+    if (g && !(gw > 0)) return { p: p, g: g, err: 'ยังไม่ได้ใส่น้ำหนักต่อหน่วย' };
+    const qty = Math.round((g ? g / gw : nm(x.q) * f) * 1000) / 1000, have = p.stock === '' || p.stock == null ? null : nm(p.stock) - cartQty(p.key) - S.cart.filter((l) => l.type === 'mix' && l.wd).reduce((a, l) => a + l.wd.filter((w) => w.key === p.key).reduce((b, w) => b + nm(w.qty) * nm(l.qty), 0), 0);
+    return { p: p, g: g, qty: qty, left: have == null ? null : r2(have - qty), short: have != null && have < qty - 1e-9 }; });
+}
+function stpPickHtml(cfg) {
+  const M = S.mix, r = rcCur(cfg);
+  if (r) return '<div class="picked"><div style="flex:1"><b class="mono" style="font-size:18px">' + esc(r.k) + '</b><div>' + esc(r.n || '') + '</div></div><button class="btn2" data-a="rcunpick">เปลี่ยน</button></div>';
+  const n = rcAll(cfg).length;
+  return '<div class="qwrap"><input class="inp mono" id="rcq" data-i="stpq" aria-label="รหัส' + esc(cfg.types[M.ty]) + '" placeholder="พิมพ์รหัส เช่น STP-040" value="' + esc(M.rq || '') + '" autocomplete="off"></div><div id="rcres"></div>' +
+    (n ? '' : '<div class="warnbox" style="font-size:13.5px">ยังไม่มีสูตร' + esc(cfg.types[M.ty]) + ' · ตั้งที่หลังบ้าน → หมวดสินค้า → สีผสม → สูตร</div>');
+}
+function rcResDraw(cfg) {
+  const box = $('#rcres'); if (!box) return;
+  const M = S.mix, q = rcNorm(M.rq), ql = String(M.rq || '').trim().toLowerCase(), all = rcAll(cfg);
+  const list = all.filter((r) => !q || rcNorm(r.k).includes(q) || String(r.n || '').toLowerCase().includes(ql)).slice(0, 12);
+  if (!q) { box.innerHTML = all.length ? '<div class="mute" style="font-size:13px">มีสูตร ' + all.length + ' รหัส · พิมพ์รหัสหรือชื่อสีเพื่อค้นหา</div>' : ''; return; }
+  const lit = rcLit(cfg) || 1;
+  box.innerHTML = list.length ? '<div class="mixres rcres">' + list.map((r) => { const nd = rcNeed(r, lit), bad = nd.find((x) => x.err), sh = nd.find((x) => x.short);
+    return '<button data-a="rcpick" data-n="' + esc(r.k) + '"><b class="mono">' + esc(r.k) + '</b><span>' + esc(r.n || '') + '</span><span class="pill" style="font-size:11px">สูตร ' + nd.length + ' ตัว</span>' +
+      '<span style="margin-left:auto;font-size:12.5px;' + (bad || sh ? 'color:var(--bad)' : 'color:var(--mute)') + '">' + (bad ? '⚠ ' + esc(bad.err) : sh ? '✕ ' + esc(sh.p.code || sh.p.name) + ' ไม่พอ' : 'สต็อกพอ ✓') + '</span></button>'; }).join('') + '</div>' : '<div class="mute">ไม่พบรหัสนี้</div>';
+}
+function rcCutHtml(cfg) {
+  const r = rcCur(cfg), lit = rcLit(cfg); if (!r || !(lit > 0)) return '';
+  const nd = rcNeed(r, lit), bad = nd.some((x) => x.err || x.short), tg = nd.reduce((a, x) => a + (x.g || 0), 0);
+  return '<div class="rccut' + (bad ? ' bad' : '') + '"><div class="rcch"><b>🔒 จะตัดสต็อก</b><span class="mute">เห็นเฉพาะในร้าน · ไม่พิมพ์ในใบเสร็จ</span><span class="mute" style="margin-left:auto">สูตรต่อ ' + fq(r.per || 1) + ' ลิตร × ' + fq(r2(lit / (r.per || 1))) + '</span></div>' +
+    '<table><tr><th>สินค้าที่ใช้</th><th class="r">ใช้</th><th class="r">ตัดสต็อก</th><th class="r">เหลือหลังตัด</th></tr>' +
+    nd.map((x) => '<tr><td>' + (x.p ? '<b class="mono">' + esc(x.p.code || '') + '</b> ' + esc(x.p.name) : '<span style="color:var(--bad)">ไม่พบสินค้า</span>') + '</td><td class="r mono">' + (x.g ? fq(r2(x.g)) + ' g' : '–') + '</td>' +
+      '<td class="r mono">' + (x.err ? '<span style="color:var(--bad)">' + esc(x.err) + '</span>' : fq(x.qty) + ' ' + esc(x.p.unit || '')) + '</td><td class="r mono"' + (x.short ? ' style="color:var(--bad);font-weight:700"' : '') + '>' + (x.left == null ? (x.err ? '' : 'ไม่นับ') : fq(x.left) + ' ' + esc(x.p.unit || '') + (x.short ? ' ✕' : '')) + '</td></tr>').join('') +
+    (tg ? '<tr class="rct"><td><b>รวม</b></td><td class="r mono"><b>' + fq(r2(tg)) + ' g</b></td><td></td><td></td></tr>' : '') + '</table></div>';
 }
 function mixAddCfg(cfg) {
   const M = S.mix, b = cfg.brands[M.pb];
@@ -2598,6 +2662,19 @@ function mixAddCfg(cfg) {
   const base = nm(M.price);
   if (!(base > 0)) { toast('ใส่ราคาสีผสมก่อน', true); const el = $('#mixprice'); if (el) el.focus(); return; }
   const lit = fq(z.x) + ' ลิตร', adds = (M.adds || []).map((x) => ({ g: x.g, n: x.n, c: addCnt(x) })), price = r2(base + mixAddSum());
+  if (rcTypeOn(cfg)) {
+    const r = rcCur(cfg), ty = cfg.types[M.ty];
+    if (!r) { toast('เลือกรหัส' + ty + 'ก่อน', true); const el = $('#rcq'); if (el) el.focus(); return; }
+    const nd = rcNeed(r, z.x), bad = nd.find((x) => x.err), sh = nd.find((x) => x.short);
+    if (bad) { toast('สูตร ' + r.k + ': ' + (bad.p ? bad.p.name + ' ' : '') + bad.err + ' (ตั้งที่หลังบ้าน)', true); return; }
+    if (sh && strict()) { toast(sh.p.name + ' เหลือไม่พอสำหรับ ' + r.k, true); return; }
+    S.cart.push({ type: 'mix', id: Date.now(), name: ty + ' ' + r.k, price: price, qty: 1, cat: S.cat, addons: adds,
+      detail: [r.n, b.n, z.n || lit, adds.length ? '+ ' + addTxt(adds) : '', M.note.trim()].filter(Boolean).join(' · '),
+      rc: { cat: S.cat, type: ty, code: r.k, lit: z.x }, wd: nd.map((x) => ({ key: x.p.key, qty: x.qty })) });
+    Object.assign(M, { rc: '', rq: '', priceEdited: false, note: '', sz: null, szc: '', price: '', adds: [] });
+    toast('เพิ่ม ' + ty + ' ' + r.k + ' ลงบิลแล้ว' + (sh ? ' · ⚠ ' + sh.p.name + ' สต็อกไม่พอ' : ''));
+    drawGrid(); drawCart(); return;
+  }
   S.cart.push({ type: 'mix', id: Date.now(), name: (cfg.star ? 'สีขึ้นเบอร์ ' : 'สีผสม ') + b.n + (code || name ? ' ' + (code || name) : '') + (cfg.star && M.ty ? starTxt(cfg.types[M.ty]) : ''), price: price, qty: 1, cat: S.cat, addons: adds,
     detail: [code && name ? name : '', car, cfg.star ? (M.ty ? '' : 'ไม่มีดาว') : cfg.types[M.ty], z.n || lit, adds.length ? '+ ' + addTxt(adds) : '', M.note.trim()].filter(Boolean).join(' · ') });
   Object.assign(M, { pick: null, code: '', name: '', q: '', manual: false, priceEdited: false, note: '', sz: null, szc: '', price: '', adds: [] });
@@ -3290,7 +3367,7 @@ function confirmSale(who) {
   if (dw().on && !(dw().shift)) { toast('ยังไม่ได้เปิดกะ ไปที่แท็บ "ลิ้นชักเก็บเงิน" แล้วเปิดกะที่เครื่องหลักก่อน', true); return; }
   if (!who && dw().on) { if (isMain()) who = { name: 'เครื่องหลัก', pin: '' }; else { needWho('รับเงิน ' + fm(t.net)).then((w) => { if (w) confirmSale(w); }); return; } }
   const payload = {
-    items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : { type: 'mix', name: l.name, detail: [l.detail, l.note].filter(Boolean).join(' · '), price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }),
+    items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : Object.assign({ type: 'mix', name: l.name, detail: [l.detail, l.note].filter(Boolean).join(' · '), price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }, l.wd ? { wd: l.wd } : {}, l.rc ? { rc: l.rc } : {})),
     custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
   };
   if (P.br) payload.items.forEach((x, i) => { x.bprice = nm(P.br[i]); });
@@ -4416,11 +4493,12 @@ function unitList() {
 function boOptModal() {
   const O = S.bo.bopt, ks = Object.keys(S.bo.pdel || {}).filter((k) => S.bo.pdel[k]);
   const chip = (a, n, on, lab) => '<button class="' + (on ? 'on' : '') + '" data-a="' + a + '" data-n="' + n + '">' + (on ? '✓ ' : '') + lab + '</button>';
-  openModal('<h2>ขายแบบ / อายุสินค้า · ' + ks.length + ' สินค้า</h2>' +
+  openModal('<h2>ขายแบบ / อายุ / น้ำหนัก · ' + ks.length + ' สินค้า</h2>' +
     '<div><b>ขายแบบ</b><div class="xopt" style="margin-top:6px">' + chip('bomode', '', !O.mode, 'ไม่เปลี่ยน') + chip('bomode', 'จำนวน', O.mode === 'จำนวน', 'จำนวน') + chip('bomode', 'ปริมาตร', O.mode === 'ปริมาตร', 'ปริมาตร') + '</div>' +
       (O.mode === 'ปริมาตร' ? '<label class="lab" style="margin-top:8px">ปัดราคา<select class="inp" id="bo_round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + (O.round === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' : '') + '</div>' +
     '<div><b>อายุสินค้า</b><div class="xopt" style="margin-top:6px">' + chip('boexp', 'keep', O.exp === 'keep', 'ไม่เปลี่ยน') + chip('boexp', 'none', O.exp === 'none', 'ไม่มีวันหมดอายุ') + chip('boexp', 'set', O.exp === 'set', 'ตั้งจำนวนวัน') + '</div>' +
       (O.exp === 'set' ? '<label class="lab" style="margin-top:8px">อายุสินค้า (วัน) นับจากวันที่รับเข้า<input class="inp mono" id="bo_days" inputmode="numeric" value="' + esc(O.days || '') + '" placeholder="เช่น 180"></label>' : '') + '</div>' +
+    '<div><b>น้ำหนักต่อหน่วย (กรัม)</b> <span class="mute" style="font-size:13px">ใช้กับสูตรสี · ว่าง = ไม่เปลี่ยน</span><input class="inp mono" id="bo_gw" inputmode="decimal" style="margin-top:6px" value="' + esc(O.gw || '') + '" placeholder="เช่น 1000"></div>' +
     '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:2" data-a="bogo">ยืนยัน ตั้งให้ ' + ks.length + ' สินค้า</button></div>');
 }
 function bfModal() {
@@ -4467,7 +4545,7 @@ function nextCode(more) {
   let n = mx + 1, c = String(n).padStart(w, '0'); while (used[c]) { n++; c = String(n).padStart(w, '0'); }
   return c;
 }
-function prodForm0(p) { return p ? { code: p.code, name: p.name, cat: p.cat, unit: p.unit, cost: p.cost ? String(isUnits(p) ? r2(p.cost * chainX(chainOf(p.sub))) : p.cost) : '', price: String(p.price || ''), ws: p.wsRaw === '' || p.wsRaw == null || !p.wsRaw ? '' : String(p.wsRaw), xp: Object.assign({}, p.xp || {}), sub: { folder: p.group || '', own: isParts(p) ? ownCopy(p.sub) : { type: 'none' }, chain: chainOf(p.sub), st: ((p.sub && p.sub.st) || []).map((v) => (v === '' ? '' : String(v))), pr: chainPr(p.sub), mode: 'set', q: '' }, stock: p.stock === '' ? '' : String(p.stock), reorder: String(p.reorder || ''), img: p.imgRaw || '', barcode: p.barcode || '', active: p.active, mode: p.mode || 'จำนวน', round: p.round || '', exp: p.exp ? String(p.exp) : '', orig: p.key } : { code: nextCode(), autoCode: nextCode(), name: '', cat: (S.bo.pcat && S.bo.pcat !== 'ทุกหมวด' && S.bo.pcats.includes(S.bo.pcat) ? S.bo.pcat : S.bo.pcats[0]) || '', unit: '', cost: '', price: '', ws: '', xp: {}, sub: { folder: '', own: { type: 'none' }, chain: null, st: [], pr: [], mode: 'set', q: '' }, stock: '', reorder: '', img: '', barcode: '', active: true, mode: 'จำนวน', round: '', exp: '', orig: '' }; }
+function prodForm0(p) { return p ? { code: p.code, name: p.name, cat: p.cat, unit: p.unit, cost: p.cost ? String(isUnits(p) ? r2(p.cost * chainX(chainOf(p.sub))) : p.cost) : '', price: String(p.price || ''), ws: p.wsRaw === '' || p.wsRaw == null || !p.wsRaw ? '' : String(p.wsRaw), xp: Object.assign({}, p.xp || {}), sub: { folder: p.group || '', own: isParts(p) ? ownCopy(p.sub) : { type: 'none' }, chain: chainOf(p.sub), st: ((p.sub && p.sub.st) || []).map((v) => (v === '' ? '' : String(v))), pr: chainPr(p.sub), mode: 'set', q: '' }, stock: p.stock === '' ? '' : String(p.stock), reorder: String(p.reorder || ''), img: p.imgRaw || '', barcode: p.barcode || '', active: p.active, mode: p.mode || 'จำนวน', round: p.round || '', exp: p.exp ? String(p.exp) : '', gw: p.gw ? String(p.gw) : '', orig: p.key } : { code: nextCode(), autoCode: nextCode(), name: '', cat: (S.bo.pcat && S.bo.pcat !== 'ทุกหมวด' && S.bo.pcats.includes(S.bo.pcat) ? S.bo.pcat : S.bo.pcats[0]) || '', unit: '', cost: '', price: '', ws: '', xp: {}, sub: { folder: '', own: { type: 'none' }, chain: null, st: [], pr: [], mode: 'set', q: '' }, stock: '', reorder: '', img: '', barcode: '', active: true, mode: 'จำนวน', round: '', exp: '', gw: '', orig: '' }; }
 /* แบ่งหน่วยจากใหญ่ไปเล็ก: chain = {top, steps:[{per, n}], def: ชื่อหน่วยที่ขายเมื่อแตะการ์ด} · ข้างในเก็บเป็นหน่วยเล็กสุด + หน่วยใหญ่ (x = กี่หน่วยเล็ก) */
 function chainOf(sb) {
   if (!sb || sb.type !== 'แบ่งหน่วย') return null;
@@ -4621,8 +4699,9 @@ function pformHtml(f, kf, kcur, T) {
         md === 'ปริมาตร' ? '<div class="pfbox2"><label class="lab">ปัดราคา<select class="inp" data-c="pf" data-n="round">' + ROUND_OPTS.map((o) => '<option value="' + o[0] + '"' + ((f.round || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><div class="mute" style="font-size:12.5px;margin-top:4px">กดสินค้าแล้วพิมพ์ตัวเลข ราคา = ราคาสินค้า × ตัวเลข ตัดสต็อกตามตัวเลข</div></div>' : '') +
       '<div class="pfsec">ราคา' + (U ? 'แต่ละหน่วย <small>ใส่ทุนช่องเดียวที่' + esc(f.sub.chain.top || 'หน่วยใหญ่') + ' ระบบคิดทุนหน่วยอื่นให้</small>' : '') + '</div>' + prices +
       '<div class="pfsec">สต็อก</div>' + stock +
-      '<div class="pfg2"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
-        '<label class="lab">อายุสินค้า (วัน)<input class="inp mono" data-i="pf" data-n="exp" inputmode="numeric" value="' + esc(f.exp || '') + '" placeholder="ว่าง = ไม่มีวันหมดอายุ"></label></div>' +
+      '<div class="pfg3"><label class="lab">จุดสั่งซื้อ' + (U ? ' (' + esc(chainLv(f.sub.chain).slice(-1)[0].n || '') + ')' : kcur && kcur.type === 'แบ่งหน่วย' ? ' (' + esc(kcur.base) + ')' : '') + '<input class="inp mono" data-i="pf" data-n="reorder" inputmode="decimal" value="' + esc(f.reorder) + '" placeholder="เตือนเมื่อเหลือน้อยกว่า"></label>' +
+        '<label class="lab">อายุสินค้า (วัน)<input class="inp mono" data-i="pf" data-n="exp" inputmode="numeric" value="' + esc(f.exp || '') + '" placeholder="ว่าง = ไม่มีวันหมดอายุ"></label>' +
+        '<label class="lab" title="ใช้กับสูตรสี: แปลงกรัมในสูตรเป็นจำนวนที่ตัดสต็อก">น้ำหนักต่อ 1 ' + esc(U ? (chainLv(f.sub.chain).slice(-1)[0].n || 'หน่วย') : kcur && kcur.type === 'แบ่งหน่วย' ? kcur.base : (f.unit || 'หน่วย')) + ' (กรัม)<input class="inp mono" data-i="pf" data-n="gw" inputmode="decimal" value="' + esc(f.gw || '') + '" placeholder="ใช้กับสูตรสี"></label></div>' +
       (f.orig ? '<button class="linkbtn pfdelm" data-a="pdel1">ลบสินค้านี้</button>' : '') +
     '</div></div>' +
     '<div class="pfact">' + (f.orig ? '<button class="btn2 pfdel" data-a="pdel1">ลบสินค้า</button>' : '') + '<span class="pfsp"></span><button class="btn2" data-a="preset">รีเซ็ต</button><button class="btn" data-a="psave">บันทึก</button></div></section>';
@@ -4973,7 +5052,7 @@ function payloadOf(f) {
     stock: f.stock, addStock: addStock, reorder: f.reorder, img: f.img, imgSame: !!(f._o && f.img === f._o.img), barcode: f.barcode, active: f.active };
   if (!f.orig && f.autoCode && f.code === f.autoCode) prod.autoCode = true;
   if (f.orig) prod.origStock = o.stock;
-  prod.opt = { mode: f.mode || 'จำนวน', round: f.round || '', exp: f.exp || '' };
+  prod.opt = { mode: f.mode || 'จำนวน', round: f.round || '', exp: f.exp || '', gw: f.gw || '' };
   // แบ่งหน่วย: ต้นทุนในฟอร์มเป็นต่อหน่วยใหญ่สุด เก็บจริงเป็นต่อหน่วยเล็กสุด · เพิ่งแบ่ง/เลิกแบ่ง แปลงสต็อกด้วย
   const X = U ? chainX(f.sub.chain) : 1, wasU = !!(o.sub && o.sub.chain), X0 = wasU ? chainX(o.sub.chain) : 1;
   if (U && f.cost !== '') prod.cost = nm(f.cost) / X;
@@ -5329,6 +5408,102 @@ function unitPick(p, k, at) {
 }
 const SUB_MIX0 = (name) => ({ name: name || 'สีผสม', type: 'สีผสม', types: ['สีพื้น', 'เมทัลลิก', 'มุก'], sizes: [{ n: '0.5 ลิตร', x: 0.5 }, { n: '1 ลิตร', x: 1 }, { n: '2 ลิตร', x: 2 }], brands: [{ n: 'MORRISON', p: [] }] });
 /** ให้ตารางราคาของทุกยี่ห้อมีขนาด ประเภท × ขนาด ตรงกับรายการ */
+/* ===== สูตรสี (หลังบ้าน): รหัสที่ลูกค้าเห็น → สินค้าที่ใช้ผสม + กรัม ===== */
+const RCM = () => S.bo.rcm;
+function rcmOpen(cat, type) {
+  if (S.bo.catDirty) { toast('กด "บันทึกทั้งหมด" ก่อน แล้วค่อยตั้งสูตร', true); return; }
+  S.bo.rcm = { cat: cat, type: type, list: null, q: '', sel: null, ed: null, imp: null, gw: {} };
+  openModal('<div class="mute">กำลังโหลดสูตร…</div>'); const bx = $('#modal .box'); if (bx) bx.classList.add('rcmbox');
+  Promise.all([call('boRecipes', S.pin), S.bo.prods ? Promise.resolve(null) : call('boProducts', S.pin)]).then(([r, pr]) => {
+    if (pr) { S.bo.prods = pr.products; S.bo.pcats = pr.cats; S.bo.subForms = pr.subForms || {}; }
+    const M = RCM(); if (!M) return; M.list = r.list.filter((x) => x.cat === cat && x.type === type); rcmDraw();
+  }).catch((e) => { closeModal(); boFail(e); });
+}
+const rcmProd = (k) => (S.bo.prods || []).find((p) => p.key === k) || null;
+const rcmLab = (p) => (p.code ? p.code + ' · ' : '') + p.name;
+function rcmFind(txt) { const t = String(txt || '').trim(); if (!t) return null; const P = S.bo.prods || [];
+  return P.find((p) => rcmLab(p) === t) || P.find((p) => rcNorm(p.code) === rcNorm(t) || (p.barcode && rcNorm(p.barcode) === rcNorm(t))) || (P.filter((p) => p.name === t).length === 1 ? P.find((p) => p.name === t) : null); }
+function rcmIssues(r) { return (r.ing || []).filter((x) => { const p = rcmProd(x.key); return !p || (nm(x.g) > 0 && !(nm(p.gw) > 0) && !(nm((RCM().gw || {})[x.key]) > 0)); }).length; }
+function rcmDraw() {
+  const M = RCM(); if (!M) return; const bx = $('#modal .box'); if (!bx || !M.list) return;
+  if (M.imp) { bx.innerHTML = rcmImpHtml(); return; }
+  const q = rcNorm(M.q), ql = M.q.trim().toLowerCase(), L = M.list.filter((r) => !q || rcNorm(r.code).includes(q) || String(r.name || '').toLowerCase().includes(ql)).sort((a, b) => a.code.localeCompare(b.code, 'th', { numeric: true }));
+  bx.innerHTML = '<div class="rcmh"><h2>สูตร' + esc(M.type) + ' <span class="mute" style="font-size:14px;font-weight:400">หมวด' + esc(M.cat) + ' · ' + M.list.length + ' สูตร</span></h2><span style="flex:1"></span>' +
+    '<label class="btn2" style="cursor:pointer">📥 นำเข้า Excel<input type="file" data-c="rcfile" accept=".xlsx,.xls,.csv" hidden></label><button class="btn" data-a="rcmnew">+ สูตรใหม่</button><button class="btn2" data-a="close" aria-label="ปิด">✕</button></div>' +
+    '<div class="rcmg"><div class="rcml"><input class="inp" data-i="rcmq" placeholder="🔍 ค้นรหัสหรือชื่อสี" value="' + esc(M.q) + '" aria-label="ค้นสูตร"><div class="rcmll" id="rcmll">' + rcmListHtml(L) + '</div></div>' +
+    '<div class="rcme" id="rcme">' + rcmEdHtml() + '</div></div><datalist id="rcpl">' + (S.bo.prods || []).map((p) => '<option value="' + esc(rcmLab(p)) + '">').join('') + '</datalist>';
+}
+function rcmListHtml(L) { const M = RCM();
+  return L.length ? L.map((r) => { const n = rcmIssues(r); return '<button class="rcmi' + (M.sel === r.code ? ' on' : '') + '" data-a="rcmsel" data-n="' + esc(r.code) + '"><b class="mono">' + esc(r.code) + '</b><span>' + esc(r.name || '') + '</span><small' + (n ? ' style="color:var(--bad);font-weight:600"' : '') + '>' + (n ? '⚠ ยังไม่ครบ ' + n : (r.ing || []).length + ' ตัว') + '</small></button>'; }).join('') : '<div class="mute" style="padding:12px">' + (M.list.length ? 'ไม่พบ' : 'ยังไม่มีสูตร · กด "+ สูตรใหม่" หรือ "นำเข้า Excel"') + '</div>'; }
+function rcmEdHtml() {
+  const M = RCM(), E = M.ed;
+  if (!E) return '<div class="mute" style="padding:30px;text-align:center">เลือกสูตรทางซ้าย หรือกด "+ สูตรใหม่"</div>';
+  const tg = E.ing.reduce((a, x) => a + (x.m === 'g' ? nm(x.v) : 0), 0);
+  return '<div class="rcmf"><label class="lab" style="width:170px">รหัส (ลูกค้าเห็น)<input class="inp mono" data-i="rce" data-f="code" value="' + esc(E.code) + '" placeholder="เช่น STP-040"></label><label class="lab" style="flex:1">ชื่อสี (ลูกค้าเห็น)<input class="inp" data-i="rce" data-f="name" value="' + esc(E.name) + '" placeholder="เช่น ส้มแดง"></label><label class="lab" style="width:130px">สูตรนี้ใช้ต่อ (ลิตร)<input class="inp mono" data-i="rce" data-f="per" inputmode="decimal" value="' + esc(E.per) + '"></label></div>' +
+    '<div class="rcms"><b>สินค้าที่ใช้ผสม</b> <span class="mute">เลือกจากสินค้าในร้าน = ตัวที่จะถูกตัดสต็อก</span></div>' +
+    E.ing.map((x, k) => { const p = rcmProd(x.key), gw = p ? (nm(M.gw[x.key]) || nm(p.gw)) : 0, P = p && p.sub && p.sub.type === 'แยกส่วน';
+      const conv = !p ? (x.txt ? '<span style="color:var(--bad)">ไม่พบสินค้านี้ · พิมพ์แล้วเลือกจากรายการ</span>' : '') : x.m === 'q' ? '' : gw > 0 ? '<span class="mono">= ' + fq(Math.round(nm(x.v) / gw * 1000) / 1000) + ' ' + esc(p.unit || '') + ' / ' + fq(nm(E.per) || 1) + ' ลิตร</span>' :
+        '<span style="color:var(--bad)">ใส่น้ำหนักต่อ 1 ' + esc(p.unit || 'หน่วย') + ':</span><input class="inp mono" style="width:90px" data-i="rcgw" data-k="' + esc(x.key) + '" inputmode="decimal" placeholder="กรัม" value="' + esc(M.gw[x.key] || '') + '">';
+      return '<div class="rcmr"><input class="inp" list="rcpl" data-c="rcip" data-k="' + k + '" value="' + esc(p ? rcmLab(p) : x.txt || '') + '" placeholder="พิมพ์รหัสหรือชื่อสินค้า แล้วเลือก" aria-label="สินค้าที่ใช้">' +
+        '<input class="inp mono" data-i="rciv" data-k="' + k + '" inputmode="decimal" value="' + esc(x.v) + '" placeholder="0" aria-label="จำนวน" style="text-align:right">' +
+        '<select class="inp" data-c="rcim" data-k="' + k + '" aria-label="หน่วย"><option value="g"' + (x.m === 'g' ? ' selected' : '') + '>กรัม</option><option value="q"' + (x.m === 'q' ? ' selected' : '') + '>' + esc(p ? p.unit || 'หน่วย' : 'หน่วยสินค้า') + '</option></select>' +
+        '<button class="qbtn" style="color:var(--bad)" data-a="rcidel" data-n="' + k + '" aria-label="ลบแถว">×</button>' +
+        '<div class="rcmc" id="rcmc' + k + '">' + conv + (P ? ' <select class="inp" style="width:auto" data-c="rcipart" data-k="' + k + '" aria-label="ส่วนที่ใช้"><option value="">ทั้งชุด</option>' + p.sub.parts.map((pt, i) => '<option value="' + i + '"' + (String(x.part) === String(i) ? ' selected' : '') + '>' + esc(pt.n) + '</option>').join('') + '</select>' : '') + '</div></div>'; }).join('') +
+    '<div class="rcmft"><button class="linkbtn" data-a="rciadd">+ เพิ่มสินค้าในสูตร</button><span class="mute" id="rcmtot">' + (tg ? 'รวม <b class="mono" style="color:var(--ink)">' + fq(r2(tg)) + ' g</b>' : '') + '</span></div>' +
+    '<div class="rcmft">' + (M.sel ? '<button class="btn2" style="color:var(--bad)" data-a="rcmdel">ลบสูตร</button>' : '<span></span>') + '<button class="btn" style="min-width:160px" data-a="rcmsave">บันทึก</button></div>';
+}
+function rcmEdOf(r) { return { code: r ? r.code : '', name: r ? r.name || '' : '', per: r ? String(r.per || 1) : '1', ing: r ? r.ing.map((x) => ({ key: x.key, m: nm(x.g) > 0 ? 'g' : 'q', v: String(nm(x.g) > 0 ? x.g : x.q), part: x.part == null ? '' : x.part })) : [{ key: '', m: 'g', v: '', part: '' }] }; }
+function rcmTot() { const E = RCM().ed, t = $('#rcmtot'); if (!E || !t) return; const tg = E.ing.reduce((a, x) => a + (x.m === 'g' ? nm(x.v) : 0), 0); t.innerHTML = tg ? 'รวม <b class="mono" style="color:var(--ink)">' + fq(r2(tg)) + ' g</b>' : ''; }
+/* ----- นำเข้าไฟล์สูตร: เลือกคอลัมน์ → จับคู่รหัสสินค้า → นำเข้า ----- */
+function rcParseCsv(t) { const out = []; let row = [], cur = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
+  if (q) { if (c === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+  else if (c === '"') q = true; else if (c === ',' || c === '\t' || c === ';') { row.push(cur); cur = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; } else cur += c; }
+  if (cur !== '' || row.length) { row.push(cur); out.push(row); } return out.filter((r) => r.some((x) => String(x).trim() !== '')); }
+function rcReadFile(file) {
+  if (/\.csv$/i.test(file.name)) return file.text().then(rcParseCsv);
+  return (window.XLSX ? Promise.resolve() : loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')).then(() => file.arrayBuffer()).then((buf) => {
+    const wb = window.XLSX.read(buf, { type: 'array' }), ws = wb.Sheets[wb.SheetNames[0]];
+    return window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' }).filter((r) => r.some((x) => String(x).trim() !== '')); });
+}
+function rcGuess(rows) {
+  const H = (rows[0] || []).map((x) => String(x).toLowerCase()), find = (re) => H.findIndex((h) => re.test(h));
+  const m = { code: find(/stp|สูตร|formula|รหัสสี|color ?code|colour ?code/), name: find(/ชื่อ|name|สี$|colou?r name/), ing: find(/ส่วนผสม|แม่สี|toner|ingredient|component|รหัสสินค้า|item|part/), g: find(/กรัม|gram|weight|น้ำหนัก|\bg\b|qty|amount|ปริมาณ/) };
+  const head = Object.values(m).some((v) => v >= 0);
+  const n = Math.max.apply(null, rows.slice(0, 20).map((r) => r.length));
+  if (m.code < 0) m.code = 0; if (m.ing < 0) m.ing = Math.min(n - 1, m.code + 2); if (m.g < 0) m.g = Math.min(n - 1, m.ing + 1); if (m.name < 0 && n > 3) m.name = -1;
+  return { map: m, head: head };
+}
+function rcImpBuild() {
+  const I = RCM().imp, m = I.map, rows = I.rows.slice(I.head ? 1 : 0), out = {}, order = [];
+  let lc = '', ln = '';
+  rows.forEach((r) => { const c = String(r[m.code] || '').trim(), n = m.name >= 0 ? String(r[m.name] || '').trim() : '';
+    if (c) { lc = c; ln = n; } else if (!lc) return;
+    const code = c || lc, ic = String(r[m.ing] || '').trim(), g = nm(String(r[m.g] || '').replace(/[,\s]|g$/gi, ''));
+    if (!ic || !(g > 0)) return;
+    if (!out[code]) { out[code] = { code: code, name: n || ln, ing: [] }; order.push(code); }
+    out[code].ing.push({ txt: ic, g: g });
+  });
+  const P = S.bo.prods || [], match = (t) => { if (I.fix[t]) return I.fix[t]; const n = rcNorm(t); const e = P.filter((p) => rcNorm(p.code) === n || (p.barcode && rcNorm(p.barcode) === n)); if (e.length === 1) return e[0].key; const c = P.filter((p) => rcNorm(p.name).includes(n)); return n.length >= 4 && c.length === 1 ? c[0].key : ''; };
+  const list = order.map((k) => out[k]), miss = {};
+  list.forEach((r) => r.ing.forEach((x) => { x.key = match(x.txt); if (!x.key) miss[x.txt] = (miss[x.txt] || 0) + 1; }));
+  return { list: list, miss: miss };
+}
+function rcmImpHtml() {
+  const M = RCM(), I = M.imp, n = Math.max.apply(null, I.rows.slice(0, 30).map((r) => r.length)), cols = Array.from({ length: n }, (_, i) => i);
+  const colName = (i) => String.fromCharCode(65 + (i % 26)) + (I.head && I.rows[0][i] ? ' · ' + String(I.rows[0][i]).slice(0, 18) : '');
+  const sel = (f, lab, opt) => '<label class="lab">' + lab + '<select class="inp" data-c="rcimap" data-f="' + f + '">' + (opt ? '<option value="-1">— ไม่มี —</option>' : '') + cols.map((i) => '<option value="' + i + '"' + (I.map[f] === i ? ' selected' : '') + '>' + esc(colName(i)) + '</option>').join('') + '</select></label>';
+  const B = rcImpBuild(), miss = Object.keys(B.miss), ok = B.list.filter((r) => r.ing.every((x) => x.key));
+  const exist = {}; M.list.forEach((r) => { exist[rcNorm(r.code)] = 1; }); const upd = B.list.filter((r) => exist[rcNorm(r.code)]).length;
+  return '<div class="rcmh"><h2>นำเข้าสูตร' + esc(M.type) + ' <span class="mute" style="font-size:14px;font-weight:400">' + esc(I.file) + ' · ' + I.rows.length + ' แถว</span></h2><span style="flex:1"></span><button class="btn2" data-a="rcimpx">← กลับ</button></div>' +
+    '<div class="rcmf">' + sel('code', 'คอลัมน์รหัสสูตร (เช่น STP-040)') + sel('name', 'คอลัมน์ชื่อสี', true) + sel('ing', 'คอลัมน์รหัสสินค้าที่ใช้ผสม') + sel('g', 'คอลัมน์กรัม') +
+      '<label class="lab" style="width:130px">สูตรต่อ (ลิตร)<input class="inp mono" data-i="rcimper" inputmode="decimal" value="' + esc(I.per) + '"></label></div>' +
+    '<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" data-c="rcihead"' + (I.head ? ' checked' : '') + '> แถวแรกเป็นหัวตาราง</label>' +
+    '<div class="mute" style="font-size:13px">แถวที่ช่องรหัสสูตรว่าง = ส่วนผสมของสูตรด้านบน</div>' +
+    '<div class="scroll" style="max-height:170px"><table class="tbl"><tr>' + cols.map((i) => '<th>' + esc(colName(i)) + '</th>').join('') + '</tr>' + I.rows.slice(I.head ? 1 : 0, (I.head ? 1 : 0) + 6).map((r) => '<tr>' + cols.map((i) => '<td>' + esc(String(r[i] == null ? '' : r[i]).slice(0, 30)) + '</td>').join('') + '</tr>').join('') + '</table></div>' +
+    '<div class="rcmsum"><span>พบ <b>' + B.list.length + '</b> สูตร</span><span style="color:var(--ok)">พร้อมนำเข้า <b>' + ok.length + '</b></span>' + (upd ? '<span>แทนที่สูตรเดิม ' + upd + '</span>' : '') + (miss.length ? '<span style="color:var(--bad)">รหัสสินค้าที่ไม่พบ ' + miss.length + '</span>' : '') + '</div>' +
+    (miss.length ? '<div class="rcmmiss"><div class="mute" style="font-size:13px">จับคู่เองให้รหัสที่ไม่พบ (สูตรที่ยังมีตัวไม่พบจะข้ามไป)</div>' + miss.slice(0, 40).map((t) => '<div class="rcmr2"><b class="mono">' + esc(t) + '</b><span class="mute">' + B.miss[t] + ' สูตร</span><input class="inp" list="rcpl" data-c="rcifix" data-n="' + esc(t) + '" placeholder="พิมพ์แล้วเลือกสินค้าในร้าน"></div>').join('') + (miss.length > 40 ? '<div class="mute">และอีก ' + (miss.length - 40) + ' รหัส</div>' : '') + '</div>' : '') +
+    '<div class="rcmft"><span></span><button class="btn" data-a="rcimpgo"' + (ok.length ? '' : ' disabled') + '>นำเข้า ' + ok.length + ' สูตร</button></div><datalist id="rcpl">' + (S.bo.prods || []).map((p) => '<option value="' + esc(rcmLab(p)) + '">').join('') + '</datalist>';
+}
 function mixNorm(f) {
   f.types = f.types || []; f.sizes = f.sizes || []; f.brands = f.brands || [];
   f.brands.forEach((b) => { b.p = f.types.map((t, ti) => f.sizes.map((z, si) => { const v = ((b.p || [])[ti] || [])[si]; return v == null ? '' : v; })); });
@@ -5340,6 +5515,8 @@ function mixEditHtml(f, at, star) {
   const row = (lab, body) => '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-left:12px"><span style="width:96px;flex:0 0 96px">' + lab + '</span>' + body + '</div>';
   return '<div class="mute" style="font-size:13px;padding-left:12px">' + (star ? 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี → ดาว → ขนาด แล้วขึ้นราคาจากตารางด้านล่าง · ในบิลจะขึ้นดาวเป็น * เช่น NH-797M** · 1/4 ลิตร' : 'หน้าขายจะให้เลือก ยี่ห้อสี → ยี่ห้อรถ/รหัสสี (จากไฟล์ colour) → ประเภทสี → ขนาด แล้วขึ้นราคาจากตารางด้านล่าง') + '</div>' +
     (star ? '' : row('ประเภทสี', f.types.map((t, k) => '<span style="display:inline-flex;gap:2px;align-items:center"><input class="inp" style="width:120px" data-c="smx" data-f="type" data-k="' + k + '"' + at + ' value="' + esc(t) + '" aria-label="ประเภทสี">' + del('type', k, f.types.length) + '</span>').join('') + '<button class="linkbtn" data-a="smxadd" data-w="type"' + at + '>+ เพิ่มประเภท</button>')) +
+    (star ? '' : row('ผูกสูตร', f.types.filter(Boolean).map((t) => { const on = (f.rct || []).indexOf(t) >= 0; return '<span class="rctg"><button class="chipb' + (on ? ' on' : '') + '" data-a="smxrct" data-t="' + esc(t) + '"' + at + ' role="switch" aria-checked="' + on + '">' + (on ? '✓ ' : '') + esc(t) + '</button>' + (on ? '<button class="btn2 sm" data-a="smxrc" data-t="' + esc(t) + '"' + at + '>📋 สูตร' + esc(t) + '</button>' : '') + '</span>'; }).join('') +
+      '<div class="mute" style="font-size:12.5px;width:100%">ประเภทที่เปิด: หน้าขายให้พิมพ์รหัสสูตร (เช่น STP-040) แทนยี่ห้อรถ แล้วตัดสต็อกสินค้าที่ใช้ผสมตามสูตร · ใบเสร็จขึ้นแค่รหัสสูตร</div>')) +
     (row('ขนาด', f.sizes.map((z, k) => '<span style="display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px"><input class="inp" style="width:100px" data-c="smx" data-f="sizen" data-k="' + k + '"' + at + ' value="' + esc(z.n) + '" placeholder="ชื่อ เช่น 1 ลิตร" aria-label="ชื่อขนาด"><span>=</span><input class="inp mono" style="width:64px" data-c="smx" data-f="sizex" data-k="' + k + '"' + at + ' value="' + esc(z.x) + '" inputmode="decimal" aria-label="กี่ลิตร"><span class="mute">ล.</span>' + del('size', k, f.sizes.length) + '</span>').join('') + '<button class="linkbtn" data-a="smxadd" data-w="size"' + at + '>+ เพิ่มขนาด</button>')) +
     f.brands.map((b, bi) => '<div style="margin-left:12px;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px;align-items:center"><span style="width:84px">ยี่ห้อสี</span><input class="inp" style="width:180px" data-c="smx" data-f="brand" data-k="' + bi + '"' + at + ' value="' + esc(b.n) + '" placeholder="เช่น MORRISON" aria-label="ยี่ห้อสี">' + del('brand', bi, f.brands.length) + (star && f.sizes.length > 1 ? '<button class="btn2 sm" style="margin-left:auto;flex:0 0 auto" data-a="smxfill" data-b="' + bi + '"' + at + ' title="เติมเฉพาะช่องที่ยังว่าง">คิดราคาจากราคา 1 ลิตรให้ก่อน (แก้ทีหลังได้)</button>' : '') + '</div>' +
       '<div class="scroll"><table class="tbl mxt"><tr><th>ราคา (บาท)</th>' + f.sizes.map((z) => '<th class="r">' + esc(z.n || '-') + '</th>').join('') + '</tr>' +
@@ -6356,7 +6533,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-18a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-19a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7781,12 +7958,14 @@ const ACT = {
   },
   mixpick: (d) => { S.mix.pick = MIXRES[Number(d.n)]; drawGrid(); },
   mixunpick: () => { S.mix.pick = null; drawGrid(); },
+  rcpick: (d) => { S.mix.rc = d.n; S.mix.rq = ''; drawGrid(); },
+  rcunpick: () => { S.mix.rc = ''; drawGrid(); setTimeout(() => { const x = $('#rcq'); if (x) x.focus(); }, 30); },
   mixmanual: () => { S.mix.manual = !S.mix.manual; S.mix.pick = null; drawGrid(); },
   mixtype: (d) => { S.mix.type = d.n; drawGrid(); },
   mixsize: (d) => { S.mix.size = Number(d.n); S.mix.sizeCustom = ''; drawGrid(); },
   mixadd: () => mixAdd(),
   mixpb: (d) => { S.mix.pb = Number(d.n); S.mix.priceEdited = false; drawGrid(); },
-  mixty: (d) => { S.mix.ty = Number(d.n); S.mix.priceEdited = false; drawGrid(); },
+  mixty: (d) => { if (S.mix.ty !== Number(d.n)) { S.mix.rc = ''; S.mix.rq = ''; } S.mix.ty = Number(d.n); S.mix.priceEdited = false; drawGrid(); },
   mixsz: (d) => { S.mix.sz = d.n === 'c' ? 'c' : Number(d.n); S.mix.priceEdited = false; drawGrid(); },
   mixcar: (d) => { S.mix.brand = d.n; drawGrid(); },
   mixprod: (d) => { S.mix.prodKey = d.k; S.mix.price = ''; drawGrid(); },
@@ -8215,7 +8394,13 @@ const ACT = {
   pdelgo: (d, el) => { if ($('#pdel_ok').value.trim() !== 'ลบ') { toast('พิมพ์คำว่า ลบ ให้ถูกก่อน', true); return; } const B = S.bo, ks = Object.keys(B.pdel || {}).filter((k) => B.pdel[k]); closeModal();
     ks.forEach((k) => { if (B.drafts) delete B.drafts[k]; }); B.pdel = {}; if (B.pf && ks.includes(B.pf.orig)) { B.pf = null; B.pk = ''; }
     const keep = B.prods; B.prods = B.prods.filter((p) => !ks.includes(p.key)); drawBoProducts(); // หายจากรายการทันที
-    bgRun('ลบสินค้า ' + ks.length + ' รายการ', () => call('boDeleteProducts', S.pin, ks).then((r) => { toast('ลบสินค้าแล้ว ' + r.count + ' รายการ'); if (S.bo.page === 'สินค้าและราคา') boProducts(); loadInit(true); }).catch((e) => { if (B.prods.length < keep.length) { B.prods = keep; drawBoProducts(); } throw e; })); },
+    B.pdelKeys = ks;
+    bgRun('ลบสินค้า ' + ks.length + ' รายการ', () => call('boDeleteProducts', S.pin, ks).then((r) => { toast('ลบสินค้าแล้ว ' + r.count + ' รายการ'); if (S.bo.page === 'สินค้าและราคา') boProducts(); loadInit(true); }).catch((e) => { if (B.prods.length < keep.length) { B.prods = keep; drawBoProducts(); }
+      const m = /^RCUSED:(.*)$/.exec((e && e.message) || ''); if (m) { let L = []; try { L = JSON.parse(m[1]); } catch (x) {}
+        openModal('<h2>สินค้านี้ยังใช้อยู่ในสูตรสี</h2><div>' + L.map((r) => '<b class="mono">' + esc(r.code) + '</b> ' + esc(r.name || '') + ' <span class="mute">(' + esc(r.type) + ')</span>').join('<br>') + '</div><div class="mute" style="font-size:13.5px">ถ้าลบต่อ สูตรเหล่านี้จะไม่ตัดสต็อกตัวที่ลบ · แนะนำให้แก้สูตรก่อน</div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยังไม่ลบ</button><button class="btn2" style="flex:1;color:var(--bad)" data-a="pdelforce">ลบต่อ</button></div>');
+        throw new Error('ยังไม่ได้ลบ · สินค้านี้ใช้อยู่ในสูตรสี'); } throw e; })); },
+  pdelforce: () => { const B = S.bo, ks = B.pdelKeys || []; closeModal(); if (!ks.length) return; B.prods = B.prods.filter((p) => !ks.includes(p.key)); drawBoProducts();
+    bgRun('ลบสินค้า ' + ks.length + ' รายการ', () => call('boDeleteProducts', S.pin, ks, true).then((r) => { toast('ลบสินค้าแล้ว ' + r.count + ' รายการ'); boProducts(); loadInit(true); })); },
   cck: (d) => { const B = S.bo; B.cdel = B.cdel || {}; B.cdel[d.n] = !B.cdel[d.n]; drawBoCats(); },
   cckall: () => { const B = S.bo; B.cdel = B.cdel || {}; const all = B.cats.every((c) => B.cdel[c.old || c.name]); B.cats.forEach((c) => { B.cdel[c.old || c.name] = !all; }); drawBoCats(); },
   cckclear: () => { S.bo.cdel = {}; drawBoCats(); },
@@ -8326,11 +8511,12 @@ const ACT = {
   chadd: () => { const ch = S.bo.pf.sub.chain; ch.steps.push({ per: '', n: '' }); S.bo.pf.sub.pr = []; drawBoProducts(); updPending(); const xs = document.querySelectorAll('[data-i="ch"][data-f="per"]'); if (xs.length) xs[xs.length - 1].focus(); },
   chdel: () => { const ch = S.bo.pf.sub.chain; ch.steps.pop(); S.bo.pf.sub.pr = []; drawBoProducts(); updPending(); },
   chdef: (d) => { S.bo.pf.sub.chain.def = d.n; drawBoProducts(); updPending(); },
-  boopen: () => { S.bo.bopt = { mode: '', round: '', exp: 'keep', days: '' }; boOptModal(); },
-  bomode: (d) => { const O = S.bo.bopt, r = $('#bo_round'), dd = $('#bo_days'); if (r) O.round = r.value; if (dd) O.days = dd.value; O.mode = d.n; boOptModal(); },
-  boexp: (d) => { const O = S.bo.bopt, r = $('#bo_round'), dd = $('#bo_days'); if (r) O.round = r.value; if (dd) O.days = dd.value; O.exp = d.n; boOptModal(); if (d.n === 'set') setTimeout(() => { const x = $('#bo_days'); if (x) x.focus(); }, 30); },
+  boopen: () => { S.bo.bopt = { mode: '', round: '', exp: 'keep', days: '', gw: '' }; boOptModal(); },
+  bomode: (d) => { const O = S.bo.bopt, r = $('#bo_round'), dd = $('#bo_days'), gi = $('#bo_gw'); if (gi) O.gw = gi.value; if (r) O.round = r.value; if (dd) O.days = dd.value; O.mode = d.n; boOptModal(); },
+  boexp: (d) => { const O = S.bo.bopt, r = $('#bo_round'), dd = $('#bo_days'), gi = $('#bo_gw'); if (gi) O.gw = gi.value; if (r) O.round = r.value; if (dd) O.days = dd.value; O.exp = d.n; boOptModal(); if (d.n === 'set') setTimeout(() => { const x = $('#bo_days'); if (x) x.focus(); }, 30); },
   bogo: (d, el) => { const O = S.bo.bopt, ks = Object.keys(S.bo.pdel || {}).filter((k) => S.bo.pdel[k]); const r = $('#bo_round'), dd = $('#bo_days');
     const opt = {}; if (O.mode) { opt.mode = O.mode; if (O.mode === 'ปริมาตร') opt.round = r ? r.value : O.round; }
+    const gwi = $('#bo_gw'); if (gwi && gwi.value.trim()) { const g = nm(gwi.value); if (!(g > 0)) { toast('น้ำหนักต้องมากกว่า 0', true); gwi.focus(); return; } opt.gw = g; }
     if (O.exp === 'none') opt.exp = ''; if (O.exp === 'set') { const v = nm(dd ? dd.value : O.days); if (!(v > 0)) { toast('ใส่จำนวนวันมากกว่า 0', true); if (dd) dd.focus(); return; } opt.exp = v; }
     if (!Object.keys(opt).length) { toast('ยังไม่ได้เลือกว่าจะเปลี่ยนอะไร', true); return; }
     el.disabled = true;
@@ -8377,6 +8563,36 @@ const ACT = {
       f.sizes.forEach((z, si) => { if (!(nm(row[si]) > 0) && nm(z.x) > 0) { row[si] = String(Math.ceil(per * nm(z.x) / 10 - 1e-9) * 10); n++; } }); });
     if (!n) { toast('ไม่มีช่องว่างให้เติม หรือยังไม่มีราคาขนาดไหนเลย', true); return; }
     markDirty(); drawBoCats(); toast('เติมราคาให้ ' + n + ' ช่อง (ปัดขึ้นเป็นสิบ) · ตรวจแล้วกดบันทึกทั้งหมด'); },
+  smxrct: (d, el) => { markDirty(); const f = mixNorm(S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]), t = el.dataset.t; f.rct = (f.rct || []).filter((x) => f.types.indexOf(x) >= 0); const i = f.rct.indexOf(t); if (i >= 0) f.rct.splice(i, 1); else f.rct.push(t); drawBoCats(); },
+  smxrc: (d, el) => rcmOpen(S.bo.cats[Number(d.n)].name, el.dataset.t),
+  rcmnew: () => { const M = RCM(); M.sel = null; M.ed = rcmEdOf(null); rcmDraw(); setTimeout(() => { const x = document.querySelector('[data-i="rce"][data-f="code"]'); if (x) x.focus(); }, 30); },
+  rcmsel: (d) => { const M = RCM(); M.sel = d.n; M.ed = rcmEdOf(M.list.find((r) => r.code === d.n)); M.delAsk = false; rcmDraw(); },
+  rciadd: () => { RCM().ed.ing.push({ key: '', m: 'g', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcidel: (d) => { const E = RCM().ed; E.ing.splice(Number(d.n), 1); if (!E.ing.length) E.ing.push({ key: '', m: 'g', v: '', part: '' }); const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcmsave: (d, el) => { const M = RCM(), E = M.ed; if (!E) return;
+    if (!E.code.trim()) { toast('ใส่รหัสสูตรก่อน', true); return; }
+    const rows = E.ing.filter((x) => x.key || x.txt || String(x.v).trim());
+    if (rows.some((x) => !x.key)) { toast('มีแถวที่ยังไม่ได้เลือกสินค้า (พิมพ์แล้วเลือกจากรายการ)', true); return; }
+    if (!rows.length || rows.some((x) => !(nm(x.v) > 0))) { toast('ใส่จำนวนของทุกแถว', true); return; }
+    const gwSet = {}; for (const x of rows) { if (x.m !== 'g') continue; const p = rcmProd(x.key); if (nm(p.gw) > 0) continue; const g = nm(M.gw[x.key]); if (!(g > 0)) { toast('ใส่น้ำหนักต่อหน่วยของ ' + p.name + ' ก่อน', true); return; } gwSet[x.key] = g; }
+    const rec = { cat: M.cat, type: M.type, code: E.code.trim(), name: E.name.trim(), per: nm(E.per) || 1, ing: rows.map((x) => { const o = { key: x.key }; o[x.m === 'g' ? 'g' : 'q'] = nm(x.v); if (String(x.part) !== '') o.part = x.part; return o; }) };
+    const orig = M.sel ? { cat: M.cat, type: M.type, code: M.sel } : null;
+    el.disabled = true;
+    Object.keys(gwSet).reduce((pr, k) => pr.then(() => call('boBulkOpt', S.pin, [k], { gw: gwSet[k] }).then(() => { const p = rcmProd(k); if (p) p.gw = gwSet[k]; })), Promise.resolve())
+      .then(() => call('boSaveRecipe', S.pin, rec, orig)).then(() => {
+        const i = M.list.findIndex((r) => r.code === M.sel); const nr = Object.assign({}, rec); if (i >= 0) M.list[i] = nr; else M.list.push(nr);
+        M.sel = rec.code; M.ed = rcmEdOf(nr); M.gw = {}; toast('บันทึกสูตร ' + rec.code + ' แล้ว'); rcmDraw(); loadInit(true); })
+      .catch((e) => { el.disabled = false; boFail(e); }); },
+  rcmdel: (d, el) => { const M = RCM(); if (!M.sel) return; if (!M.delAsk) { M.delAsk = true; el.textContent = 'กดอีกครั้งเพื่อลบ ' + M.sel; return; }
+    el.disabled = true; const code = M.sel;
+    call('boDeleteRecipe', S.pin, M.cat, M.type, code).then(() => { M.list = M.list.filter((r) => r.code !== code); M.sel = null; M.ed = null; M.delAsk = false; toast('ลบสูตร ' + code + ' แล้ว'); rcmDraw(); loadInit(true); }).catch((e) => { el.disabled = false; boFail(e); }); },
+  rcimpx: () => { RCM().imp = null; rcmDraw(); },
+  rcimpgo: (d, el) => { const M = RCM(), I = M.imp, B = rcImpBuild(), ok = B.list.filter((r) => r.ing.length && r.ing.every((x) => x.key));
+    if (!ok.length) return; el.disabled = true; el.textContent = 'กำลังนำเข้า…';
+    call('boImportRecipes', S.pin, M.cat, M.type, nm(I.per) || 1, ok.map((r) => ({ code: r.code, name: r.name, ing: r.ing.map((x) => ({ key: x.key, g: x.g })) })))
+      .then((res) => call('boRecipes', S.pin).then((r) => { M.list = r.list.filter((x) => x.cat === M.cat && x.type === M.type); M.imp = null; M.sel = null; M.ed = null; rcmDraw(); loadInit(true);
+        toast('นำเข้าแล้ว: ใหม่ ' + res.added + ' · แทนที่ ' + res.updated + (res.skipped ? ' · ข้าม ' + res.skipped : '') + ' สูตร'); }))
+      .catch((e) => { el.disabled = false; el.textContent = 'นำเข้าอีกครั้ง'; boFail(e); }); },
   smxadd: (d, el) => { markDirty(); const f = mixNorm(S.bo.cats[Number(d.n)].subs[Number(el.dataset.j)]);
     if (d.w === 'type') f.types.push('ประเภท ' + (f.types.length + 1)); else if (d.w === 'size') f.sizes.push({ n: '', x: '' }); else f.brands.push({ n: '', p: [] });
     drawBoCats(); },
@@ -8695,6 +8911,13 @@ const INP = {
   imglogot: (v) => { IMGS.style.logoText = v; S.bo.imgp.dirty = true; imgPrev(); },
   q: (v) => { S.q = v; drawCats(); drawGrid(); },
   mixq: (v) => { S.mix.q = v; const x = $('[data-a="mixqclr"]'); if (x) x.hidden = !v; drawMixRes(); },
+  stpq: (v) => { S.mix.rq = v; rcResDraw(catMix(S.cat)); },
+  rcmq: (v) => { const M = RCM(); M.q = v; const q = rcNorm(v), ql = v.trim().toLowerCase(), b = $('#rcmll'); if (b) b.innerHTML = rcmListHtml(M.list.filter((r) => !q || rcNorm(r.code).includes(q) || String(r.name || '').toLowerCase().includes(ql)).sort((a, c) => a.code.localeCompare(c.code, 'th', { numeric: true }))); },
+  rce: (v, el) => { RCM().ed[el.dataset.f] = v; },
+  rciv: (v, el) => { const M = RCM(), k = Number(el.dataset.k), x = M.ed.ing[k]; x.v = v; rcmTot(); const p = rcmProd(x.key), c = $('#rcmc' + k), gw = p ? (nm(M.gw[x.key]) || nm(p.gw)) : 0;
+    if (c && p && x.m === 'g' && gw > 0) { const sp = c.querySelector('span.mono'); if (sp) sp.textContent = '= ' + fq(Math.round(nm(v) / gw * 1000) / 1000) + ' ' + (p.unit || '') + ' / ' + fq(nm(M.ed.per) || 1) + ' ลิตร'; } },
+  rcgw: (v, el) => { RCM().gw[el.dataset.k] = v; },
+  rcimper: (v) => { RCM().imp.per = v; },
   mixpq: (v) => { S.mix.pq = v; const b = $('#mixprods'); if (b) b.innerHTML = mixProdButtons(mixProds().filter((p) => (p.name + ' ' + p.code).toLowerCase().includes(v.trim().toLowerCase()))); },
   mixcode: (v) => { S.mix.code = v; }, mixname: (v) => { S.mix.name = v; }, mixnote: (v) => { S.mix.note = v; },
   mixsizec: (v) => { S.mix.sizeCustom = v; if (!S.mix.priceEdited) { S.mix.price = String(mixDefaultPrice()); const p = $('#mixprice'); if (p) p.value = S.mix.price; } document.querySelectorAll('[data-a="mixsize"]').forEach((b) => b.classList.toggle('on', v === '' && Number(b.dataset.n) === S.mix.size)); },
@@ -8848,6 +9071,15 @@ const CHG = {
   drf: (el) => { S.bo.dr.f = el.value; drawDrawer(); },
   sortcat: (el) => { const O = S.bo.sort; if (O.dirty) { el.value = O.cat; toast('กดบันทึกลำดับหมวด ' + O.cat + ' ก่อน แล้วค่อยเปลี่ยนหมวด', true); return; } S.bo.sort = { cat: el.value, keys: sortKeysOf(el.value), dirty: false }; openSort(); },
   pfold: (el) => { S.bo.pf.sub.folder = el.value; },
+  rcip: (el) => { const M = RCM(), x = M.ed.ing[Number(el.dataset.k)], p = rcmFind(el.value); if (p) { x.key = p.key; x.txt = ''; if (x.m === 'g' && !(nm(p.gw) > 0) && !p.unit) x.m = 'g'; } else { x.key = ''; x.txt = el.value; } x.part = ''; const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcim: (el) => { const M = RCM(); M.ed.ing[Number(el.dataset.k)].m = el.value; const e = $('#rcme'); if (e) e.innerHTML = rcmEdHtml(); },
+  rcipart: (el) => { RCM().ed.ing[Number(el.dataset.k)].part = el.value; },
+  rcfile: (el) => { const f = el.files && el.files[0]; if (!f) return; const M = RCM(); toast('กำลังอ่านไฟล์ ' + f.name + '…');
+    rcReadFile(f).then((rows) => { if (!rows.length) throw new Error('ไฟล์ว่าง'); const g = rcGuess(rows); M.imp = { file: f.name, rows: rows, map: g.map, head: g.head, per: '1', fix: {} }; rcmDraw(); })
+      .catch((e) => toast('อ่านไฟล์ไม่ได้: ' + ((e && e.message) || e), true)); },
+  rcimap: (el) => { RCM().imp.map[el.dataset.f] = Number(el.value); rcmDraw(); },
+  rcihead: (el) => { RCM().imp.head = el.checked; rcmDraw(); },
+  rcifix: (el) => { const I = RCM().imp, p = rcmFind(el.value); if (p) I.fix[el.dataset.n] = p.key; else delete I.fix[el.dataset.n]; rcmDraw(); },
   pkf: (el) => { S.bo.pf.sub.f = el.value; S.bo.pf.sub.pr = []; S.bo.pf.sub.st = []; S.bo.pf.sub.mode = 'set'; drawBoProducts(); },
 
   pimg: (el) => uploadImg(el),
