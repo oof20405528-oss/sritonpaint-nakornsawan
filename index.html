@@ -265,6 +265,33 @@ tr.cuhid td{opacity:.55;background:#fafafa}.cuhp{background:#fef3c7;color:#b4530
 .ovor span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovor em{font-style:normal;color:var(--bad);font-size:11.5px;font-weight:600}.ovor b{font-weight:600;white-space:nowrap}
 @media (max-width:1100px){.ovg{grid-template-columns:repeat(2,minmax(0,1fr))}.ovol{grid-template-columns:1fr}}
 @media (max-width:760px){.ovhero>b{font-size:36px}.ovt b{font-size:21px}.ovt{padding:12px 14px}.ovcat,.ovowe,.ovlow{grid-row:auto}.ovlow{flex-wrap:wrap}.ovcr{grid-template-columns:minmax(70px,100px) 1fr 74px;gap:8px}.ovol{max-height:none}}
+
+.bhdw{position:relative;display:inline-flex}
+.bhpop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bhpq{display:flex;gap:6px;flex-wrap:wrap}.bhpop .inp{width:100%;cursor:pointer}.bhpb{display:flex;gap:8px}.bhpb>*{flex:1}
+@media (max-width:760px){.bhpop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;border-radius:18px 18px 0 0;padding:16px 16px 22px}.bhpb .btn{height:48px}}
+
+/* ---- ลิ้นชักเก็บเงิน (แบบ 3 · ส้ม) ---- */
+.shiftwrap{max-width:none}
+.shhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.shhead h2{margin:0;font:700 24px Prompt}.shhead .ink{color:var(--ink)}
+.shpill{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;background:#dcfce7;color:#15803d}.shpill.off{background:#f1f2f4;color:#6b7280}
+.shg{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.shtl{padding:16px 18px}.shth{display:flex;align-items:baseline;margin-bottom:6px}.shth h3,.shsum h3{margin:0 0 10px;font:700 16px Prompt}.shth .mute{margin-left:auto;font-size:13px}
+.shev{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}
+.shet{color:var(--mute);font-size:13px}
+.shdot{position:relative;align-self:stretch;display:flex;justify-content:center}.shdot::before{content:'';width:14px;height:14px;border-radius:50%;margin-top:14px;z-index:1}.shdot::after{content:'';position:absolute;top:32px;bottom:-10px;width:2px;background:#e5e7eb}.shdot.last::after{display:none}
+.shdot.g::before{background:#15803d;box-shadow:0 0 0 4px #dcfce7}.shdot.r::before{background:#b91c1c;box-shadow:0 0 0 4px #fee2e2}.shdot.o::before{background:#ea580c;box-shadow:0 0 0 4px #ffedd5}
+.shec{padding:10px 14px;border-radius:12px;min-width:0}.shec small{display:block;color:var(--mute);font-size:12.5px}.shev.agg .shec{background:#fff7ed;border-color:#fed7aa}
+.shp{color:#15803d;white-space:nowrap}.shn{color:#b91c1c;white-space:nowrap}
+.shio{display:flex;gap:8px;margin-top:12px}.shio .btn2{flex:1;height:44px}.shnote{text-align:center;margin-top:12px;font-size:13px}
+.shside{display:flex;flex-direction:column;gap:14px}
+.shexp{border:2px solid #ea580c;padding:18px 20px;display:flex;flex-direction:column;gap:2px}.shexp small{color:var(--mute);font-size:12.5px}.shexp>b{font-size:44px;font-weight:700;color:#ea580c;line-height:1.2}.shexp>span{color:var(--mute);font-size:13px}
+.btn.shgo{background:#ea580c;border-color:#ea580c;height:54px;font-size:17px;margin-top:14px;border-radius:12px}.btn.shgo:hover{background:#c2410c}
+.shsum{padding:16px 18px}.shrw{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f1f3}
+.shm{display:flex;flex-direction:column;gap:8px;margin-top:10px}.shmr{display:flex;justify-content:space-between;font-size:13.5px}.shmr i{font-style:normal}.shmb{height:8px;background:#f1f2f4;border-radius:4px;margin-top:4px;overflow:hidden}.shmb i{display:block;height:100%;border-radius:4px}
+.shopen{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px;text-align:center;max-width:520px;margin:20px auto}.shbig{font-size:42px}.shopen>b{font:700 20px Prompt}.shopen .shgo{width:100%}
+@media (max-width:1000px){.shg{grid-template-columns:1fr}}
+@media (max-width:760px){.shev{grid-template-columns:44px 18px minmax(0,1fr) auto;gap:6px}.shexp>b{font-size:36px}.shhead h2{font-size:20px}}
 </style>
 <style>
 :root{--ink:#15171c;--mute:#5d636e;--line:#e2e4e8;--soft:#f3f4f6;--acc:#c2361a;--accs:#fff1ec;--ok:#1d6b3f;--oks:#e9f6ee;--warn:#8a4600;--warns:#fff4e5;--bad:#b3261e;--bads:#fbe9e7}
@@ -605,7 +632,7 @@ main{padding:16px 20px 32px;width:100%}
 .whogrid button:disabled{opacity:.45}
 .whogrid button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mechip{border:1px solid #d4d7dc;border-radius:999px;background:#fff;padding:6px 12px;font-size:14px;white-space:nowrap}
-.shiftwrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:8px 0 40px}
+.shiftwrap{max-width:none;margin:0 auto;display:flex;flex-direction:column;gap:0;padding:8px 0 40px}
 .shead{display:flex;align-items:center;gap:8px}
 .scard{display:flex;flex-direction:column;gap:10px}
 .btn2.big,.btn.big{min-height:56px;font-size:17px;width:100%}
@@ -1968,24 +1995,42 @@ function drawShift() {
   const r = S.shift, el = $('#shiftv'); if (!el || !r) return;
   if (!r.on) { el.innerHTML = '<div class="empty">ระบบกะและพนักงานปิดอยู่</div>'; return; }
   const can = r.isMain, cur = r.cur, s = cur && cur.sum;
-  const row = (a, b, strong, cls) => '<div class="srow2' + (strong ? ' strong' : '') + '"><span>' + a + '</span><span class="mono ' + (cls || '') + '">' + b + '</span></div>';
-  const btns = can ? (cur ? '<button class="btn2 big" data-a="shcash">การจัดการเงินสด</button><button class="btn2 big" data-a="shclose">ปิดกะ</button>' : '<button class="btn big" data-a="shopen">เปิดกะ</button>') : '<div class="mute" style="text-align:center">ปุ่มเปิดกะ ปิดกะ และจัดการเงินสด ใช้ได้ที่คอมเครื่องหลัก</div>';
-  el.innerHTML = '<div class="shead"><h2 style="margin:0;flex:1">ลิ้นชักเก็บเงิน</h2><button class="qbtn" data-a="shhist" aria-label="ประวัติ" title="ประวัติเงินเข้าออกและกะ">🕘</button></div>' +
-    '<section class="card scard">' + btns +
-    (cur ? '<div class="sinfo"><span>กะที่ ' + r.no + '</span><span>เปิดแล้ว: <b>' + esc(cur.openBy) + '</b> · ' + esc(cur.openAt) + '</span></div>' : '<div class="sinfo"><span>ยังไม่ได้เปิดกะ</span>' + (r.last ? '<span>กะล่าสุดปิดโดย ' + esc(r.last.closeBy) + ' · ' + esc(r.last.closeAt) + (r.last.diff ? ' · ' + (r.last.diff < 0 ? 'ขาด ' : 'เกิน ') + fm(Math.abs(r.last.diff)) : ' · เงินตรง') + '</span>' : '') + '</div>') + '</section>' +
-    (s ? '<section class="card scard"><h3 class="sh3">ลิ้นชักเก็บเงิน</h3>' +
-      row('เงินสดเริ่มต้นเปิดกะ', fm(s.start)) + row('ชำระเงินสด', fm(s.cashSales)) + (s.debtCash ? row('รับชำระหนี้เงินสด', fm(s.debtCash)) : '') + row('คืนเงินสด', s.refunds ? '−' + fm(s.refunds) : fm(0)) +
-      row('จ่ายเงินเข้า', fm(s.cashIn)) + row('จ่ายออก', s.cashOut ? '−' + fm(s.cashOut) : fm(0)) + row('<b>เงินที่คาดไว้</b>', '<b>' + fm(s.expected) + '</b>', true) + '</section>' +
-      '<section class="card scard"><h3 class="sh3">สรุปยอดขาย</h3>' + row('<b>ยอดขาย</b>', '<b>' + fm(s.gross) + '</b>', true) + row('คืนเงิน', s.refundAll ? '−' + fm(s.refundAll) : fm(0)) + row('ส่วนลด', s.disc ? '−' + fm(s.disc) : fm(0)) +
-      row('<b>รายได้รวม</b>', '<b>' + fm(s.net) + '</b>', true) + row('ภาษี', fm(s.vat)) + row('จำนวนบิล', String(s.bills)) +
-      Object.keys(s.byMethod).filter((k) => s.byMethod[k]).map((k) => row(esc(k), fm(s.byMethod[k]), false, 'mute')).join('') + '</section>' : '');
+  const hist = '<button class="btn2 shh" data-a="shhist">🕘 ประวัติ</button>';
+  if (!cur) {
+    el.innerHTML = '<div class="shhead"><h2>ลิ้นชักเก็บเงิน</h2><span class="shpill off">● ยังไม่ได้เปิดกะ</span>' + (r.last ? '<span class="mute">กะล่าสุดปิดโดย <b class="ink">' + esc(r.last.closeBy) + '</b> · ' + esc(r.last.closeAt) + (r.last.diff ? ' · ' + (r.last.diff < 0 ? 'ขาด ' : 'เกิน ') + fm(Math.abs(r.last.diff)) : ' · เงินตรง') + '</span>' : '') + '<span style="flex:1"></span>' + hist + '</div>' +
+      '<section class="card shopen"><span class="shbig">💵</span><b>เริ่มกะใหม่</b><span class="mute">นับเงินทอนในลิ้นชักตอนเริ่มกะ แล้วกดเปิดกะ</span>' + (can ? '<button class="btn shgo" data-a="shopen">เปิดกะ</button>' : '<span class="mute">ปุ่มเปิดกะ ใช้ได้ที่คอมเครื่องหลัก</span>') + '</section>';
+    return;
+  }
+  const mins = cur.openTs ? Math.max(0, Math.round((Date.now() - cur.openTs) / 60000)) : null;
+  const ela = mins == null ? '' : ' (' + (mins >= 60 ? Math.floor(mins / 60) + ' ชม. ' : '') + (mins % 60) + ' นาที)';
+  const tm = String(cur.openAt || '').replace(/^.*\s(\d{1,2}:\d{2}).*$/, '$1');
+  // ไทม์ไลน์: เปิดกะ → เงินเข้า-ออก (เรียงตามเวลา) · ยอดขายเงินสดรวมเป็นบรรทัดเดียว
+  const ev = [{ t: tm, k: 'เปิดกะ', r: 'เงินเริ่มต้น', by: cur.openBy, v: s.start }];
+  (s.moves || []).forEach((m) => ev.push({ t: m.at, k: MVLAB[m.type] || m.type, r: m.reason, by: m.staff, v: MVIN[m.type] || m.type === 'นำเงินเข้า' ? m.amount : -m.amount }));
+  const inc = r2(nm(s.cashSales) + nm(s.debtCash));
+  const agg = inc ? { agg: 1, t: 'ทั้งวัน', k: 'ขายเงินสด ' + (s.cashBills || 0) + ' บิล', r: s.debtN ? 'รับชำระหนี้เงินสด ' + s.debtN + ' รายการ' : '', v: inc } : null;
+  if (agg) ev.splice(Math.min(2, ev.length), 0, agg);
+  if (s.refunds) ev.push({ t: 'ทั้งวัน', k: 'คืนเงินสด', r: 'ยกเลิกบิล ' + (s.voidCash || 0) + ' บิล', v: -s.refunds, agg: 1 });
+  const evh = ev.map((e, i) => '<div class="shev' + (e.agg ? ' agg' : '') + '"><span class="mono shet">' + esc(e.t) + '</span><span class="shdot ' + (e.agg && e.v > 0 ? 'o' : e.v >= 0 ? 'g' : 'r') + (i === ev.length - 1 ? ' last' : '') + '"></span><div class="card shec"><b>' + esc(e.k) + '</b>' + (e.r ? ' <span class="mute">· ' + esc(e.r) + '</span>' : '') + (e.by ? '<small>โดย ' + esc(e.by) + '</small>' : '') + '</div><b class="mono ' + (e.v >= 0 ? 'shp' : 'shn') + '">' + (e.v >= 0 ? '+' : '−') + fm(Math.abs(e.v)) + '</b></div>').join('');
+  const row = (a, b, strong) => '<div class="shrw' + (strong ? ' st' : '') + '"><span>' + a + '</span><span class="mono">' + b + '</span></div>';
+  const neg = (v) => v ? '−' + fm(v) : fm(0);
+  const MC = { 'เงินสด': '#15803d', 'โอน/พร้อมเพย์': '#2563eb', 'ค้างชำระ': '#b91c1c', 'เครดิตอู่': '#b91c1c', 'บัตร': '#7c3aed' };
+  const meth = Object.keys(s.byMethod).filter((k) => s.byMethod[k]), mmax = Math.max.apply(null, meth.map((k) => s.byMethod[k]).concat([1]));
+  const f0 = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  el.innerHTML = '<div class="shhead"><h2>ลิ้นชักเก็บเงิน</h2><span class="shpill">● กะที่ ' + r.no + ' เปิดอยู่</span><span class="mute">เปิดโดย <b class="ink">' + esc(cur.openBy) + '</b> · ' + esc(tm) + ela + '</span><span style="flex:1"></span>' + hist + '</div>' +
+    '<div class="shg"><section class="card shtl"><div class="shth"><h3>ไทม์ไลน์กะนี้</h3><span class="mute">ล่าสุดอยู่ล่างสุด</span></div>' + evh +
+      (can ? '<div class="shio"><button class="btn2" data-a="shcashin">⬇️ จ่ายเงินเข้า</button><button class="btn2" data-a="shcashout">⬆️ จ่ายออก</button></div>' : '<div class="mute shnote">ปุ่มจ่ายเงินเข้า/ออก และปิดกะ ใช้ได้ที่คอมเครื่องหลัก</div>') + '</section>' +
+    '<div class="shside"><section class="card shexp"><small>เงินที่คาดไว้ในลิ้นชัก</small><b class="mono">' + fm(s.expected) + '</b><span>เริ่ม ' + f0(s.start) + ' + เงินสด ' + f0(inc) + ' + เข้า ' + f0(s.cashIn) + ' − ออก ' + f0(s.cashOut) + ' − คืน ' + f0(s.refunds) + '</span>' +
+      (can ? '<button class="btn shgo" data-a="shclose">นับเงิน &amp; ปิดกะ</button>' : '') + '</section>' +
+      '<section class="card shsum"><h3>สรุปยอดขาย</h3>' + row('<b>ยอดขาย</b>', '<b>' + fm(s.gross) + '</b>', 1) + row('คืนเงิน', neg(s.refundAll)) + row('ส่วนลด', neg(s.disc)) + row('<b>รายได้รวม</b>', '<b>' + fm(s.net) + '</b>', 1) + row('ภาษี', fm(s.vat)) + row('จำนวนบิล', String(s.bills)) +
+      '<div class="shm">' + meth.map((k) => { const c = MC[k] || '#6b7280'; return '<div><div class="shmr"><span><i style="color:' + c + '">●</i> ' + esc(k === 'ค้างชำระ' || k === 'เครดิตอู่' ? k + ' (เครดิต)' : k) + '</span><b class="mono">' + fm(s.byMethod[k]) + '</b></div><div class="shmb"><i style="width:' + (s.byMethod[k] / mmax * 100) + '%;background:' + c + '"></i></div></div>'; }).join('') + '</div></section></div></div>';
 }
-function shiftModal(kind) {
+function shiftModal(kind, only) {
   const r = S.shift, s = r && r.cur && r.cur.sum;
   if (kind === 'open') openModal('<h2>เปิดกะ</h2><div class="mute">นับเงินสดในลิ้นชักตอนเริ่มกะ</div><label class="lab">เงินสดเริ่มต้น (บาท)<input class="inp mono" id="sh_amt" inputmode="decimal" style="font-size:26px" autofocus></label><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" data-a="shopengo">เปิดกะ</button></div>');
-  else if (kind === 'cash') openModal('<h2>การจัดการเงินสด</h2><label class="lab">จำนวนเงิน (บาท)<input class="inp mono" id="sh_amt" inputmode="decimal" style="font-size:26px" autofocus></label><label class="lab">เหตุผล<input class="inp" id="sh_why" placeholder="เช่น ค่าส่งของ / เติมเงินทอน"></label>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + ['ค่าส่งของ', 'จ่ายค่าสินค้า', 'ค่าอาหาร/น้ำ', 'เจ้าของเบิก', 'เติมเงินทอน', 'แลกเหรียญ'].map((x) => '<button class="chip" data-a="shwhy" data-n="' + x + '">' + x + '</button>').join('') + '</div>' +
-    '<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="shcashgo" data-n="นำเงินเข้า">จ่ายเงินเข้า</button><button class="btn2" style="flex:1" data-a="shcashgo" data-n="เบิกเงินออก">จ่ายออก</button></div>' +
+  else if (kind === 'cash') openModal('<h2>' + (only ? MVLAB[only] : 'การจัดการเงินสด') + '</h2><label class="lab">จำนวนเงิน (บาท)<input class="inp mono" id="sh_amt" inputmode="decimal" style="font-size:26px" autofocus></label><label class="lab">เหตุผล<input class="inp" id="sh_why" placeholder="เช่น ค่าส่งของ / เติมเงินทอน"></label>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (only === 'นำเงินเข้า' ? ['เติมเงินทอน', 'แลกเหรียญ'] : only === 'เบิกเงินออก' ? ['ค่าส่งของ', 'จ่ายค่าสินค้า', 'ค่าอาหาร/น้ำ', 'เจ้าของเบิก'] : ['ค่าส่งของ', 'จ่ายค่าสินค้า', 'ค่าอาหาร/น้ำ', 'เจ้าของเบิก', 'เติมเงินทอน', 'แลกเหรียญ']).map((x) => '<button class="chip" data-a="shwhy" data-n="' + x + '">' + x + '</button>').join('') + '</div>' +
+    '<div style="display:flex;gap:8px">' + (only ? '<button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" data-a="shcashgo" data-n="' + only + '">บันทึก' + MVLAB[only] + '</button>' : '<button class="btn2" style="flex:1" data-a="shcashgo" data-n="นำเงินเข้า">จ่ายเงินเข้า</button><button class="btn2" style="flex:1" data-a="shcashgo" data-n="เบิกเงินออก">จ่ายออก</button>') + '</div>' +
     (s && s.moves && s.moves.length ? '<div class="mute" style="font-size:13px">ในกะนี้</div><div class="heldlist" style="max-height:30vh">' + s.moves.slice().reverse().map((m) => '<div style="display:flex;gap:8px;font-size:14px"><span class="mono">' + esc(m.at) + '</span><span style="flex:1">' + esc(MVLAB[m.type] || m.type) + ' · ' + esc(m.reason) + ' · ' + esc(m.staff) + '</span><b class="mono">' + (MVIN[m.type] ? '+' : '−') + fm(m.amount) + '</b></div>').join('') + '</div>' : '') +
     '<button class="btn2" data-a="close">ปิด</button>');
   else if (kind === 'close') openModal('<h2>ปิดกะ</h2><div class="ostrip"><span>เงินที่คาดไว้ <b class="mono">' + fm(s ? s.expected : 0) + '</b></span></div><label class="lab">เงินสดที่นับได้จริง (บาท)<input class="inp mono" id="sh_amt" inputmode="decimal" style="font-size:26px" autofocus></label><div id="sh_diff"></div><div style="display:flex;gap:8px"><button class="btn2" style="flex:1" data-a="close">ยกเลิก</button><button class="btn" style="flex:1" data-a="shclosego">ปิดกะ</button></div>');
@@ -4525,16 +4570,31 @@ function printReceipt(b, isCopy) {
 
 /* ================= ประวัติบิล ================= */
 function renderBills() {
-  const B = S.bills, dsel = /^d:/.test(B.range) ? B.range.slice(2) : '';
+  const B = S.bills, rg = bhRangeOf(B.range);
   $('#view').innerHTML = '<div class="bhbar"><div class="chips">' +
     [['today', 'วันนี้'], ['yesterday', 'เมื่อวาน']].map((r) => '<button class="chip' + (B.range === r[0] ? ' on' : '') + '" data-a="brange" data-n="' + r[0] + '">' + r[1] + '</button>').join('') +
-    '<label class="chip bhdate' + (dsel ? ' on' : '') + '">📅 ' + (dsel ? esc(thDay(dsel)) : 'เลือกวัน') + '<input type="date" data-c="bdate" value="' + esc(dsel) + '" max="' + ymdLocal(new Date()) + '" aria-label="เลือกวัน"></label>' +
+    '<span class="bhdw"><button class="chip bhdate' + (rg ? ' on' : '') + '" data-a="bhpick" aria-haspopup="dialog" aria-expanded="' + !!B.pick + '">📅 ' + (rg ? esc(bhRangeLab(rg)) : 'เลือกวัน') + '</button>' + (B.pick ? bhPickHtml(rg) : '') + '</span>' +
     '</div><input class="inp bhq" data-i="bq" aria-label="ค้นหาบิล" placeholder="🔍 ค้นเลขบิล ชื่อลูกค้า หรือสินค้า" value="' + esc(B.q) + '"></div>' +
     '<div class="bh2"><section class="card bhl" id="blist"></section><section class="card bhr" id="bdet"></section></div>';
   if (!B.list.length && B.range === 'today') { const sn = daySnap('billsSnap'); if (sn) { B.list = sn; B.cache.today = sn; if (!sn.find((b) => b.no === B.sel)) B.sel = sn[0] ? sn[0].no : null; } }
   if (B.list.length) drawBills();
   if (!B.loading) loadBills(!!B.list.length); // อัปเดตเบื้องหลังทุกครั้งที่เปิด
   freshTag(!!B.list.length);
+}
+
+/** ช่วงวันที่ของประวัติบิล: 'd:YYYY-MM-DD' หรือ 'r:YYYY-MM-DD:YYYY-MM-DD' → {a, b} */
+function bhRangeOf(r) { let m = /^d:(\d{4}-\d{2}-\d{2})$/.exec(r || ''); if (m) return { a: m[1], b: m[1] }; m = /^r:(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})$/.exec(r || ''); return m ? { a: m[1], b: m[2] } : null; }
+function bhRangeLab(g) {
+  if (g.a === g.b) return thDay(g.a);
+  const A = new Date(g.a + 'T00:00:00'), Bd = new Date(g.b + 'T00:00:00'), mo = (d) => TH_MONTHS[d.getMonth()].slice(0, 3) + '.';
+  return A.getMonth() === Bd.getMonth() && A.getFullYear() === Bd.getFullYear() ? A.getDate() + '–' + Bd.getDate() + ' ' + mo(Bd) : A.getDate() + ' ' + mo(A) + ' – ' + Bd.getDate() + ' ' + mo(Bd);
+}
+function bhPickHtml(g) {
+  const t = ymdLocal(new Date());
+  return '<div class="bhpop" role="dialog" aria-label="เลือกวันที่"><div class="bhpq">' + [['7', '7 วัน'], ['m', 'เดือนนี้'], ['pm', 'เดือนก่อน']].map((x) => '<button class="chip" data-a="bhquick" data-n="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
+    '<label class="lab">ตั้งแต่<input class="inp" type="date" id="bhfrom" value="' + esc(g ? g.a : t) + '" max="' + t + '"></label>' +
+    '<label class="lab">ถึง <small class="mute">(ไม่ใส่ = วันเดียว)</small><input class="inp" type="date" id="bhto" value="' + esc(g && g.b !== g.a ? g.b : '') + '" max="' + t + '"></label>' +
+    '<div class="bhpb"><button class="btn2" data-a="bhpick">ยกเลิก</button><button class="btn" data-a="bhgo">ดู</button></div></div>';
 }
 function thDay(ymd) { const d = new Date(ymd + 'T00:00:00'); return d.getDate() + ' ' + TH_MONTHS[d.getMonth()].slice(0, 3) + '. ' + (d.getFullYear() + 543); }
 function loadBills(silent) {
@@ -4574,9 +4634,9 @@ const bTime = (b) => { const m = /(\d{1,2}:\d{2})/.exec(b.date || ''); return m 
 function drawBills() {
   const list = billsShown(), pays = paysShown();
   const rows = list.map((b) => ({ ts: b.ts || 0, b: b })).concat(pays.map((p) => ({ ts: p.ts, p: p }))).sort((x, y) => y.ts - x.ts);
-  $('#blist').innerHTML = rows.length ? rows.map((x) => { if (x.p) { const p = x.p; return '<button class="bhrow pay payrow' + ('PAY:' + p.id === S.bills.sel ? ' sel' : '') + '" data-a="bsel" data-n="' + esc('PAY:' + p.id) + '"><span class="mono mute">' + esc(bTime(p)) + '</span><span class="bhc"><b>💰 รับชำระ · ' + esc(p.cust) + '</b><small>' + p.items.map((i) => esc(i.no)).join(', ') + '</small></span><span class="bha"><b class="mono">' + fm(p.total) + '</b><span>' + mPill(p.method) + '</span></span></button>'; }
+  $('#blist').innerHTML = (list.length >= 600 ? '<div class="mute" style="font-size:13px;padding:8px 12px">แสดง 600 บิลล่าสุดของช่วงนี้ · พิมพ์ค้นหาเพื่อหาบิลอื่น</div>' : '') + (rows.length ? rows.map((x) => { if (x.p) { const p = x.p; return '<button class="bhrow pay payrow' + ('PAY:' + p.id === S.bills.sel ? ' sel' : '') + '" data-a="bsel" data-n="' + esc('PAY:' + p.id) + '"><span class="mono mute">' + esc(bTime(p)) + '</span><span class="bhc"><b>💰 รับชำระ · ' + esc(p.cust) + '</b><small>' + p.items.map((i) => esc(i.no)).join(', ') + '</small></span><span class="bha"><b class="mono">' + fm(p.total) + '</b><span>' + mPill(p.method) + '</span></span></button>'; }
     const b = x.b, v = b.status === 'ยกเลิก', its = b.items.map((i) => (i.qty > 1 ? fq(i.qty) + '× ' : '') + i.name).join(', ');
-    return '<button class="bhrow' + (b.no === S.bills.sel ? ' sel' : '') + (v ? ' void' : '') + '" data-a="bsel" data-n="' + esc(b.no) + '"><span class="mono mute">' + esc(bTime(b)) + '</span><span class="bhc"><b>' + esc(b.cust) + '</b><small>' + esc(its) + '</small></span><span class="bha"><b class="mono">' + fm(b.net) + '</b><span>' + mPill(b.method) + (b.status === 'ค้างชำระ' && !/ค้าง|เครดิต/.test(b.method) ? '<span class="bmp" data-m="ค้าง">ค้างจ่าย</span>' : v ? '<span class="bmp" data-m="ยก">ยกเลิกแล้ว</span>' : '') + '</span></span></button>'; }).join('') : '<div class="empty">ไม่มีบิลในวันนี้</div>';
+    return '<button class="bhrow' + (b.no === S.bills.sel ? ' sel' : '') + (v ? ' void' : '') + '" data-a="bsel" data-n="' + esc(b.no) + '"><span class="mono mute">' + esc(bTime(b)) + '</span><span class="bhc"><b>' + esc(b.cust) + '</b><small>' + esc(its) + '</small></span><span class="bha"><b class="mono">' + fm(b.net) + '</b><span>' + mPill(b.method) + (b.status === 'ค้างชำระ' && !/ค้าง|เครดิต/.test(b.method) ? '<span class="bmp" data-m="ค้าง">ค้างจ่าย</span>' : v ? '<span class="bmp" data-m="ยก">ยกเลิกแล้ว</span>' : '') + '</span></span></button>'; }).join('') : '<div class="empty">ไม่มีบิลในช่วงนี้</div>');
   const selPay = String(S.bills.sel || '').indexOf('PAY:') === 0 ? pays.concat((S.bills.paysBy && S.bills.paysBy[S.bills.range]) || []).find((p) => 'PAY:' + p.id === S.bills.sel) : null;
   if (selPay) { $('#bdet').innerHTML = payDetailHtml(selPay); return; }
   const b = S.bills.list.find((x) => x.no === S.bills.sel);
@@ -7138,7 +7198,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-21b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-24a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -8515,6 +8575,8 @@ const ACT = {
       }).catch((e) => { el.disabled = false; fail(e); }); }); },
   shopen: () => shiftModal('open'),
   shcash: () => shiftModal('cash'),
+  shcashin: () => shiftModal('cash', 'นำเงินเข้า'),
+  shcashout: () => shiftModal('cash', 'เบิกเงินออก'),
   shclose: () => shiftModal('close'),
   shwhy: (d) => { $('#sh_why').value = d.n; },
   shopengo: (d, el) => { const a = $('#sh_amt').value.trim(); if (a === '' || !(nm(a) >= 0)) { toast('ใส่เงินสดเริ่มต้น', true); return; }
@@ -8910,8 +8972,16 @@ const ACT = {
   helddel: (d) => { const x = S.held[Number(d.n)]; if (!x) return; if (!S.heldDelAsk || S.heldDelAsk !== d.n) { S.heldDelAsk = d.n; openHeld(); return; } S.held.splice(Number(d.n), 1); S.heldDelAsk = null; LS.set('held', S.held); toast('ลบบิลที่พักไว้แล้ว'); drawCart(); if (S.held.length) openHeld(); else closeModal(); },
   unhold: (d) => { if (S.cart.length) { toast('บิลปัจจุบันยังมีสินค้า กดพักบิลหรือขายให้เสร็จก่อน', true); return; } const h = S.held.splice(Number(d.n), 1)[0]; LS.set('held', S.held); Object.assign(S, { cart: h.cart, custId: h.custId, tier: tierId(h.tier), disc: h.disc, heldOpen: false, edit: h.edit || null }); LS.set('billEdit', S.edit); if (!$('#modal').hidden) closeModal(); toast('เปิดบิลที่พักไว้แล้ว'); drawCart(); drawGrid(); },
   reprintlast: () => { if (S.lastBill) printReceipt(S.lastBill, true); },
+  bhpick: () => { S.bills.pick = !S.bills.pick; renderBills(); if (S.bills.pick && isMob()) { const p = $('.bhpop'); if (p) p.scrollIntoView({ block: 'nearest' }); } },
+  bhquick: (d) => { const n = new Date(), f = ymdLocal, a = new Date(n), b = new Date(n);
+    if (d.n === '7') a.setDate(a.getDate() - 6); else if (d.n === 'm') a.setDate(1); else { a.setMonth(a.getMonth() - 1, 1); b.setDate(0); }
+    S.bills.pick = false; ACT.brange({ n: 'r:' + f(a) + ':' + f(b) }); },
+  bhgo: () => { const a = ($('#bhfrom') || {}).value, b = ($('#bhto') || {}).value || a; if (!a) { toast('เลือกวันที่ก่อน', true); return; }
+    let x = a, y = b; if (y < x) { const t = x; x = y; y = t; }
+    if ((new Date(y) - new Date(x)) / 86400000 > 185) { toast('เลือกได้ไม่เกิน 6 เดือน', true); return; }
+    S.bills.pick = false; ACT.brange({ n: x === y ? 'd:' + x : 'r:' + x + ':' + y }); },
   brange: (d) => {
-    S.bills.range = d.n; S.bills.rt = {}; const c = S.bills.cache[d.n];
+    S.bills.pick = false; S.bills.range = d.n; S.bills.rt = {}; const c = S.bills.cache[d.n];
     S.bills.list = c || []; S.bills.sel = c && c[0] ? c[0].no : null;
     renderBills(); if (c) loadBills(true);
   },
@@ -9850,6 +9920,12 @@ document.addEventListener('dragend', () => { DRAG = null; document.querySelector
 document.addEventListener('drop', (e) => { const r = e.target.closest && e.target.closest('.srow'); if (!r || DRAG == null) return; e.preventDefault(); const O = S.bo.sort, to = Number(r.dataset.i), from = DRAG; DRAG = null; if (from === to) { openSort(); return; } const k = O.keys.splice(from, 1)[0]; O.keys.splice(to, 0, k); O.dirty = true; openSort(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('#cn_name') && !$('#modal').hidden && e.target.closest && e.target.closest('#modal')) { e.preventDefault(); const b = $('[data-a="cnsave"]'); if (b && !b.disabled) b.click(); return; } if (S.pad && !$('#modal').hidden && e.key === 'Enter') { e.preventDefault(); padOk(); } else if (S.qd && $('#qd_qty') && e.key === 'Enter') { e.preventDefault(); qdOk(); } });
 // มือถือ: แตะชื่อรายการในบิล → แก้จำนวน/ปริมาตร + ความคิดเห็น
+/* ช่องวันที่: กดตรงไหนก็เปิดปฏิทิน (Chrome คอมเปิดเฉพาะตอนกดไอคอน) · กดนอกกล่องเลือกวัน = ปิด */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches('input[type=date]') && t.showPicker) { try { t.showPicker(); } catch (x) {} }
+  if (S.bills && S.bills.pick && S.view === 'bills' && !(t.closest && (t.closest('.bhdw') || t.closest('#modal')))) { S.bills.pick = false; renderBills(); }
+});
 document.addEventListener('click', (e) => {
   if (S.view !== 'sell' || !e.target.closest('#cart .lnm')) return;
   const b = e.target.closest('#cart .lwrap').querySelector('.lsum'); if (b) lineEdit(Number(b.dataset.n));
@@ -9926,6 +10002,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('#modal').hidden && !S.saving) { closeModal(); return; }
   if (e.key === 'Enter' && e.target && e.target.id === 'wdcpin') { e.preventDefault(); ACT.wdcgo(); return; }
   if (e.key === 'Escape' && S.view === 'wd' && wdS().costOpen) { wdS().costOpen = false; renderWdCal(); return; }
+  if (S.bills && S.bills.pick && S.view === 'bills') { if (e.key === 'Escape') { e.preventDefault(); S.bills.pick = false; renderBills(); return; } if (e.key === 'Enter' && (e.target.id === 'bhfrom' || e.target.id === 'bhto')) { e.preventDefault(); ACT.bhgo(); return; } }
   if (e.key === 'Enter' && e.target.id === 'wdq') { // ยิงบาร์โค้ด / ผลค้นหาเหลืออันเดียว → ใส่ใบเบิก
     const W = wdS(), q = e.target.value.trim().toLowerCase(), P = (W.data || {}).products || []; if (!q) return;
     const hit = P.filter((p) => String(p.barcode || '').toLowerCase() === q || String(p.code || '').toLowerCase() === q), m = hit.length ? hit : P.filter((p) => (p.name + ' ' + (p.code || '') + ' ' + (p.barcode || '')).toLowerCase().includes(q));
