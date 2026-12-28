@@ -7777,7 +7777,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-28d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-28e'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -10429,9 +10429,17 @@ const ACT = {
   settgl: (d) => { S.bo.setv[d.n] = !S.bo.setv[d.n]; S.bo.setDirty = true; drawSettings(); },
   testprint: () => doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + rcHead('ทดสอบเครื่องพิมพ์') + '<hr><div class="c">ถ้าเห็นใบนี้ออกมาเอง แปลว่าตั้งค่าถูกแล้ว</div><div class="c">' + esc(new Date().toLocaleString('th-TH')) + '</div></div>', 'rc')
 };
+/** ท้ายใบรับเงิน: แต้มที่ได้จากบิลที่จ่ายครบ / แต้มที่รอ / แต้มคงเหลือ (เฉพาะตอนรับชำระ ไม่ใช่พิมพ์ซ้ำ) */
+function payPtsHtml(r) {
+  if (r.re || r.ptsBal == null) return '';
+  const pt = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+  return '<hr>' + (r.pts > 0 ? '<div class="row"><span>ได้แต้มจากบิลที่จ่ายครบ</span><span>+' + pt(r.pts) + '</span></div>' : '') +
+    (r.ptWait > 0 ? '<div class="row"><span>จ่ายครบแล้วจะได้แต้ม</span><span>' + pt(r.ptWait) + '</span></div>' : '') +
+    '<div class="row" style="font-weight:700"><span>แต้มสะสมคงเหลือ</span><span>' + pt(r.ptsBal) + '</span></div>';
+}
 function printPayment(r, kick) {
   doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + rcHead('ใบรับเงิน (ชำระหนี้)' + (r.re ? ' (พิมพ์ซ้ำ)' : '')) + '<div class="row"><span>' + esc(r.date) + '</span><span>' + esc(r.staff || staff()) + '</span></div><div>ลูกค้า: ' + esc(r.cust) + '</div><hr>' +
-    (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div>' + (r.split ? '<div class="row"><span>เงินสด</span><span>' + f2(r.split.cash) + '</span></div><div class="row"><span>โอน/พร้อมเพย์</span><span>' + f2(r.split.transfer) + '</span></div>' : '<div>วิธีรับ: ' + esc(r.method) + '</div>') + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>' + (kick ? '<i data-qzcash></i>' : ''), 'rc');
+    (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div>' + (r.split ? '<div class="row"><span>เงินสด</span><span>' + f2(r.split.cash) + '</span></div><div class="row"><span>โอน/พร้อมเพย์</span><span>' + f2(r.split.transfer) + '</span></div>' : '<div>วิธีรับ: ' + esc(r.method) + '</div>') + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + payPtsHtml(r) + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>' + (kick ? '<i data-qzcash></i>' : ''), 'rc');
 }
 const INP = {
   ortq: (v, el) => { const R = S.ord.rt; R.pick[el.dataset.n] = nm(v); const c = $('#ortcut'); if (c) c.textContent = '−' + fm(ordRtSum().cut); },
