@@ -1424,7 +1424,77 @@ body.sheet .mscrim{display:block;position:fixed;inset:0;background:#15171c80;z-i
 /* ===== คอม: เมนูเป็นแถบไอคอนซ้ายสุด + แผงคิดเงินสูงเต็มจอด้านขวา (แบบ 2) ===== */
 .cdock{display:none;flex-direction:column;gap:10px;margin-top:12px}
 .ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ctiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ctile span{text-align:center;line-height:1.15}.ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctile.heldon,.btn2.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009;font-weight:600}.btn2.vaton{background:#ecfdf3;color:#05603a;border-color:#12b76a}.hbd{position:absolute;top:3px;right:5px;background:#c2361a;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;line-height:18px;padding:0 5px}.vatpop{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:6px}.vatopt{display:flex;align-items:center;gap:10px;border:1.5px solid #d4d7dc;border-radius:10px;padding:9px 11px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.vatopt b{display:block;font-size:14.5px}.vatopt .mute{display:block;font-size:12.5px}.vatopt.on{border-color:var(--ink);background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--ink)}.rrad{width:18px;height:18px;border-radius:50%;border:2px solid #9aa0a8;flex:none}.vatopt.on .rrad{border:6px solid var(--ink)}.lvat{color:#067647;font-weight:600}.cvsum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.cvsum:empty{display:none}.cvsum>div{display:flex;justify-content:space-between;gap:8px}.ctiles .ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctiles .ctile.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009}.vatl{color:#067647;font-weight:600}
+.ctile span{text-align:center;line-height:1.15}.ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctile.heldon,.btn2.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009;font-weight:600}.btn2.vaton{background:#ecfdf3;color:#05603a;border-color:#12b76a}.hbd{position:absolute;top:3px;right:5px;background:#c2361a;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;line-height:18px;padding:0 5px}.vatpop{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:6px}.vatopt{display:flex;align-items:center;gap:10px;border:1.5px solid #d4d7dc;border-radius:10px;padding:9px 11px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.vatopt b{display:block;font-size:14.5px}.vatopt .mute{display:block;font-size:12.5px}.vatopt.on{border-color:var(--ink);background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--ink)}.rrad{width:18px;height:18px;border-radius:50%;border:2px solid #9aa0a8;flex:none}.vatopt.on .rrad{border:6px solid var(--ink)}.lvat{color:#067647;font-weight:600}
+body.thm:not(.vbo) header{background:linear-gradient(100deg,var(--th-h1),var(--th-h2));color:var(--th-ht)}
+body.thm.thpat-stripe:not(.vbo) header{background:repeating-linear-gradient(135deg,var(--th-h1) 0 20px,var(--th-h2) 20px 40px)}
+body.thm.thpat-dots:not(.vbo) header{background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.8px) 0 0/16px 16px,linear-gradient(100deg,var(--th-h1),var(--th-h2))}
+body.thm.thpat-wave:not(.vbo) header{background:radial-gradient(circle at 12px 0,transparent 11px,rgba(255,255,255,.13) 12px,transparent 13px) 0 100%/24px 14px repeat-x,linear-gradient(100deg,var(--th-h1),var(--th-h2))}
+body.thm.thpat-shine:not(.vbo) header{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%) 0 0/250% 100%,linear-gradient(100deg,var(--th-h1),var(--th-h2))}
+body.thm.thpat-shine.thlv-full:not(.vbo) header,body.thm.thpat-shine.thlv-mid:not(.vbo) header{animation:thshine 6s linear infinite}
+@keyframes thshine{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
+body.thm:not(.vbo) header h1,body.thm:not(.vbo) header h1 small,body.thm:not(.vbo) header>.lab{color:inherit}
+body.thm:not(.vbo) header h1 small{opacity:.82}
+body.thm:not(.vbo) header nav.tabs{background:rgba(255,255,255,.16)}
+body.thm:not(.vbo) header nav.tabs button{color:inherit}
+body.thm:not(.vbo) header nav.tabs button.on{background:#fff;color:var(--ink)}
+body.thm.vsell{background:var(--th-bg)}
+.thgreet{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px;flex:0 1 auto}
+body.vbo .thgreet,body.vbo .thgar{display:none}
+@media (max-width:900px){.thgreet{display:none}}
+body.thm.thc-lights:not(.vbo) header::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:10px;pointer-events:none;background:radial-gradient(circle,#facc15 3px,transparent 3.6px) 0 0/30px 10px repeat-x,radial-gradient(circle,#ef4444 3px,transparent 3.6px) 10px 0/30px 10px repeat-x,radial-gradient(circle,#22c55e 3px,transparent 3.6px) 20px 0/30px 10px repeat-x}
+body.thm.thc-lights.thlv-full:not(.vbo) header::after,body.thm.thc-lights.thlv-mid:not(.vbo) header::after{animation:thblink 1.4s steps(2) infinite}
+@keyframes thblink{50%{filter:brightness(.55) saturate(.7)}}
+.thgar{position:absolute;left:0;right:0;bottom:-11px;font-size:12px;line-height:1;white-space:nowrap;overflow:hidden;pointer-events:none;letter-spacing:6px;opacity:.95}
+.thrib{position:fixed;top:14px;right:-44px;transform:rotate(40deg);background:var(--acc);color:#fff;padding:3px 50px;font-size:13px;z-index:8;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+body.vbo .thrib{display:none}
+#thfx{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+body:not(.vsell) #thfx{display:none}
+#thfx i{position:absolute;top:-6vh;font-style:normal;line-height:1;opacity:.72;animation:thfall linear infinite;will-change:transform;text-shadow:0 0 2px rgba(0,0,0,.18)}
+#thfx i.thcf,.thcf2{width:8px;height:12px;border-radius:2px;opacity:.85}
+#thfx i.thbb{border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 55%,#fff);background:rgba(255,255,255,.35)}
+@keyframes thfall{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+.thcf2{position:fixed;z-index:90;pointer-events:none}
+.thsp{position:fixed;z-index:90;pointer-events:none;font-size:18px;line-height:1;transform:translate(-50%,-50%);color:var(--acc);text-shadow:0 0 4px rgba(255,255,255,.9)}
+.thbounce{animation:thbounce .42s ease}
+@keyframes thbounce{30%{transform:scale(.94)}65%{transform:scale(1.04)}}
+body.thm.thpay-glow .cpay2:not(:disabled),body.thm.thpay-glow .mbpay:not(:disabled),body.thm.thpay-glow .cpay:not(:disabled){animation:thglow 2.4s ease-in-out infinite}
+@keyframes thglow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 28%,transparent),0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}}
+body.thm.thpay-shift .cpay2:not(:disabled),body.thm.thpay-shift .mbpay:not(:disabled),body.thm.thpay-shift .cpay:not(:disabled){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:260% 100%;animation:thshift 3.2s linear infinite}
+@keyframes thshift{from{background-position:130% 0}to{background-position:-130% 0}}
+.thbox{display:flex;flex-direction:column;gap:14px}
+.thhd{display:flex;align-items:center;gap:12px}.thhd>div>b{font-size:20px;display:block;line-height:1.3}.thnow .btn2{flex:none}.the{font-size:34px;line-height:1}
+.thbadge{background:#f1f2f4;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.thload{display:flex;align-items:center;justify-content:center;gap:10px;min-height:220px;color:var(--mute)}
+.thspin{width:22px;height:22px;border-radius:50%;border:3px solid #e5e7eb;border-top-color:var(--ink);animation:thspin .8s linear infinite}
+@keyframes thspin{to{transform:rotate(360deg)}}
+.thcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.thcard{border:2px solid var(--line);border-radius:16px;padding:10px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.thcard.on{border-color:var(--ink);box-shadow:0 0 0 3px rgba(21,23,28,.15)}
+.thname{display:flex;align-items:center;gap:8px}.thname b{font-size:15.5px;flex:1;min-width:0}
+.thr{width:18px;height:18px;border-radius:50%;border:2px solid #9aa0a8;flex:none}.thcard.on .thr{border:6px solid var(--ink)}
+.thsw{display:flex;gap:4px}.thsw i{width:16px;height:16px;border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.thdesc{font-size:12.5px}
+.thmini{position:relative;height:150px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.thmh{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px}
+.thmb{flex:1;display:flex;gap:6px;padding:7px}
+.thmg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.thmg i{background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.thmc{width:34%;background:#fff;border-radius:6px;display:flex;flex-direction:column;gap:4px;padding:5px}.thmc i{height:8px;border-radius:3px;background:#eceef1}
+.thmc span{margin-top:auto;border-radius:5px;color:#fff;font:700 10px 'IBM Plex Mono',monospace;padding:6px 5px;text-align:right}
+.thmf{position:absolute;left:46%;top:36px;font-size:12px;line-height:2.4;opacity:.7;pointer-events:none}
+.thbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.thnote{font-size:13px;flex:1;min-width:160px}
+.thgo{min-width:180px}
+.thhist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px}
+.thh{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;font:inherit;color:inherit;cursor:pointer}.thh b{display:block;font-size:14px}.thh .mute{display:block;font-size:12px}
+.thnow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px;background:#f7f8fa}.thnow.on{background:#ecfdf3;border-color:#a6f4c5}
+.thfests{display:flex;flex-direction:column;gap:6px}
+.thfr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 40px;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.thfh{font-size:12.5px;color:var(--mute);border-top:0}
+.thfn{display:flex;gap:6px}.thfn .inp{height:38px}
+.thfd{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.thfd .inp{width:78px;height:38px;text-align:center}
+.thfr input[type=checkbox]{width:20px;height:20px}
+.thseg{display:grid;grid-template-columns:repeat(3,1fr);min-width:240px}
+@media (max-width:640px){.thbadge{display:none}.the{font-size:28px}.thhd>div>b{font-size:17px}.thfr{grid-template-columns:1fr 34px}.thfr .thfd{grid-column:1/-1;order:3}.thfh{display:none}.thgo{width:100%}}
+.cvsum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.cvsum:empty{display:none}.cvsum>div{display:flex;justify-content:space-between;gap:8px}.ctiles .ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctiles .ctile.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009}.vatl{color:#067647;font-weight:600}
 .ctile{position:relative;height:56px;border:0;background:#f1efe9;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;overflow:hidden;padding:0 4px;text-align:center;line-height:1.2}
 .ctile svg{width:20px;height:20px;flex:0 0 20px}
 .ctile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1820,7 +1890,7 @@ const MIXTYPES = ['สีพื้น', 'เมทัลลิก', 'มุก',
 
 /* ฟังก์ชันที่แค่อ่าน: เก็บผลไว้ใช้ซ้ำจนกว่าข้อมูลจะเปลี่ยน (หลังบ้านเปิดหน้าไวขึ้น) */
 /** คำสั่งที่เขียนข้อมูล (หลังเรียกต้องล้างแคชและเช็กเวอร์ชันใหม่) · ที่เหลือเป็นคำสั่งอ่านอย่างเดียว */
-const WRITES = {}; ['custAdd', 'boCustRemove', 'returnBill', 'boBulkGroup', 'boBulkMove', 'boFillCodes', 'boSaveRecipe', 'boDeleteRecipe', 'boImportRecipes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boCustTier', 'boPoCreate', 'boPoCancel', 'boSupSave', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
+const WRITES = {}; ['custAdd', 'boCustRemove', 'returnBill', 'boBulkGroup', 'boBulkMove', 'boFillCodes', 'boSaveRecipe', 'boDeleteRecipe', 'boImportRecipes', 'boAddOpening', 'boImportDebts', 'boAdjustPoints', 'boArchive', 'boBulkForm', 'boBulkOpt', 'boCount', 'boDeleteCats', 'boDeleteProducts', 'boImportCustomers', 'boImportLoyverse', 'boImportPack', 'saveShopColor', 'notifySetup', 'notifyTest', 'notifyCapture', 'notifyForget', 'boImportStock', 'boReceive', 'boCustTier', 'boPoCreate', 'boPoCancel', 'boSupSave', 'boReceivePayment', 'boSaveAddons', 'boSaveCats', 'boSaveCustomer', 'boSaveProduct', 'boSaveProducts', 'boSaveSettings', 'boSaveStaff', 'boSaveTiers', 'themeChoose', 'boThemeSave', 'boSetActive', 'boSetMain', 'boSetUnit', 'boSortProducts', 'boStockOffAll', 'boStockTrack', 'boWipeBills', 'boWithdrawDelete', 'closeDay', 'custPay', 'custSave', 'drawerCash', 'saveSale', 'shiftCash', 'shiftClose', 'shiftOpen', 'voidBill', 'withdraw', 'withdrawDelete', 'boUploadImage', 'boTaxSave', 'boTaxVoid', 'boCardCreate', 'boCardAssign', 'boCardRemove', 'boSetTier', 'boPromoSave', 'boPromoDelete', 'boPromoFlag'].forEach((k) => { WRITES[k] = 1; });
 const READS = { boRecipes: 1, boStaff: 1, boPromoData: 1, boDrawer: 1, boDebts: 1, boProducts: 1, boCats: 1, boAddons: 1, boSettings: 1, boCustomers: 1, boPoints: 1, boReceiveLog: 1 };
 const CACHE = {};
 let BC = null; try { BC = new BroadcastChannel(LSP + 'data'); BC.onmessage = () => checkVer(true); } catch (e) { BC = null; }
@@ -1987,11 +2057,13 @@ function afterInit() {
   if (S.view === 'drawer') loadShift();
   if (START_VIEW !== 'bo' && dw().on && !isMain() && !meNow()) askMe();
   if (START_VIEW !== 'bo') { ensureDevCode(); sendPend(); }
+  thMaybeAsk();
 
 }
 function applyInit(d) {
     D.drawer = d.drawer || { on: false };
     D.settings = d.settings; D.staff = d.staff; D.products = d.products; D.cats = d.cats; D.custs = d.custs; D.today = d.today; D.tiers = d.tiers || TIERS0; D.url = API_URL ? location.origin + location.pathname : (d.url || ''); D.addons = d.addons || {}; D.ver = d.ver || D.ver; D.dataVer = d.ver || '';
+    D.theme = d.theme || null; thApply();
     D.inbox = d.inbox || []; D.rc = d.rc || []; D.brMain = d.brMain || null; imgqApply(d.imgq || []); if (d.brOut) setTimeout(() => brKick(true), 4000); setTimeout(drawBrNote, 0);
     S.tier = tierId(S.tier);
     $('#shop').firstChild.textContent = D.settings['ชื่อร้าน'] || 'ระบบขาย';
@@ -3477,6 +3549,7 @@ function billMenuHtml(t) {
     '<button role="menuitem" data-a="bmowe"' + (has ? '' : ' disabled') + '>' + ICON.owe + 'ค้างชำระ</button>' +
     '<button role="menuitem" data-a="bmdrawer">' + ICON.drawer + 'สั่งเปิดลิ้นชักเก็บเงิน</button>' +
     '<button role="menuitem" data-a="bmsync">' + ICON.sync + 'ซิงค์ข้อมูล</button>' +
+    (D.theme && D.theme.on ? '<button role="menuitem" data-a="bmtheme"><span aria-hidden="true" style="width:20px;text-align:center">🎨</span>ธีมเทศกาล</button>' : '') +
     bmenuDrawerItems() +
     '<button role="menuitem" data-a="pset">' + ICON.print + 'การพิมพ์ของเครื่องนี้ <span class="mute" style="font-size:12px">· ' + (pMode() === 'send' ? 'ส่งไปคอมหน้าร้าน' : pMode() === 'host' ? 'รับงานพิมพ์' : 'พิมพ์เอง') + '</span></button></div>';
 }
@@ -3964,6 +4037,7 @@ function pendModal() {
     '<button class="btn2" data-a="close">ปิด</button>');
 }
 function saleDone(b) {
+  thDone();
   S.lastBill = b; document.body.classList.remove('sheet');
   if (S.edit) { b.replaced = S.edit.no; S.edit = null; LS.set('billEdit', null); S.bills.cache = {}; }
   S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; S.discBy = null; S.vat = '';
@@ -4726,6 +4800,155 @@ function printQuote(q) {
     '<div class="row net"><span>ยอดรวม</span><span>' + f2(q.net) + '</span></div><hr><div class="c">ใบเสนอราคา ไม่ใช่ใบเสร็จรับเงิน</div>' + (st['ข้อความท้ายใบเสร็จ'] ? '<div class="c">' + esc(st['ข้อความท้ายใบเสร็จ']) + '</div>' : '');
   doPrint('<div class="rc" style="width:' + rcWidth() + ';margin:0 auto">' + h + '</div>', 'rc');
 }
+/* ================= ธีมเทศกาล (สีหน้าจอ + ลูกเล่น) ================= */
+const TH_CH = { snow: ['❄', '❅', '❆'], stars: ['✦', '✧', '⭐'], leaves: ['🍂', '🍁'], petals: ['🌸', '💮'], hearts: ['💕', '💗'], coins: ['🪙'], lanterns: ['🏮'], bats: ['🦇'], sparkles: ['✨', '✦'] };
+const thNow = () => (D.theme && D.theme.on !== false && D.theme.theme) || null;
+function thLv() {
+  if (!D.theme) return 'off';
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+  return D.theme.fx || 'mid';
+}
+function thMixC(a, b, p) { const h = (x) => [1, 3, 5].map((i) => parseInt(String(x).slice(i, i + 2), 16)); const x = h(a), y = h(b); return '#' + x.map((v, i) => ('0' + Math.round(v + (y[i] - v) * p).toString(16)).slice(-2)).join(''); }
+function thApply() {
+  const T = thNow(), root = document.documentElement, b = document.body;
+  ['--acc', '--accs', '--th-h1', '--th-h2', '--th-ht', '--th-bg', '--th-a2'].forEach((k) => root.style.removeProperty(k));
+  b.className = b.className.split(' ').filter((c) => !/^th/.test(c)).join(' ');
+  ['#thfx', '#thgreet', '#thrib', '#thgar'].forEach((s) => { const x = $(s); if (x) x.remove(); });
+  if (!T) return;
+  const lv = thLv();
+  root.style.setProperty('--acc', T.acc); root.style.setProperty('--accs', thMixC(T.acc, '#ffffff', 0.9));
+  root.style.setProperty('--th-h1', T.hdr1); root.style.setProperty('--th-h2', T.hdr2); root.style.setProperty('--th-ht', T.hdrText);
+  root.style.setProperty('--th-bg', T.bg); root.style.setProperty('--th-a2', T.acc2);
+  b.classList.add('thm', 'thpat-' + T.pat, 'thc-' + T.corner, 'thlv-' + lv);
+  if (lv !== 'off') b.classList.add('thpay-' + T.pay);
+  const hd = document.querySelector('header'), tabs = $('#tabs');
+  if (hd && tabs && (T.greet || T.deco)) { const g = document.createElement('span'); g.id = 'thgreet'; g.className = 'thgreet'; g.textContent = (T.deco ? Array.from(T.deco).slice(0, 2).join('') + ' ' : '') + (T.greet || ''); tabs.after(g); }
+  if (T.corner === 'garland' && T.deco && hd) { const g = document.createElement('span'); g.id = 'thgar'; g.className = 'thgar'; g.setAttribute('aria-hidden', 'true'); g.textContent = (T.deco + ' ').repeat(10); hd.appendChild(g); }
+  if (T.corner === 'ribbon') { const r = document.createElement('div'); r.id = 'thrib'; r.className = 'thrib'; r.setAttribute('aria-hidden', 'true'); r.textContent = Array.from(T.deco || '✨').slice(0, 3).join(' '); b.appendChild(r); }
+  if (lv !== 'off' && T.fall !== 'none') {
+    const fx = document.createElement('div'); fx.id = 'thfx'; fx.setAttribute('aria-hidden', 'true');
+    const n = lv === 'full' ? 26 : 12, cols = [T.acc, T.acc2, T.hdr1, '#facc15', '#ffffff'];
+    let h = '';
+    for (let i = 0; i < n; i++) {
+      const left = Math.random() * 100, dur = 9 + Math.random() * 9, del = -Math.random() * dur, dx = (Math.random() * 16 - 8) + 'vw', rot = Math.round(Math.random() * 540 - 270) + 'deg', sz = 11 + Math.random() * 10;
+      const st = 'left:' + left.toFixed(1) + '%;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + del.toFixed(1) + 's;--dx:' + dx + ';--rot:' + rot + ';font-size:' + sz.toFixed(0) + 'px';
+      if (T.fall === 'confetti') h += '<i class="thcf" style="' + st + ';background:' + cols[i % cols.length] + '"></i>';
+      else if (T.fall === 'bubbles') h += '<i class="thbb" style="' + st + ';width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px"></i>';
+      else { const ch = TH_CH[T.fall] || ['✦']; h += '<i style="' + st + '">' + ch[i % ch.length] + '</i>'; }
+    }
+    fx.innerHTML = h; b.appendChild(fx);
+  }
+}
+/* กดสินค้า: ประกาย / การ์ดเด้ง */
+function thTap(el, e) {
+  const T = thNow(); if (!T || T.tap === 'none' || thLv() === 'off' || !el) return;
+  if (T.tap === 'bounce') { el.classList.remove('thbounce'); void el.offsetWidth; el.classList.add('thbounce'); setTimeout(() => el.classList.remove('thbounce'), 450); return; }
+  const r = el.getBoundingClientRect(), x = e && e.clientX ? e.clientX : r.left + r.width / 2, y = e && e.clientY ? e.clientY : r.top + r.height / 2;
+  thBurst(x, y, 7, ['✨', '✦', (Array.from(T.deco || '')[0] || '⭐')], 46, 650);
+}
+function thBurst(x, y, n, chars, dist, ms) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'thsp'; s.textContent = chars[i % chars.length];
+    s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.appendChild(s);
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.5, d = dist * (0.6 + Math.random() * 0.6);
+    const an = s.animate ? s.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + Math.cos(a) * d + 'px),calc(-50% + ' + Math.sin(a) * d + 'px)) scale(1.1)', opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.2,.7,.3,1)' }) : null;
+    if (an) an.onfinish = () => s.remove(); else setTimeout(() => s.remove(), ms);
+  }
+}
+/* ขายสำเร็จ: คอนเฟตติ / พลุ / ดาวกระจาย */
+function thDone() {
+  const T = thNow(); if (!T || T.done === 'none' || thLv() === 'off') return;
+  const W = window.innerWidth, H = window.innerHeight, cols = [T.acc, T.acc2, T.hdr1, '#facc15', '#22c55e', '#3b82f6'];
+  if (T.done === 'confetti') {
+    for (let i = 0; i < (thLv() === 'full' ? 70 : 40); i++) {
+      const c = document.createElement('i'); c.className = 'thcf thcf2'; c.style.background = cols[i % cols.length]; c.style.left = (W / 2) + 'px'; c.style.top = (H * 0.35) + 'px'; document.body.appendChild(c);
+      const dx = (Math.random() - 0.5) * W * 0.9, up = -(H * 0.2 + Math.random() * H * 0.25), fall = H * 0.7;
+      const an = c.animate ? c.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: 'translate(' + dx * 0.6 + 'px,' + up + 'px) rotate(' + Math.random() * 360 + 'deg)', opacity: 1, offset: 0.35 }, { transform: 'translate(' + dx + 'px,' + fall + 'px) rotate(' + Math.random() * 900 + 'deg)', opacity: 0 }], { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(.25,.6,.4,1)' }) : null;
+      if (an) an.onfinish = () => c.remove(); else setTimeout(() => c.remove(), 2200);
+    }
+    return;
+  }
+  const pts = T.done === 'fireworks' ? [[0.3, 0.3], [0.7, 0.25], [0.5, 0.42]] : [[0.5, 0.38]];
+  pts.forEach((p, k) => setTimeout(() => thBurst(W * p[0], H * p[1], T.done === 'fireworks' ? 16 : 14, T.done === 'fireworks' ? ['✦', '✧', '•', '✨'] : ['⭐', '✨', '🌟'], T.done === 'fireworks' ? 120 : 150, 1100), k * 260));
+}
+/* ----- เลือกธีม (เด้งเองตอนเริ่มเทศกาล / ⋮ → ธีมเทศกาล / หลังบ้าน) ----- */
+function thMaybeAsk() {
+  const T = D.theme; if (!T || !T.on || !T.ask || !T.fest || S.view !== 'sell' || START_VIEW === 'bo') return;
+  if (LS.get('thSnooze', '') === T.fest.key + '|' + D.today) return;
+  let n = 0; const go = () => { if (!D.theme || !D.theme.ask || S.view !== 'sell' || S.th) return; if ($('#modal').hidden && !S.saving) thOpen(false); else if (++n < 10) setTimeout(go, 3000); };
+  setTimeout(go, 1500);
+}
+function thOpen(manage, pin) {
+  S.th = { manage: !!manage, sel: 0, opts: null, hist: [], busy: true, err: '', pin: pin || '', fest: (D.theme && D.theme.fest) || null };
+  thDraw();
+  call('themeOptions', S.th.fest ? S.th.fest.key : '', false, '').then((r) => { if (!S.th) return; Object.assign(S.th, { opts: r.opts || [], hist: r.hist || [], fest: r.fest, busy: false }); const c = thNow(); if (c) { const i = S.th.opts.findIndex((o) => o.name === c.name && o.acc === c.acc); if (i >= 0) S.th.sel = i; } thDraw(); })
+    .catch((e) => { if (!S.th) return; S.th.busy = false; S.th.err = (e && e.message) || String(e); thDraw(); });
+}
+function thMini(t) {
+  const pat = t.pat === 'stripe' ? 'repeating-linear-gradient(135deg,' + t.hdr1 + ' 0 9px,' + t.hdr2 + ' 9px 18px)' : 'linear-gradient(100deg,' + t.hdr1 + ',' + t.hdr2 + ')';
+  return '<div class="thmini" style="background:' + t.bg + '"><div class="thmh" style="background:' + pat + ';color:' + t.hdrText + '"><b>' + esc(D.settings['ชื่อร้าน'] || 'ร้าน') + '</b><span>' + esc(Array.from(t.deco || '').slice(0, 3).join('')) + '</span></div>' +
+    '<div class="thmb"><div class="thmg">' + [0, 1, 2, 3, 4, 5].map((i) => '<i style="' + (i === 1 || i === 2 ? 'box-shadow:inset 0 0 0 1.5px ' + t.acc : '') + '"></i>').join('') + '</div>' +
+    '<div class="thmc"><i></i><i></i><i></i><span style="background:' + t.acc + '">฿2,880</span></div></div>' +
+    (t.fall !== 'none' ? '<div class="thmf">' + (TH_CH[t.fall] ? TH_CH[t.fall][0] : '•') + '<br>' + (TH_CH[t.fall] ? TH_CH[t.fall][TH_CH[t.fall].length - 1] : '•') + '</div>' : '') + '</div>';
+}
+function thDraw() {
+  const P = S.th; if (!P) return;
+  const T = D.theme || {}, f = P.fest, owner = T.owner !== false && !(S.view === 'bo' && S.pin);
+  const cur = thNow(), opts = P.opts || [], o = opts[P.sel];
+  const head = f && !P.manage ? '<div class="thhd"><span class="the">' + esc(f.emoji) + '</span><div style="flex:1"><b>ช่วง' + esc(f.name) + 'แล้ว! เลือกธีมของร้านได้เลย</b><div class="mute" style="font-size:13.5px">มีให้เลือก ' + (opts.length || 3) + ' แบบ · ใช้ทุกเครื่องในร้าน ถึง ' + esc(String(f.end).slice(0, 5)) + ' แล้วกลับเป็นแบบปกติเอง</div></div><span class="thbadge">✨ แบบใหม่ปีนี้</span></div>'
+    : '<div class="thhd"><span class="the">🎨</span><div style="flex:1"><b>ธีมเทศกาล</b><div class="mute" style="font-size:13.5px">' + (cur ? 'ตอนนี้ใช้: <b>' + esc(cur.name) + '</b>' + (T.forced ? ' (เลือกเอง)' : '') : 'ตอนนี้ใช้หน้าตาปกติ') + (f ? ' · ช่วง' + esc(f.name) + ' ถึง ' + esc(String(f.end).slice(0, 5)) : ' · ตอนนี้ไม่อยู่ในช่วงเทศกาล') + '</div></div><button class="qbtn" data-a="thclose" aria-label="ปิด">✕</button></div>';
+  const cards = P.busy ? '<div class="thload"><span class="thspin"></span>กำลังเตรียมธีม…</div>' : P.err ? '<div class="warnbox">' + esc(P.err) + '</div>'
+    : opts.length ? '<div class="thcards">' + opts.map((t, i) => '<button class="thcard' + (i === P.sel ? ' on' : '') + '" data-a="thsel" data-n="' + i + '">' + thMini(t) +
+      '<span class="thname"><span class="thr"></span><b>' + esc(t.name) + '</b><span class="thsw">' + [t.acc, t.hdr1, t.bg].map((c) => '<i style="background:' + c + '"></i>').join('') + '</span></span><span class="mute thdesc">' + esc(t.desc || '') + '</span></button>').join('') + '</div>' : '';
+  const hist = P.manage && P.hist.length ? '<div><b style="font-size:14px">ธีมที่เคยใช้</b><div class="thhist">' + P.hist.map((t, i) => '<button class="thh" data-a="thhist" data-n="' + i + '"><span>' + esc(t.femoji || '🎨') + '</span><span style="flex:1;text-align:left"><b>' + esc(t.name) + '</b><span class="mute">' + esc((t.fest || '') + (t.year ? ' ' + t.year : '')) + '</span></span><span class="thsw">' + [t.acc, t.hdr1].map((c) => '<i style="background:' + c + '"></i>').join('') + '</span></button>').join('') + '</div></div>' : '';
+  const pinH = owner ? '<input class="inp" id="thpin" type="password" inputmode="numeric" autocomplete="off" placeholder="รหัสเจ้าของร้าน" aria-label="รหัสเจ้าของร้าน" value="' + esc(P.pin) + '" style="width:170px">' : '';
+  const btns = '<div class="thbtns">' +
+    (P.manage ? '<button class="btn2" data-a="thnone"' + (cur ? '' : ' disabled') + '>ใช้หน้าตาปกติ</button>' : '<button class="btn2" data-a="thnone">ไม่ใช้ธีม</button>') +
+    (opts.length || P.err ? '<button class="btn2" data-a="thregen"' + (P.busy ? ' disabled' : '') + '>🔄 ขอแบบใหม่</button>' : '') +
+    '<span class="mute thnote">' + (owner ? 'เลือกได้เฉพาะเจ้าของร้าน · ' : '') + 'เปลี่ยนทีหลังได้ที่หลังบ้าน</span>' + pinH +
+    (!P.manage ? '<button class="linkbtn" data-a="thlater">ไว้ทีหลัง</button>' : '') +
+    (o ? '<button class="btn thgo" data-a="thgo">ใช้ธีม "' + esc(o.name) + '"</button>' : '') + '</div>';
+  openModal('<div class="thbox">' + head + cards + hist + btns + '</div>');
+  const m = $('#modal .box'); if (m) m.classList.add('wide', 'xwide');
+}
+function thPin() { const e = $('#thpin'); return e ? e.value.trim() : (S.view === 'bo' ? S.pin : ''); }
+function thChoose(sel, el, msg) {
+  const P = S.th; if (!P) return;
+  const T = D.theme || {}, pin = thPin();
+  if (T.owner !== false && !pin) { toast('ใส่รหัสเจ้าของร้านก่อน', true); const e = $('#thpin'); if (e) e.focus(); return; }
+  P.pin = pin; if (el) el.disabled = true;
+  call('themeChoose', pin, P.fest ? P.fest.key : '', sel).then((r) => {
+    D.theme = r.theme; thApply(); S.th = null; closeModal(); toast(msg || (thNow() ? 'เปลี่ยนเป็นธีม "' + thNow().name + '" แล้ว' : 'กลับเป็นหน้าตาปกติแล้ว'));
+    if (S.view === 'bo' && S.bo.setSec === 'theme') thSecLoad();
+  }).catch((e) => { if (el) el.disabled = false; fail(e); });
+}
+/* ----- หลังบ้าน → ตั้งค่า → ธีมเทศกาล ----- */
+const md2th = (s) => { const m = /^(\d\d)-(\d\d)$/.exec(String(s || '')); return m ? Number(m[2]) + '/' + Number(m[1]) : ''; };
+const th2md = (s) => { const m = /^\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*$/.exec(String(s || '')); return m ? String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0') : String(s || '').trim() ? 'x' : ''; };
+function thSecLoad() {
+  call('boThemeGet', S.pin).then((r) => { S.bo.th = r; S.bo.thDirty = false; const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); }).catch(boFail);
+}
+function thSecHtml() {
+  const R = S.bo.th; if (!R) return '<section class="card setcard"><div class="mute">กำลังโหลด…</div></section>';
+  const now = R.now || {}, cur = now.theme;
+  const sw = (on, a) => '<button class="tgl' + (on ? ' on' : '') + '" data-a="' + a + '" role="switch" aria-checked="' + !!on + '"><i></i></button>';
+  return '<section class="card setcard"><h3>🎨 ธีมเทศกาล</h3>' +
+    '<div class="setrow"><div class="setlab"><b>เปิดธีมเทศกาล</b><span class="mute">ถึงช่วงเทศกาลจะมีธีมใหม่ให้เลือกตอนเปิดหน้าขาย หมดช่วงก็กลับเป็นหน้าตาปกติเอง</span></div><div class="setctl">' + sw(R.on, 'thton') + '</div></div>' +
+    '<div class="thnow ' + (cur ? 'on' : '') + '"><span style="font-size:26px">' + esc(cur ? (now.fest ? now.fest.emoji : '🎨') : '🏪') + '</span><div style="flex:1"><b>' + (cur ? 'ตอนนี้ใช้: ' + esc(cur.name) : 'ตอนนี้ใช้หน้าตาปกติ') + '</b><div class="mute" style="font-size:13px">' + (now.fest ? esc(now.fest.name) + ' · ถึง ' + esc(String(now.fest.end).slice(0, 5)) : 'ตอนนี้ไม่อยู่ในช่วงเทศกาล') + (now.forced ? ' · เลือกใช้เอง' : '') + '</div></div>' +
+      '<button class="btn2 sm" data-a="thmanage">เปลี่ยนธีม</button>' + (cur ? '<button class="btn2 sm" data-a="thnormal">ใช้หน้าตาปกติ</button>' : '') + '</div>' +
+    '<div class="thfests"><div class="thfr thfh"><span>เทศกาล</span><span>ช่วงวันที่ (วัน/เดือน)</span><span>ใช้</span></div>' + R.fests.map((f, i) => '<div class="thfr">' +
+      '<span class="thfn"><input class="inp" style="width:52px;text-align:center" data-i="thfe" data-n="' + i + '" value="' + esc(f.emoji) + '" aria-label="อีโมจิ"><input class="inp" data-i="thfn" data-n="' + i + '" value="' + esc(f.name) + '" aria-label="ชื่อเทศกาล"></span>' +
+      '<span class="thfd">' + (f.auto ? '<span class="mute" style="font-size:13px">ตามปฏิทิน (' + esc(f.when) + ')</span><button class="linkbtn" data-a="thfman" data-n="' + i + '">ใส่วันเอง</button>' :
+        '<input class="inp mono" data-i="thff" data-n="' + i + '" value="' + esc(md2th(f.from)) + '" placeholder="15/12" aria-label="วันเริ่ม"> – <input class="inp mono" data-i="thft" data-n="' + i + '" value="' + esc(md2th(f.to)) + '" placeholder="26/12" aria-label="วันสุดท้าย">' + (/^c/.test(f.id) || !f.id ? '<button class="linkbtn" style="color:var(--bad)" data-a="thfdel" data-n="' + i + '">ลบ</button>' : '')) + '</span>' +
+      '<span><input type="checkbox" data-c="thfon" data-n="' + i + '"' + (f.on ? ' checked' : '') + ' aria-label="ใช้เทศกาลนี้"></span></div>').join('') +
+      '<button class="btn2 sm" style="align-self:flex-start;margin-top:6px" data-a="thfadd">+ เพิ่มเทศกาล</button></div>' +
+    '<div class="setrow"><div class="setlab"><b>ลูกเล่นเคลื่อนไหว</b><span class="mute">ของตกจากฟ้า · ประกายตอนกดสินค้า · พลุตอนขายเสร็จ · ปิดได้ถ้าคอมช้า</span></div><div class="setctl"><div class="seg3 thseg">' + [['full', 'เต็มที่'], ['mid', 'พอดี'], ['off', 'ปิด']].map((x) => '<button class="' + (R.fx === x[0] ? 'on' : '') + '" data-a="thfx" data-n="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div></div>' +
+    '<div class="setrow"><div class="setlab"><b>เลือกธีมได้เฉพาะเจ้าของร้าน</b><span class="mute">ต้องใส่รหัสเจ้าของร้านตอนเลือกหรือเปลี่ยนธีมที่หน้าขาย</span></div><div class="setctl">' + sw(R.owner, 'thtowner') + '</div></div>' +
+    (R.hist.length ? '<div><b style="font-size:14px">ธีมที่เคยใช้ (กดเพื่อใช้ตอนนี้)</b><div class="thhist">' + R.hist.map((t, i) => '<button class="thh" data-a="thhist2" data-n="' + i + '"><span>' + esc(t.femoji || '🎨') + '</span><span style="flex:1;text-align:left"><b>' + esc(t.name) + '</b><span class="mute">' + esc((t.fest || '') + (t.year ? ' ' + t.year : '')) + '</span></span><span class="thsw">' + [t.acc, t.hdr1, t.bg].map((c) => '<i style="background:' + c + '"></i>').join('') + '</span></button>').join('') + '</div></div>' : '') +
+    '<div class="mute" style="font-size:13px">ถ้าไม่มีเน็ต จะใช้ธีมสำรองที่ทำไว้ล่วงหน้า</div>' +
+    '<button class="btn" data-a="thsave"' + (S.bo.thDirty ? '' : ' disabled') + ' id="thsavebtn">บันทึก</button></section>';
+}
+function thDirty() { S.bo.thDirty = true; const b = $('#thsavebtn'); if (b) b.disabled = false; }
 /* ----- พิมพ์บิลค้าง: เลือก ใบลูกค้า / ใบร้าน / ทั้ง 2 ใบ (ป๊อปอัปซ้อนบนหน้าต่างลูกค้า ไม่ปิดของเดิม) ----- */
 const RP_OPT = [['c', 'ใบลูกค้า', 'หัวบิล "สำหรับลูกค้า"', 1], ['s', 'ใบร้าน', 'หัวบิล "สำหรับร้าน"', 1], ['b', 'ทั้ง 2 ใบ', 'ใบร้าน + ใบลูกค้า', 2]];
 const RP_LAB = { c: 'สำหรับลูกค้า', s: 'สำหรับร้าน' };
@@ -7699,6 +7922,7 @@ const SET_SECTIONS = [
   { id: 'shop', name: 'ข้อมูลร้าน', icon: '🏪', keys: ['ชื่อร้าน', 'ที่อยู่', 'เบอร์โทร', 'คำอธิบายร้าน', 'ข้อความท้ายใบเสร็จ', 'บัญชีธนาคาร', 'หัวข้อใบวางบิล', 'เลขประจำตัวผู้เสียภาษี', 'ราคารวม VAT 7% แล้ว', 'ปุ่ม VAT หน้าขาย (บวกเพิ่ม 7%)'] },
   { id: 'printer', name: 'เครื่องพิมพ์และใบเสร็จ', icon: '🖨', keys: ['ชื่อเครื่องพิมพ์', 'IP เครื่องพิมพ์', 'ความกว้างกระดาษ (มม.)', 'ระยะตัดท้ายบิล (มม.)', 'พิมพ์ใบเสร็จอัตโนมัติ', 'พิมพ์ 2 ใบสำหรับบิลเครดิต'] },
   { id: 'sale', name: 'การขายและสต็อก', icon: '🧾', keys: ['ห้ามขายเกินสต็อก', 'เครดิตอู่ตั้งต้น (วัน)', 'เงินทอนตั้งต้นต่อวัน'] },
+  { id: 'theme', name: 'ธีมเทศกาล', icon: '🎉', keys: [] },
   { id: 'mix', name: 'สีผสม', icon: '🎨', keys: ['ลิงก์ไฟล์ colour', 'ชื่อแท็บในไฟล์ colour', 'ส่วนลดสีผสมสำหรับราคาส่ง (%)'] },
   { id: 'staff', name: 'รหัสเจ้าของร้าน', icon: '🔒', keys: ['รหัสเจ้าของร้าน (PIN)'] },
   { id: 'ai', name: 'AI', icon: '✨', keys: ['Gemini API key', 'AI model'] },
@@ -7777,7 +8001,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-28f'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-28g'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -7834,10 +8058,11 @@ function drawSettings() {
     '<div class="setwrap"><nav class="setnav">' + secs.map((s) => '<button class="' + (s.id === cur.id ? 'on' : '') + '" data-a="setsec" data-n="' + s.id + '"><span aria-hidden="true">' + s.icon + '</span>' + esc(s.name) + '</button>').join('') + '</nav>' +
     '<div class="setmain">' + (cur.id === 'staff' ? '<section class="card setcard"><h3>พนักงานและสิทธิ์</h3><div class="mute">เพิ่มพนักงาน ตั้งสิทธิ์ และเปิดระบบกะ ได้ที่หน้า "พนักงาน"</div><button class="btn2" data-a="bopage" data-n="พนักงาน">ไปหน้าพนักงาน →</button></section>' : '') + '<section class="card setcard"><h3>' + esc(cur.id === 'staff' ? 'รหัสเจ้าของร้าน' : cur.name) + '</h3>' + rows.map(setRow).join('') +
     (cur.id === 'printer' ? '<div class="setbtns"><button class="btn2" data-a="testprint">พิมพ์ทดสอบ</button><button class="btn2" data-a="bmdrawer">ทดสอบเปิดลิ้นชัก</button></div>' : '') + '</section>' +
-    (cur.id === 'printer' ? verBar() + printerGuide() : '') + (cur.id === 'data' ? dataCard() : '') + (cur.id === 'speed' ? speedCard() : '') + (cur.id === 'notify' ? notifyCard() : '') + (cur.id === 'img' ? '<div id="imgsec">' + imgSecHtml() + '</div>' : '') + (cur.id === 'shop' ? '<section class="card setcard"><h3>ตัวอย่างใบเสร็จ</h3><div class="mute" style="font-size:13px">อัปเดตตามที่พิมพ์ (ยังต้องกดบันทึก)</div><div id="rcprev" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;align-self:flex-start">' + rcPreview() + '</div></section>' : '') + '</div></div>');
+    (cur.id === 'printer' ? verBar() + printerGuide() : '') + (cur.id === 'data' ? dataCard() : '') + (cur.id === 'speed' ? speedCard() : '') + (cur.id === 'notify' ? notifyCard() : '') + (cur.id === 'img' ? '<div id="imgsec">' + imgSecHtml() + '</div>' : '') + (cur.id === 'theme' ? '<div id="thsec">' + thSecHtml() + '</div>' : '') + (cur.id === 'shop' ? '<section class="card setcard"><h3>ตัวอย่างใบเสร็จ</h3><div class="mute" style="font-size:13px">อัปเดตตามที่พิมพ์ (ยังต้องกดบันทึก)</div><div id="rcprev" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;align-self:flex-start">' + rcPreview() + '</div></section>' : '') + '</div></div>');
   if (cur.id === 'printer') loadSrvVer();
   if (cur.id === 'img') { imgSecLoad(); imgPrev(); }
-  if (cur.id === 'data' || cur.id === 'speed' || cur.id === 'img') { const c = document.querySelector('.setmain > .setcard'); if (c && !c.querySelector('.setrow, .tbl, .btn')) c.remove(); }
+  if (cur.id === 'theme') thSecLoad();
+  if (cur.id === 'data' || cur.id === 'speed' || cur.id === 'img' || cur.id === 'theme') { const c = document.querySelector('.setmain > .setcard'); if (c && !c.querySelector('.setrow, .tbl, .btn')) c.remove(); }
 }
 /* ================= รูปสินค้า: ครอป / ตัดพื้นหลัง (ทำในเบราว์เซอร์) / วางบนพื้นหลังใหม่ ================= */
 /* ตัวตัดพื้นหลังโหลดจาก CDN: ลองทีละแหล่งจนกว่าจะได้ (บาง CDN แปลงไลบรารีบางตัวผิด เช่น lodash ของรุ่น 1.4.5 บน jsDelivr)
@@ -9692,6 +9917,28 @@ const ACT = {
   quick: (d) => { S.pay.cash = d.n; const c = $('#cash'); if (c) c.value = d.n; updChange(); },
   confirm: () => confirmSale(),
   hold: () => { const t = totals(); if (!t.count) return; const c = cust(); S.held.push({ cart: S.cart, custId: S.custId, tier: S.tier, disc: S.disc, vat: S.vat || '', edit: S.edit || null, label: (S.edit ? '✏️ แก้บิล ' + S.edit.no + ' · ' : '') + (c ? c.name : 'ลูกค้าทั่วไป') + ' · ' + fq(t.count) + ' ชิ้น', total: t.net, ts: Date.now(), staff: staff() }); LS.set('held', S.held); S.edit = null; LS.set('billEdit', null); S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.vat = ''; vatPopClose(); toast('พักบิลไว้แล้ว'); drawCart(); drawGrid(); },
+  bmtheme: () => { S.menuOpen = false; if (S.view === 'sell') drawCart(); thOpen(true); },
+  thsel: (d) => { if (!S.th) return; S.th.pin = thPin(); S.th.sel = Number(d.n); thDraw(); },
+  thgo: (d, el) => { if (S.th) thChoose(S.th.sel, el); },
+  thnone: (d, el) => thChoose('none', el),
+  thhist: (d, el) => thChoose({ h: Number(d.n) }, el),
+  thclose: () => { S.th = null; closeModal(); },
+  thlater: () => { const f = S.th && S.th.fest; if (f) LS.set('thSnooze', f.key + '|' + D.today); S.th = null; closeModal(); toast('ไว้เลือกทีหลังได้ที่ ⋮ → ธีมเทศกาล'); },
+  thregen: () => { const P = S.th; if (!P) return; const T = D.theme || {}, pin = thPin(); if (T.owner !== false && !pin) { toast('ใส่รหัสเจ้าของร้านก่อน', true); const e = $('#thpin'); if (e) e.focus(); return; }
+    P.pin = pin; P.busy = true; P.err = ''; thDraw();
+    call('themeOptions', P.fest ? P.fest.key : '', true, pin).then((r) => { if (!S.th) return; Object.assign(S.th, { opts: r.opts || [], hist: r.hist || S.th.hist, busy: false, sel: 0 }); thDraw(); }).catch((e) => { if (!S.th) return; S.th.busy = false; S.th.err = (e && e.message) || String(e); thDraw(); }); },
+  thmanage: () => thOpen(true, S.pin),
+  thnormal: (d, el) => { const n = S.bo.th && S.bo.th.now; S.th = { manage: true, fest: n ? n.fest : null, pin: S.pin, opts: [], hist: [] }; thChoose('none', el); },
+  thhist2: (d, el) => { const n = S.bo.th && S.bo.th.now; S.th = { manage: true, fest: n ? n.fest : null, pin: S.pin, opts: [], hist: [] }; thChoose({ h: Number(d.n) }, el); },
+  thton: () => { S.bo.th.on = !S.bo.th.on; thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); },
+  thtowner: () => { S.bo.th.owner = !S.bo.th.owner; thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); },
+  thfx: (d) => { S.bo.th.fx = d.n; thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); },
+  thfadd: () => { S.bo.th.fests.push({ id: '', name: '', emoji: '🎉', from: '', to: '', on: true }); thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); const ins = document.querySelectorAll('#thsec [data-i="thfn"]'); if (ins.length) ins[ins.length - 1].focus(); },
+  thfdel: (d) => { S.bo.th.fests.splice(Number(d.n), 1); thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); },
+  thfman: (d) => { const f = S.bo.th.fests[Number(d.n)]; if (!f) return; f.auto = false; f.from = ''; f.to = ''; thDirty(); const el = $('#thsec'); if (el) el.innerHTML = thSecHtml(); },
+  thsave: (d, el) => { const R = S.bo.th; if (!R) return; el.disabled = true;
+    call('boThemeSave', S.pin, { on: R.on, fx: R.fx, owner: R.owner, fests: R.fests.map((f) => ({ id: f.id, name: f.name, emoji: f.emoji, from: f.from, to: f.to, on: f.on })) })
+      .then((r) => { S.bo.th = r; S.bo.thDirty = false; D.theme = r.now; thApply(); const x = $('#thsec'); if (x) x.innerHTML = thSecHtml(); toast('บันทึกธีมเทศกาลแล้ว'); }).catch((e) => { el.disabled = false; boFail(e); }); },
   vatpop: (d, el) => vatPopOpen(el),
   vatset: (d) => { S.vat = d.n || ''; vatPopClose(); drawCart(); const t = totals(); toast(t.vm ? 'คิด VAT 7% · ' + (t.vm === 'item' ? 'สินค้า + VAT แล้วรวม' : 'รวมราคา + VAT') + ' · ยอด ' + fm(t.net) : 'ปิด VAT บิลนี้'); },
   heldtoggle: () => { S.heldDelAsk = null; openHeld(); },
@@ -10442,6 +10689,10 @@ function printPayment(r, kick) {
     (r.items ? r.items.map((x) => '<div class="row"><span>บิล ' + esc(x.no) + '</span><span>' + f2(x.amt) + '</span></div>' + (x.left ? '<div class="row" style="padding-left:8px"><span>คงค้าง</span><span>' + f2(x.left) + '</span></div>' : '')).join('') : r.nos.map((n) => '<div>บิล ' + esc(n) + '</div>').join('')) + '<hr><div class="row net"><span>รับชำระ</span><span>' + f2(r.total) + '</span></div>' + (r.split ? '<div class="row"><span>เงินสด</span><span>' + f2(r.split.cash) + '</span></div><div class="row"><span>โอน/พร้อมเพย์</span><span>' + f2(r.split.transfer) + '</span></div>' : '<div>วิธีรับ: ' + esc(r.method) + '</div>') + (r.received ? '<div class="row"><span>รับเงินมา</span><span>' + f2(r.received) + '</span></div><div class="row" style="font-weight:700"><span>เงินทอน</span><span>' + f2(r.change) + '</span></div>' : '') + payPtsHtml(r) + '<div style="margin-top:14px">ผู้รับเงิน ........................................</div></div>' + (kick ? '<i data-qzcash></i>' : ''), 'rc');
 }
 const INP = {
+  thfe: (v, el) => { const f = S.bo.th && S.bo.th.fests[Number(el.dataset.n)]; if (f) { f.emoji = v; thDirty(); } },
+  thfn: (v, el) => { const f = S.bo.th && S.bo.th.fests[Number(el.dataset.n)]; if (f) { f.name = v; thDirty(); } },
+  thff: (v, el) => { const f = S.bo.th && S.bo.th.fests[Number(el.dataset.n)]; if (f) { f.from = th2md(v); thDirty(); } },
+  thft: (v, el) => { const f = S.bo.th && S.bo.th.fests[Number(el.dataset.n)]; if (f) { f.to = th2md(v); thDirty(); } },
   ortq: (v, el) => { const R = S.ord.rt; R.pick[el.dataset.n] = nm(v); const c = $('#ortcut'); if (c) c.textContent = '−' + fm(ordRtSum().cut); },
   ortr: (v) => { S.ord.rt.reason = v; },
   cvq: (v) => { if (S.ord) { S.ord.q = v; drawOrders(); } },
@@ -10590,6 +10841,7 @@ function updRc(i) {
   if (t) t.textContent = fm(S.bo.rc.items.reduce((a, x) => a + nm(x.qty) * nm(x.cost), 0));
 }
 const CHG = {
+  thfon: (el) => { const f = S.bo.th && S.bo.th.fests[Number(el.dataset.n)]; if (f) { f.on = el.checked; thDirty(); } },
   stfrole: (el) => { const x = S.bo.stf.list[Number(el.dataset.n)], r = STF_ROLE.find((y) => y[0] === el.value); if (x && r) { Object.assign(x, r[1]); S.bo.stfDirty = true; staffRedraw(); } },
   rckeep: (el) => { S.bo.rc.keep = el.checked; },
   rcnwcat: (el) => { const it = S.bo.rc.items[Number(el.dataset.n)]; if (it && it.nw) it.nw.cat = el.value; },
@@ -10799,6 +11051,7 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled) return;
   const fn = ACT[el.dataset.a];
+  if (fn && el.dataset.a === 'add') thTap(el, e);
   if (fn) { e.preventDefault(); fn(el.dataset, el, e); }
 });
 /* คลิกขวา (หรือกดค้างบนจอสัมผัส) ที่หน้าขาย = ลดจำนวนลง 1
