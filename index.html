@@ -1423,7 +1423,8 @@ body.sheet .mscrim{display:block;position:fixed;inset:0;background:#15171c80;z-i
 
 /* ===== คอม: เมนูเป็นแถบไอคอนซ้ายสุด + แผงคิดเงินสูงเต็มจอด้านขวา (แบบ 2) ===== */
 .cdock{display:none;flex-direction:column;gap:10px;margin-top:12px}
-.ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ctiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctile span{text-align:center;line-height:1.15}.ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctile.heldon,.btn2.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009;font-weight:600}.btn2.vaton{background:#ecfdf3;color:#05603a;border-color:#12b76a}.hbd{position:absolute;top:3px;right:5px;background:#c2361a;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;line-height:18px;padding:0 5px}.vatpop{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:12px;display:flex;flex-direction:column;gap:6px}.vatopt{display:flex;align-items:center;gap:10px;border:1.5px solid #d4d7dc;border-radius:10px;padding:9px 11px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.vatopt b{display:block;font-size:14.5px}.vatopt .mute{display:block;font-size:12.5px}.vatopt.on{border-color:var(--ink);background:#f5f6f8;box-shadow:inset 0 0 0 1px var(--ink)}.rrad{width:18px;height:18px;border-radius:50%;border:2px solid #9aa0a8;flex:none}.vatopt.on .rrad{border:6px solid var(--ink)}.lvat{color:#067647;font-weight:600}.cvsum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.cvsum:empty{display:none}.cvsum>div{display:flex;justify-content:space-between;gap:8px}.ctiles .ctile.vaton{background:#ecfdf3;color:#05603a;box-shadow:inset 0 0 0 1.5px #12b76a}.ctiles .ctile.heldon{background:#fff4e5;color:#93370d;box-shadow:inset 0 0 0 1.5px #f79009}.vatl{color:#067647;font-weight:600}
 .ctile{position:relative;height:56px;border:0;background:#f1efe9;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;overflow:hidden;padding:0 4px;text-align:center;line-height:1.2}
 .ctile svg{width:20px;height:20px;flex:0 0 20px}
 .ctile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1794,7 +1795,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nm = (v) => { const n = Number(String(v == null ? '' : v).replace(/[,฿\s]/g, '')); return isNaN(n) ? 0 : n; };
 const r2 = (n) => Math.round(n * 100) / 100;
-const fm = (n) => '฿' + Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+const fm = (n) => { const v = Math.round(Number(n || 0) * 100) / 100; return '฿' + v.toLocaleString('th-TH', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
 const f2 = (n) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fq = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: Math.abs(Number(n || 0)) < 1 ? 4 : 2 });
 const bool = (v) => v === true || String(v).toUpperCase() === 'TRUE';
@@ -2549,9 +2550,30 @@ function totals() {
   const disc = r2(S.disc.t === 'pct' ? sub * Math.min(dv, 100) / 100 : Math.min(dv, sub));
   const c = cust();
   const redeem = ptOn() && c ? r2(Math.min(nm(S.redeem), c.pts || 0, sub - disc)) : 0;
-  const net = r2(sub - disc - Math.max(0, redeem));
-  const vat = bool(D.settings['ราคารวม VAT 7% แล้ว']) ? r2(net * 7 / 107) : 0;
-  return { lines, sub, disc, redeem: Math.max(0, redeem), net, vat, count };
+  const vm = vatAddOn() ? S.vat || '' : '';
+  const vadd = vm === 'bill' ? r2((sub - disc - Math.max(0, redeem)) * 0.07) : vm === 'item' ? r2(lines.reduce((a, l) => a + (vatUnit(l.price) - l.price) * l.qty, 0)) : 0;
+  const net = r2(sub - disc - Math.max(0, redeem) + vadd);
+  const vat = vadd > 0 ? vadd : bool(D.settings['ราคารวม VAT 7% แล้ว']) ? r2(net * 7 / 107) : 0;
+  return { lines, sub, disc, redeem: Math.max(0, redeem), net, vat, vadd, vm, count };
+}
+/* ปุ่ม VAT หน้าขาย (เปิดที่หลังบ้าน): bill = รวมราคาแล้วบวก 7% · item = บวก 7% ทุกรายการ ปัดเป็นบาทต่อหน่วย แล้วรวม */
+const VAT_ADD_KEY = 'ปุ่ม VAT หน้าขาย (บวกเพิ่ม 7%)';
+const vatAddOn = () => bool(D.settings && D.settings[VAT_ADD_KEY]);
+const vatUnit = (p) => Math.round(r2(p * 1.07));
+const VAT_OPT = [['', 'ไม่คิด VAT', 'ราคาตามป้าย'], ['bill', 'รวมราคา + VAT', 'รวมทั้งบิลแล้วบวก 7%'], ['item', 'สินค้า + VAT แล้วรวม', 'บวก 7% ทุกรายการ ปัดเป็นบาท']];
+const vatLab = (m) => m === 'bill' ? 'VAT 7%<br>รวมราคา' : m === 'item' ? 'VAT 7%<br>รายสินค้า' : 'VAT ปิด';
+function vatPopClose() { const x = $('#vatpop'); if (x) x.remove(); document.removeEventListener('pointerdown', vatPopOut, true); }
+function vatPopOut(e) { if (!e.target.closest('#vatpop') && !e.target.closest('[data-a="vatpop"]')) vatPopClose(); }
+function vatPopOpen(el) {
+  if ($('#vatpop')) { vatPopClose(); return; }
+  const m = S.vat || '', r = el.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 16);
+  const d = document.createElement('div'); d.id = 'vatpop'; d.className = 'vatpop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'เลือก VAT');
+  d.innerHTML = '<b style="font-size:15px">VAT 7% บิลนี้</b>' + VAT_OPT.map((o) => '<button class="vatopt' + (m === o[0] ? ' on' : '') + '" data-a="vatset" data-n="' + o[0] + '"><span class="rrad"></span><span><b>' + o[1] + '</b><span class="mute">' + o[2] + '</span></span></button>').join('');
+  d.style.width = w + 'px';
+  d.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
+  d.style.bottom = (window.innerHeight - r.top + 8) + 'px';
+  document.body.appendChild(d);
+  document.addEventListener('pointerdown', vatPopOut, true);
 }
 
 function renderSell() {
@@ -3294,6 +3316,7 @@ function mixAdd() {
 const CICO = {
   disc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg>',
   tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"></path><circle cx="8" cy="8" r="1.5"></circle></svg>',
+  vat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg>',
   hold: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>',
   list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>'
 };
@@ -3320,8 +3343,8 @@ function drawCart() {
     const adtxt = (l.addons || []).length ? '+ ' + addTxt(l.addons) : '';
     const sub = l.type === 'p' ? (l.p ? esc([adtxt, sp ? sp.u : su ? fq(su.x) + ' ' + l.p.sub.base : sv ? '' : isUnits(l.p) ? l.p.sub.base : l.p.unit, l.note].filter(Boolean).join(' · ')) + (l.price > 0 ? ' @' + f2(l.price) : ' <b style="color:var(--bad)">ยังไม่มีราคา</b>') : '') : esc(l.detail) + ' · ' + f2(l.price);
     const qtx = sv ? fq(l.qty) : fq(l.qty) + (sp ? '' : su ? ' ' + su.n : '');
-    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span>' + (l.type !== 'p' && l.detail ? '<span class="lsd">' + esc(l.detail) + '</span>' : '') + '<span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
-      '<div class="line"><div class="lnm"><div style="font-weight:600;font-size:16px">' + nameH + '</div><div class="mute" style="font-size:13px">' + sub + '</div></div>' +
+    h += '<div class="lwrap' + (S.lopen === i ? ' open' : '') + '"><button class="lsum" data-a="lopen" data-n="' + i + '" aria-expanded="' + (S.lopen === i) + '"><span class="lsn">' + nameH + '</span><span class="lsa" id="ls' + i + '">' + fm(l.price * l.qty) + '</span>' + (l.type !== 'p' && l.detail ? '<span class="lsd">' + esc(l.detail) + '</span>' : '') + '<span class="lsq" id="lq' + i + '">' + (l.price > 0 ? esc(qtx) + ' × ' + fm(l.price) + (t.vm === 'item' ? ' <b class="lvat">+VAT ' + fm(vatUnit(l.price) * l.qty) + '</b>' : '') : '<b style="color:var(--bad)">ยังไม่มีราคา</b>') + '</span>' + (l.note ? '<span class="lsnote">' + esc(l.note) + '</span>' : '') + '</button><button class="lswdel" data-a="rmline" data-n="' + i + '" tabindex="-1" aria-label="ลบรายการนี้">' + ICON.del + '<span>ลบ</span></button>' +
+      '<div class="line"><div class="lnm"><div style="font-weight:600;font-size:16px">' + nameH + '</div><div class="mute" style="font-size:13px">' + sub + (t.vm === 'item' && l.price > 0 ? ' <b class="lvat" id="lv' + i + '">+VAT ' + fm(vatUnit(l.price) * l.qty) + '</b>' : '') + '</div></div>' +
       '<button class="qbtn" data-a="dec" data-n="' + i + '" aria-label="ลดจำนวน">−</button><input class="qin mono" data-i="qty" data-c="qty" data-n="' + i + '" inputmode="decimal" aria-label="จำนวน" value="' + fq(l.qty).replace(/,/g, '') + '"><button class="qbtn" data-a="inc" data-n="' + i + '" aria-label="เพิ่มจำนวน">+</button>' +
       '<span class="mono r lamt" id="la' + i + '">' + fm(l.price * l.qty) + '</span><button class="qbtn ldel" data-a="rmline" data-n="' + i + '" aria-label="ลบรายการนี้" title="ลบรายการนี้">' + ICON.del + '</button></div></div>';
   });
@@ -3330,14 +3353,16 @@ function drawCart() {
   if (S.discOpen) h += '<div class="cdisc2" style="display:flex;gap:8px;margin-top:8px"><select class="inp" style="width:90px" data-c="disct" aria-label="ประเภทส่วนลด"><option value="baht"' + (S.disc.t === 'baht' ? ' selected' : '') + '>บาท</option><option value="pct"' + (S.disc.t === 'pct' ? ' selected' : '') + '>%</option></select><input class="inp mono" data-i="discv" inputmode="decimal" aria-label="ส่วนลด" placeholder="0" value="' + esc(S.disc.v) + '"></div>';
   h += '<div class="tot" id="tot"></div>' +
     '<button class="btnacc cpay' + (isBrC(c) ? ' brpay' : '') + '" style="margin-top:14px;width:100%" data-a="pay"' + (t.count ? '' : ' disabled') + '>' + (isBrC(c) ? 'ส่งของ และพิมพ์ใบส่งของ (F9)' : 'รับเงิน และพิมพ์ใบเสร็จ (F9)') + '</button>' +
-    '<div class="chold" style="display:flex;gap:8px;margin-top:8px"><button class="btn2" style="flex:1" data-a="hold"' + (t.count ? '' : ' disabled') + '>พักบิล</button><button class="btn2" style="flex:1" data-a="heldtoggle">บิลที่พักไว้ (' + S.held.length + ')</button></div>';
+    '<div class="chold" style="display:flex;gap:8px;margin-top:8px">' + (vatAddOn() ? '<button class="btn2' + (t.vm ? ' vaton' : '') + '" style="flex:1" data-a="vatpop">' + vatLab(t.vm).replace('<br>', ' ') + '</button>' : '') +
+    (t.count ? '<button class="btn2" style="flex:1;position:relative" data-a="hold">พักบิล' + (S.held.length ? '<span class="hbd">' + S.held.length + '</span>' : '') + '</button>' : '<button class="btn2' + (S.held.length ? ' heldon' : '') + '" style="flex:1" data-a="heldtoggle">บิลพัก (' + S.held.length + ')</button>') + '</div>';
   { // คอม: ปุ่มย่อย 4 ช่อง + ปุ่มรับเงินที่มียอดในตัว
     const tn = (tiers().find((x) => x.id === S.tier) || {}).name || 'ปลีก', dis = t.count ? '' : ' disabled';
-    h += '<div class="cdock"><div class="cdots" id="cdots"></div><div class="ctiles">' +
+    h += '<div class="cdock"><div class="cdots" id="cdots"></div><div class="cvsum" id="cvsum"></div><div class="ctiles' + (vatAddOn() ? '' : ' c3') + '">' +
       '<button class="ctile' + (t.disc ? ' on' : '') + '" data-a="disctoggle">' + CICO.disc + '<span>' + (t.disc ? '−' + fm(t.disc) : 'ส่วนลด') + '</span></button>' +
       '<label class="ctile' + (tiers().length && S.tier !== tiers()[0].id ? ' on' : '') + '">' + CICO.tag + '<span>ราคา' + esc(tn) + '</span><select class="ctsel" data-c="tier" aria-label="ระดับราคา">' + tiers().map((x) => '<option value="' + esc(x.id) + '"' + (S.tier === x.id ? ' selected' : '') + '>ราคา' + esc(x.name) + '</option>').join('') + '</select></label>' +
-      '<button class="ctile" data-a="hold"' + dis + '>' + CICO.hold + '<span>พักบิล</span></button>' +
-      '<button class="ctile" data-a="heldtoggle">' + CICO.list + '<span>บิลพัก (' + S.held.length + ')</span></button></div>' +
+      (vatAddOn() ? '<button class="ctile' + (t.vm ? ' on vaton' : '') + '" data-a="vatpop" aria-label="VAT">' + CICO.vat + '<span>' + vatLab(t.vm) + '</span></button>' : '') +
+      (t.count ? '<button class="ctile" data-a="hold">' + CICO.hold + '<span>พักบิล</span>' + (S.held.length ? '<span class="hbd">' + S.held.length + '</span>' : '') + '</button>'
+        : '<button class="ctile' + (S.held.length ? ' heldon' : '') + '" data-a="heldtoggle">' + CICO.list + '<span>บิลพัก (' + S.held.length + ')</span>' + (S.held.length ? '<span class="hbd">' + S.held.length + '</span>' : '') + '</button>') + '</div>' +
       '<button class="cpay2' + (isBrC(c) ? ' brpay' : '') + '" data-a="pay"' + dis + '><span class="cp1"><b>' + (isBrC(c) ? 'ส่งของ' : 'รับเงิน') + '</b><small>F9 · ' + (isBrC(c) ? 'ไป' + esc(c.name) : fq(t.count) + ' ชิ้น') + '</small></span><span class="cp2 mono" id="paynet">' + fm(t.net) + '</span></button></div>';
   }
   void isG;
@@ -3386,12 +3411,13 @@ function drawMBar() {
 function drawTot() {
   const t = totals();
   const pn = $('#paynet'); if (pn) pn.textContent = fm(t.net);
+  const vs = $('#cvsum'); if (vs) vs.innerHTML = t.vadd ? '<div><span class="mute">ยอดสินค้า' + (t.disc || t.redeem ? ' (หลังส่วนลด)' : '') + '</span><span class="mono">' + f2(r2(t.net - t.vadd)) + '</span></div><div class="vatl"><span>VAT 7% (' + (t.vm === 'item' ? 'บวกทุกรายการ ปัดบาท' : 'คิดจากยอดรวม') + ')</span><span class="mono">+' + f2(t.vadd) + '</span></div><div style="font-weight:700"><span>รวมสุทธิ</span><span class="mono">' + f2(t.net) + '</span></div>' : '';
   const el = $('#tot');
   if (!el) return;
   el.innerHTML = '<span>รวม</span><span class="mono r">' + fm(t.sub) + '</span>' +
     (t.disc ? '<span>ส่วนลด' + (S.disc.t === 'pct' ? ' ' + fq(Math.min(nm(S.disc.v), 100)) + '%' : '') + '</span><span class="mono r">−' + fm(t.disc) + '</span>' : '') +
     (t.redeem ? '<span>แลกแต้ม</span><span class="mono r">−' + fm(t.redeem) + '</span>' : '') +
-    (t.vat ? '<span class="mute">VAT 7% (รวมในราคาแล้ว)</span><span class="mono r mute">' + f2(t.vat) + '</span>' : '') +
+    (t.vadd ? '<span class="vatl">VAT 7% (' + (t.vm === 'item' ? 'บวกทุกรายการ' : 'คิดจากยอดรวม') + ')</span><span class="mono r vatl">+' + f2(t.vadd) + '</span>' : t.vat ? '<span class="mute">VAT 7% (รวมในราคาแล้ว)</span><span class="mono r mute">' + f2(t.vat) + '</span>' : '') +
     '<span class="big">สุทธิ</span><span class="big mono r">' + fm(t.net) + '</span>';
 }
 /* ----- จัดลำดับสินค้าบนหน้าขาย ----- */
@@ -3454,7 +3480,7 @@ function billMenuHtml(t) {
     bmenuDrawerItems() +
     '<button role="menuitem" data-a="pset">' + ICON.print + 'การพิมพ์ของเครื่องนี้ <span class="mute" style="font-size:12px">· ' + (pMode() === 'send' ? 'ส่งไปคอมหน้าร้าน' : pMode() === 'host' ? 'รับงานพิมพ์' : 'พิมพ์เอง') + '</span></button></div>';
 }
-function clearBill() { if (S.edit) { S.edit = null; LS.set('billEdit', null); } S.discBy = null; S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; }
+function clearBill() { if (S.edit) { S.edit = null; LS.set('billEdit', null); } S.discBy = null; S.vat = ''; S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; }
 function quoteObj() {
   const t = totals(), c = cust(), now = new Date(), p2 = (n) => String(n).padStart(2, '0');
   return {
@@ -3940,7 +3966,7 @@ function pendModal() {
 function saleDone(b) {
   S.lastBill = b; document.body.classList.remove('sheet');
   if (S.edit) { b.replaced = S.edit.no; S.edit = null; LS.set('billEdit', null); S.bills.cache = {}; }
-  S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; S.discBy = null;
+  S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.discOpen = false; S.custOpen = false; S.pay = null; S.discBy = null; S.vat = '';
   const br = b.branch, auto = bool(D.settings['พิมพ์ใบเสร็จอัตโนมัติ']) || !!br;
   openModal('<div style="text-align:center;display:flex;flex-direction:column;gap:10px"><div style="color:var(--ok);font-weight:600">' + (b.local ? 'บิล ' + esc(b.no) : (br ? 'บันทึกใบส่งของ ' : 'บันทึกบิล ') + esc(b.no) + ' แล้ว') + (auto ? (br ? ' · กำลังพิมพ์ใบส่งของ' : ' · กำลังพิมพ์ใบเสร็จ') : '') + '</div>' +
     '<div class="mute">' + (br ? 'ส่งของไป' + esc(b.cust) + ' · ลงค้างชำระ ครบกำหนด ' + esc(b.due) + (br.link ? ' · ส่งรายการให้สาขาตรวจรับ' : '') : b.method === SPLIT_M ? (b.change ? 'ทอนเงินสด' : 'รับชำระครบ') + ' · ' + esc(splitTxt(b).replace(/ · ทอน .*$/, '')) : b.method === 'เงินสด' ? 'ทอนเงิน' : b.method === 'เครดิตอู่' || b.method === 'ค้างชำระ' ? (b.method === 'ค้างชำระ' ? 'ลงค้างชำระ ' : 'ลงบัญชีเครดิต ') + esc(b.cust) + ' ครบกำหนด ' + esc(b.due) : 'รับชำระด้วย ' + esc(b.method)) + '</div>' +
@@ -3971,7 +3997,7 @@ function confirmSale(who) {
   if (!who && dw().on) { if (isMain()) who = { name: 'เครื่องหลัก', pin: '' }; else { needWho('รับเงิน ' + fm(t.net)).then((w) => { if (w) confirmSale(w); }); return; } }
   const payload = {
     items: S.cart.map((l) => l.type === 'p' ? { type: 'p', key: l.key, qty: l.qty, price: l.price, note: l.note, part: l.part, unit: l.unit, vol: l.vol, base: l.base, addons: l.addons, save: l.save } : Object.assign({ type: 'mix', name: l.name, detail: [l.detail, l.note].filter(Boolean).join(' · '), price: l.price, qty: l.qty, cat: l.cat || '', addons: l.addons || [] }, l.wd ? { wd: l.wd } : {}, l.rc ? { rc: l.rc } : {})),
-    custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
+    custId: S.custId, tier: S.tier, disc: { t: S.disc.t, v: nm(S.disc.v) }, redeem: t.redeem, vatMode: t.vm || '', method: P.method, cash: P.method === 'เงินสด' ? nm(P.cash) : t.net, split: P.method === SPLIT_M ? { c: nm(P.split.c), t: nm(P.split.t), k: nm(P.split.k) } : undefined, overOk: P.method === SPLIT_M ? !!P.overOk : undefined, staff: who ? who.name : staff(), staffPin: who ? who.pin || '' : '', main: devTok(), discBy: S.discBy || null
   };
   if (P.br) payload.items.forEach((x, i) => { x.bprice = nm(P.br[i]); });
   try { payload.cart = JSON.parse(JSON.stringify(S.cart, (k, v) => (k === 'p' ? undefined : v))); } catch (e) {} // เก็บตะกร้าไว้กับบิล → "ดึงบิลมาแก้" ได้ครบ
@@ -4620,7 +4646,7 @@ function rcDetail(d) {
 function receiptHtml(b, copy, st0) {
   if (b.branch || b.retNote) return brNoteHtml(b, st0 || D.settings);
   const st = st0 || D.settings, B = (v) => '฿' + f2(v);
-  const vatOn = bool(st['ราคารวม VAT 7% แล้ว']) && b.vat;
+  const vatOn = nm(b.vat) > 0 && (bool(st['ราคารวม VAT 7% แล้ว']) || bool(st[VAT_ADD_KEY]));
   const title = b.status === 'ค้างชำระ' ? 'ใบส่งของ / บิลค้างชำระ' : st['เลขประจำตัวผู้เสียภาษี'] && vatOn ? 'ใบเสร็จรับเงิน/ใบกำกับภาษีอย่างย่อ' : '';
   const gen = !b.cust || /^ลูกค้าทั่วไป/.test(b.cust);
   let h = '<div style="margin-bottom:6px">' + rcHead(title, st) + '</div>' + (copy ? '<div class="c">(' + esc(copy) + ')</div>' : '') +
@@ -7670,7 +7696,7 @@ function drawReport() {
 
 /* --- ตั้งค่า --- */
 const SET_SECTIONS = [
-  { id: 'shop', name: 'ข้อมูลร้าน', icon: '🏪', keys: ['ชื่อร้าน', 'ที่อยู่', 'เบอร์โทร', 'คำอธิบายร้าน', 'ข้อความท้ายใบเสร็จ', 'บัญชีธนาคาร', 'หัวข้อใบวางบิล', 'เลขประจำตัวผู้เสียภาษี', 'ราคารวม VAT 7% แล้ว'] },
+  { id: 'shop', name: 'ข้อมูลร้าน', icon: '🏪', keys: ['ชื่อร้าน', 'ที่อยู่', 'เบอร์โทร', 'คำอธิบายร้าน', 'ข้อความท้ายใบเสร็จ', 'บัญชีธนาคาร', 'หัวข้อใบวางบิล', 'เลขประจำตัวผู้เสียภาษี', 'ราคารวม VAT 7% แล้ว', 'ปุ่ม VAT หน้าขาย (บวกเพิ่ม 7%)'] },
   { id: 'printer', name: 'เครื่องพิมพ์และใบเสร็จ', icon: '🖨', keys: ['ชื่อเครื่องพิมพ์', 'IP เครื่องพิมพ์', 'ความกว้างกระดาษ (มม.)', 'ระยะตัดท้ายบิล (มม.)', 'พิมพ์ใบเสร็จอัตโนมัติ', 'พิมพ์ 2 ใบสำหรับบิลเครดิต'] },
   { id: 'sale', name: 'การขายและสต็อก', icon: '🧾', keys: ['ห้ามขายเกินสต็อก', 'เครดิตอู่ตั้งต้น (วัน)', 'เงินทอนตั้งต้นต่อวัน'] },
   { id: 'mix', name: 'สีผสม', icon: '🎨', keys: ['ลิงก์ไฟล์ colour', 'ชื่อแท็บในไฟล์ colour', 'ส่วนลดสีผสมสำหรับราคาส่ง (%)'] },
@@ -7751,7 +7777,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-28c'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-28d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -9665,10 +9691,12 @@ const ACT = {
   overno: () => { S.pay.ask = false; updChange(); },
   quick: (d) => { S.pay.cash = d.n; const c = $('#cash'); if (c) c.value = d.n; updChange(); },
   confirm: () => confirmSale(),
-  hold: () => { const t = totals(); if (!t.count) return; const c = cust(); S.held.push({ cart: S.cart, custId: S.custId, tier: S.tier, disc: S.disc, edit: S.edit || null, label: (S.edit ? '✏️ แก้บิล ' + S.edit.no + ' · ' : '') + (c ? c.name : 'ลูกค้าทั่วไป') + ' · ' + fq(t.count) + ' ชิ้น', total: t.net, ts: Date.now(), staff: staff() }); LS.set('held', S.held); S.edit = null; LS.set('billEdit', null); S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; toast('พักบิลไว้แล้ว'); drawCart(); drawGrid(); },
+  hold: () => { const t = totals(); if (!t.count) return; const c = cust(); S.held.push({ cart: S.cart, custId: S.custId, tier: S.tier, disc: S.disc, vat: S.vat || '', edit: S.edit || null, label: (S.edit ? '✏️ แก้บิล ' + S.edit.no + ' · ' : '') + (c ? c.name : 'ลูกค้าทั่วไป') + ' · ' + fq(t.count) + ' ชิ้น', total: t.net, ts: Date.now(), staff: staff() }); LS.set('held', S.held); S.edit = null; LS.set('billEdit', null); S.cart = []; S.custId = ''; S.tier = tiers()[0].id; S.disc = { t: 'baht', v: '' }; S.redeem = 0; S.vat = ''; vatPopClose(); toast('พักบิลไว้แล้ว'); drawCart(); drawGrid(); },
+  vatpop: (d, el) => vatPopOpen(el),
+  vatset: (d) => { S.vat = d.n || ''; vatPopClose(); drawCart(); const t = totals(); toast(t.vm ? 'คิด VAT 7% · ' + (t.vm === 'item' ? 'สินค้า + VAT แล้วรวม' : 'รวมราคา + VAT') + ' · ยอด ' + fm(t.net) : 'ปิด VAT บิลนี้'); },
   heldtoggle: () => { S.heldDelAsk = null; openHeld(); },
   helddel: (d) => { const x = S.held[Number(d.n)]; if (!x) return; if (!S.heldDelAsk || S.heldDelAsk !== d.n) { S.heldDelAsk = d.n; openHeld(); return; } S.held.splice(Number(d.n), 1); S.heldDelAsk = null; LS.set('held', S.held); toast('ลบบิลที่พักไว้แล้ว'); drawCart(); if (S.held.length) openHeld(); else closeModal(); },
-  unhold: (d) => { if (S.cart.length) { toast('บิลปัจจุบันยังมีสินค้า กดพักบิลหรือขายให้เสร็จก่อน', true); return; } const h = S.held.splice(Number(d.n), 1)[0]; LS.set('held', S.held); Object.assign(S, { cart: h.cart, custId: h.custId, tier: tierId(h.tier), disc: h.disc, heldOpen: false, edit: h.edit || null }); LS.set('billEdit', S.edit); if (!$('#modal').hidden) closeModal(); toast('เปิดบิลที่พักไว้แล้ว'); drawCart(); drawGrid(); },
+  unhold: (d) => { if (S.cart.length) { toast('บิลปัจจุบันยังมีสินค้า กดพักบิลหรือขายให้เสร็จก่อน', true); return; } const h = S.held.splice(Number(d.n), 1)[0]; LS.set('held', S.held); Object.assign(S, { cart: h.cart, custId: h.custId, tier: tierId(h.tier), disc: h.disc, vat: h.vat || '', heldOpen: false, edit: h.edit || null }); LS.set('billEdit', S.edit); if (!$('#modal').hidden) closeModal(); toast('เปิดบิลที่พักไว้แล้ว'); drawCart(); drawGrid(); },
   reprintlast: () => { if (S.lastBill) printReceipt(S.lastBill, true); },
   bhpick: () => { S.bills.pick = !S.bills.pick; renderBills(); if (S.bills.pick && isMob()) { const p = $('.bhpop'); if (p) p.scrollIntoView({ block: 'nearest' }); } },
   bhquick: (d) => { const n = new Date(), f = ymdLocal, a = new Date(n), b = new Date(n);
@@ -10443,7 +10471,7 @@ const INP = {
   mixszc: (v) => { S.mix.szc = v; if (!S.mix.priceEdited) { const cfg = catMix(S.cat); S.mix.price = cfg ? String(mixCfgPrice(cfg)) : ''; const p = $('#mixprice'); if (p) p.value = S.mix.price; } },
   mixprice: (v) => { S.mix.price = v; S.mix.priceEdited = v !== ''; },
   custq: (v) => { S.custQ = v; drawCustList(); },
-  qty: (v, el) => { const i = Number(el.dataset.n), l = S.cart[i], n = nm(v); if (!l || !(n > 0)) return; l.qty = n; const t = totals(); const a = $('#la' + i); if (a) a.textContent = fm(t.lines[i].price * n); const b = $('#ls' + i); if (b) b.textContent = fm(t.lines[i].price * n); const q = $('#lq' + i); if (q && t.lines[i].price > 0) q.textContent = fq(n) + ' × ' + fm(t.lines[i].price); drawTot(); },
+  qty: (v, el) => { const i = Number(el.dataset.n), l = S.cart[i], n = nm(v); if (!l || !(n > 0)) return; l.qty = n; const t = totals(); const a = $('#la' + i); if (a) a.textContent = fm(t.lines[i].price * n); const b = $('#ls' + i); if (b) b.textContent = fm(t.lines[i].price * n); const q = $('#lq' + i); if (q && t.lines[i].price > 0) q.innerHTML = esc(fq(n)) + ' × ' + fm(t.lines[i].price) + (t.vm === 'item' ? ' <b class="lvat">+VAT ' + fm(vatUnit(t.lines[i].price) * n) + '</b>' : ''); const lv = $('#lv' + i); if (lv) lv.textContent = '+VAT ' + fm(vatUnit(t.lines[i].price) * n); drawTot(); },
   cell: (v, el) => cellEdit(el),
   invnote: (v) => { S.bo.inv.note = v; const d = $('#invdoc'); if (d) d.innerHTML = invHtml(S.bo.inv); },
   prgoal: (v) => { S.bo.promo.goal = v; },
@@ -10805,6 +10833,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('change', (e) => { const el = e.target.closest('[data-c]'); if (el && CHG[el.dataset.c]) CHG[el.dataset.c](el, e); if (el && /^(pf|pkf|pfold)$/.test(el.dataset.c)) updPending(); });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#rppop')) { rpClose(); return; }
+  if (e.key === 'Escape' && $('#vatpop')) { vatPopClose(); return; }
   if (e.key === 'Escape' && !$('#modal').hidden && !S.saving) { closeModal(); return; }
   if (e.key === 'Enter' && e.target && e.target.id === 'wdcpin') { e.preventDefault(); ACT.wdcgo(); return; }
   if (e.key === 'Escape' && S.view === 'wd' && wdS().costOpen) { wdS().costOpen = false; renderWdCal(); return; }
