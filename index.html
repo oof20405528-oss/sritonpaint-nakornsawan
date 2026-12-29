@@ -4854,15 +4854,19 @@ function quoteModal(q) {
     '<div class="mute" style="font-size:12px;margin-top:6px">ปุ่มพิมพ์ = พิมพ์ที่เครื่องพิมพ์ใบเสร็จ · อยากได้แบบ A4 ให้ดาวน์โหลด PDF แล้วไปพิมพ์ที่เครื่องพิมพ์ A4</div>');
   const box = document.querySelector('#modal .box'); if (box) box.classList.add('ordbox', 'wide');
 }
+/** ตัวเลือกวาดภาพสำหรับ PDF: ใช้ความกว้างจริงที่หักแถบเลื่อนแล้ว (Windows มีแถบเลื่อน ~17px ทำให้เนื้อหาเลื่อนไปขวาแล้วขอบขวาขาด) */
+function pdfCanvasOpt() { const de = document.documentElement; return { scale: 2, backgroundColor: '#ffffff', useCORS: true, scrollX: 0, scrollY: 0, windowWidth: de.clientWidth || window.innerWidth, windowHeight: de.clientHeight || window.innerHeight }; }
+/** PDF: เผื่อขอบในกระดาษข้างละ 1 มม. ให้เส้นขอบตารางไม่ชิดขอบตัด */
+const pdfSafe = (html) => '<div style="padding:0 1mm;box-sizing:border-box;width:100%">' + html.replace('<div class="inv">', '<div class="inv" style="width:100%">') + '</div>';
 /** สร้าง PDF A4 จาก HTML แล้วดาวน์โหลด (open = เปิดในแท็บใหม่) */
 function makePdf(html, name, btn, open) {
   if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'กำลังสร้าง PDF…'; }
   const done = () => { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t; } };
   return loadPdfLib().then(() => window.html2pdf().set({
     margin: [10, 12, 10, 12], filename: name, image: { type: 'jpeg', quality: 0.96 },
-    html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true, scrollY: 0 },
+    html2canvas: pdfCanvasOpt(),
     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' }
-  }).from(html, 'string').outputPdf('blob')).then((blob) => {
+  }).from(pdfSafe(html), 'string').outputPdf('blob')).then((blob) => {
     const url = URL.createObjectURL(blob);
     if (open) { const w = window.open(url, '_blank'); if (!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ กดดาวน์โหลด PDF แทน', true); }
     else { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('ดาวน์โหลด ' + name); }
@@ -7996,9 +8000,9 @@ function invPdf(open) {
   const done = () => { if (bt) { bt.disabled = false; bt.textContent = bt.dataset.t; } };
   loadPdfLib().then(() => window.html2pdf().set({
     margin: [10, 12, 10, 12], filename: name, image: { type: 'jpeg', quality: 0.96 },
-    html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true, scrollY: 0 },
+    html2canvas: pdfCanvasOpt(),
     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' }
-  }).from(el, 'string').outputPdf('blob')).then((blob) => {
+  }).from(pdfSafe(el), 'string').outputPdf('blob')).then((blob) => {
     const url = URL.createObjectURL(blob);
     if (open) { const w = window.open(url, '_blank'); if (!w) toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ กดดาวน์โหลด PDF แทน', true); }
     else { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('ดาวน์โหลด ' + name); }
@@ -8145,7 +8149,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-29f'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-29g'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
