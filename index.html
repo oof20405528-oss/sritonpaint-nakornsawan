@@ -340,7 +340,20 @@ td.why{font-size:12.5px;color:#7c3aed;max-width:300px}
 .shoprow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}.shoprow.on{background:#fff5f2}
 .linebg{background:#8cabd9;border-radius:16px;padding:12px}
 .opick{display:grid;grid-template-columns:230px 1fr 330px;height:min(84vh,780px);margin:-4px}
-#modal .box.wide.xwide.opbox{max-width:min(1340px,95vw)}
+#modal .box.wide.xwide.opbox{max-width:none;width:100%;height:calc(100vh - 16px);padding:16px}#modal:has(.box.opbox){padding:8px;align-items:stretch}
+.opick{grid-template-columns:230px minmax(0,1fr) 360px!important;height:100%!important;gap:14px}.opside{border-left:0!important;padding:0!important}.opmain{padding:0 2px 6px!important}
+.opcats{background:transparent!important;padding:0!important;gap:3px!important}.opcats button{border-left:4px solid transparent!important;border-radius:10px!important;padding:9px 10px!important;font-size:13.5px!important}.opcats button.on{background:#fff7ed!important;color:var(--ink)!important;border-left-color:#c2410c!important;font-weight:700}.opcats button.on .opcc{color:#9aa0a8!important}.opcats .opsugbtn{background:#f6f7f9;font-weight:700;border-left-color:transparent}.opcats .opsugbtn.on{border-left-color:#c2410c!important}
+.opsug{background:linear-gradient(135deg,#fff7ed,#fef3c7);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.opsh{font-size:14px}.opsgrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-template-rows:auto;grid-auto-rows:0;overflow:hidden;column-gap:8px}
+.opsg{background:#fff;border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 3px rgba(0,0,0,.06);min-width:0}.opsg b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.opsg small{font-size:11.5px;color:#8a909a}.opsg button{align-self:flex-start;margin-top:auto;border:1.5px solid #c2410c;color:#c2410c;background:#fff;border-radius:8px;padding:1px 10px;font-size:12px;font-weight:700;cursor:pointer}.opsg button.on{background:#c2410c;color:#fff}
+.ophd2 b{font-size:17px}.ophd2 .mute{font-size:13px}
+.optabs{display:flex;gap:4px;border-bottom:1.5px solid #e5e7eb;overflow-x:auto;flex:none}.optabs button{display:flex;align-items:center;gap:8px;padding:8px 14px 10px;font-size:13.5px;color:#6b7280;border:0;border-bottom:3px solid transparent;margin-bottom:-1.5px;background:transparent;white-space:nowrap;cursor:pointer}.optabs button.on{color:var(--ink);font-weight:700;border-bottom-color:#c2410c}.opti{width:26px;height:26px;border-radius:7px;background:#f1f5e9;display:grid;place-items:center;overflow:hidden;font-size:14px}.opti img{width:100%;height:100%;object-fit:cover}.opn{background:#f1f2f4;border-radius:999px;font-size:11.5px;padding:1px 8px;font-weight:600}.optabs button.on .opn{background:#fff1e6;color:#c2410c}
+.opgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-content:start}
+.opcd{border:1.5px solid #e5e7eb;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;background:#fff}.opcd.on{border-color:var(--ink);box-shadow:inset 4px 0 0 #c2410c}.opcd.have{opacity:.55}
+.opct{display:flex;gap:8px;align-items:flex-start}.opct b{flex:1;font-size:13.5px;min-width:0}.opwhy{font-size:12px;color:#b45309;margin-top:-3px}
+.opcb{display:flex;gap:8px;align-items:center;margin-top:auto}.opinfo{flex:1;font-size:12.5px;color:#8a909a;min-width:0}
+.opseg{display:flex;flex-wrap:wrap;background:#f1f2f4;border-radius:9px;padding:3px;gap:2px;flex:1;min-width:0}.opseg button{flex:1;border:0;background:transparent;font-size:12.5px;padding:4px 6px;border-radius:7px;color:#475467;cursor:pointer;white-space:nowrap}.opseg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.opstp{display:inline-flex;border:1px solid #d4d7dc;border-radius:9px;overflow:hidden;height:32px;flex:none}.opstp button{width:30px;border:0;background:#f6f7f9;font-size:15px;cursor:pointer}.opstp input{width:42px;border:0;text-align:center;font-weight:700;font-size:14px}.opstp.off{opacity:.55}.opstp.off input{color:#9aa0a8}
+@media (max-width:900px){#modal .box.wide.xwide.opbox{height:auto;padding:12px}#modal:has(.box.opbox){align-items:flex-start}.opick{grid-template-columns:1fr!important;height:auto!important}.opcats{flex-direction:row!important;overflow-x:auto}.opcats button{flex:none;white-space:nowrap;border-left:0!important;border-bottom:3px solid transparent!important}.opcats button.on{border-bottom-color:#c2410c!important}.opmain{max-height:none!important}.opgrid2{grid-template-columns:1fr}.opsgrow{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}.opsg:nth-child(n+5){display:none}}
 .opcats .dot{width:9px;height:9px;border-radius:2px;flex:none}.opcats button{justify-content:flex-start}.opcn{flex:1;min-width:0}.opcc{font-size:12px;color:#9aa0a8}.opcats button.on .opcc{color:#cbd5e1}.ophd .mute{font-weight:400;font-size:12px}
 .opfolds{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.opfold{display:flex;align-items:center;gap:10px;border:1.5px dashed #c9ccd2;border-radius:12px;padding:9px 11px;background:#fafbfc;text-align:left;font:inherit;color:inherit;cursor:pointer}.opfold.on{border-style:solid;border-color:var(--ink);background:#fff}.opfold b{display:block;font-size:13.5px}.opfold small{display:block;font-size:12px}.ofi{width:34px;height:34px;border-radius:8px;background:#eef0f3;display:grid;place-items:center;font-size:17px;overflow:hidden;flex:none}.ofi img{width:100%;height:100%;object-fit:cover}
 .optop{display:flex;align-items:flex-start;gap:6px}.optop .optap{flex:1;min-width:0}.optag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}.optag.pt{background:#eef2ff;color:#3730a3}.optag.un{background:#ecfdf3;color:#05603a}
@@ -608,7 +621,7 @@ main{padding:16px 20px 32px;width:100%}
 .cvpt{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cvrd{padding:3px 10px;font-size:12.5px;font-weight:600}.cvrd.on{background:#16181d;color:#fff;border-color:#16181d}.cvban.bad .cvrd.on{color:#fff;border-color:#16181d}.cvrdx{padding:3px 8px;font-size:12px}
 .cvbb{border:1px solid #d4d7dc;background:#fff;border-radius:9px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink)}.cvban.bad .cvbb{border-color:#f1b5ad;color:#8a1c12}
 @media (min-width:901px){#modal:has(.box.cvbox),#modal:has(.box.dbpopbox){padding:16px;align-items:center}}
-#modal .box.cvbox{width:min(1180px,97vw);max-width:97vw;height:min(780px,calc(100vh - 32px));max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
+#modal .box.cvbox{width:min(1720px,calc(100vw - 32px));max-width:none;height:calc(100vh - 32px);max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
 .cvw{display:flex;flex-direction:column;height:100%;min-height:0;text-align:left}
 .cvh{display:flex;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .cvav{width:48px;height:48px;border-radius:13px;background:#fde8e6;color:#c0392b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0}
@@ -618,7 +631,7 @@ main{padding:16px 20px 32px;width:100%}
 .cvtabs{display:flex;gap:4px;background:#f0f1f3;border-radius:11px;padding:3px;margin:12px 20px 0;max-width:760px}.cvtabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 8px;font:inherit;font-size:14px;color:#4b5563;cursor:pointer;white-space:nowrap}.cvtabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .cvbody{flex:1;min-height:0;display:flex;margin-top:8px;border-top:1px solid #eceef1}
 .cvl{flex:1;min-width:0;overflow:auto;padding:10px 20px 16px}.cvl .olist{max-height:none}
-.cvr{width:370px;flex-shrink:0;border-left:1px solid #eceef1;background:#fafbfc;padding:16px;overflow:auto}.cvr .opay{border-top:0;padding-top:8px}
+.cvr{width:380px;flex-shrink:0;border-left:1px solid #eceef1;background:#fafbfc;padding:16px;overflow:auto}.cvr .opay{border-top:0;padding-top:8px}
 .cvf{display:flex;gap:8px;margin:4px 0 8px;position:sticky;top:-10px;background:#fff;padding:6px 0;z-index:1}.cvf input{flex:1;min-width:0}.cvf select{width:auto;flex:0 0 auto}
 .cvrow{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #eef0f2;background:#fff;padding:10px 8px;font:inherit;font-size:14px;cursor:pointer;border-radius:8px;color:var(--ink)}.cvrow:hover{background:#f7f8fa}.cvrow.on{background:#eef3ff}
 .cvri{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cvit{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvrow .r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
@@ -628,6 +641,15 @@ main{padding:16px 20px 32px;width:100%}
 .cvfull{max-width:none}.cvft td{font-size:13.5px}
 .cvinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-width:780px}.cvir{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eef0f2;font-size:14.5px}.cvir>.mute{width:110px;flex-shrink:0}
 @media (max-width:900px){#modal .box.cvbox{width:100vw;max-width:100vw;height:100%;border-radius:0}.cvh{padding:12px 14px;position:relative}.cvn{padding-right:104px}.cvhb{position:absolute;top:10px;right:12px}.cvks{flex-wrap:nowrap;overflow-x:auto;width:100%;flex:none}.cvk{min-width:92px;padding:5px 10px}.cvk b{font-size:15px}.cvtabs{margin:10px 12px 0;overflow-x:auto}.cvtabs button{flex:0 0 auto;padding:8px 12px}.cvbody{flex-direction:column;overflow:auto}.cvl{overflow:visible;flex:none;padding:8px 12px}.cvr{width:auto;border-left:0;border-top:1px solid #eceef1}.cvinfo{grid-template-columns:1fr}.cvf{flex-wrap:wrap;top:0}.cvf input{flex:1 1 100%}.cvf select{flex:1 1 40%}.cvft th:nth-child(5),.cvft td:nth-child(5){display:none}}
+.odper{width:290px;flex:none;border-right:1px solid #eceef1;background:#fafbfc;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.odseg{display:flex;background:#f1f2f4;border-radius:10px;padding:3px;gap:2px}.odseg button{flex:1;border:0;background:transparent;border-radius:8px;padding:6px 4px;font-size:13.5px;color:#475467;cursor:pointer}.odseg button.on{background:var(--ink);color:#fff;font-weight:700}
+.odpc{border:1.5px solid #e5e7eb;border-radius:14px;padding:11px 12px;background:#fff;display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:inherit;cursor:pointer;flex:none}.odpc.on{border-color:#c2410c;box-shadow:0 0 0 3px rgba(194,65,12,.12)}
+.odpc .t{display:flex;justify-content:space-between;align-items:center;gap:6px}.odpc .t b{font-size:14.5px}.odpc .t small{font-size:12px;color:var(--mute)}.odpc .amt{font-size:20px;font-weight:800;color:var(--bad)}.odpc.all .amt{color:var(--ink)}
+.odbar{height:6px;border-radius:3px;background:#f1f2f4;overflow:hidden}.odbar i{display:block;height:100%;background:#c2410c;border-radius:3px}
+.odbd{align-self:flex-start;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#fde8e8;color:var(--bad)}.odbd.lv{background:#fff1e6;color:#b45309}
+.odmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0 10px;border-bottom:1px solid #eceef1;margin-bottom:10px;position:sticky;top:-10px;background:#fff;z-index:1}.odmh>b{font-size:18px}
+.odall{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:14px}.odall input{width:17px;height:17px;margin:0}
+@media (max-width:900px){.odper{width:auto;border-right:0;border-bottom:1px solid #eceef1;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px;align-items:stretch}.odper>b,.odper>.mute{display:none}.odseg{flex:none;flex-direction:column;justify-content:center}.odpc{min-width:150px}.odpc .amt{font-size:17px}}
 .ordmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px}
 .ordhd{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ordhd h2{margin:0}
@@ -3771,7 +3793,14 @@ function drawOrders() {
     '<div class="cvtabs">' + tabs.map((t) => '<button class="' + (t[0] === tab ? 'on' : '') + '" data-a="ordtab" data-n="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="cvbody">';
   if (tab === 'ค้างชำระ') {
     const vb = O.view && d.unpaid.find((b) => b.no === O.view);
-    h += '<div class="cvl"><div class="olist">' + (d.unpaid.length ? d.unpaid.map((b) => ordCard(b, true)).join('') : '<div class="empty">ไม่มียอดค้างชำระ</div>') + '</div></div>' +
+    const P = odPeriods(), cur = O.per ? P.find((x) => x.k === O.per) : null, show = cur ? cur.bills : d.unpaid, mx = Math.max(1, ...P.map((x) => x.amt));
+    if (!cur) O.per = '';
+    const allOn = show.length > 0 && show.every((b) => O.sel[b.no] != null);
+    if (d.unpaid.length) h += '<div class="odper"><b>แบ่งงวด</b><div class="odseg">' + OD_PER.map((m) => '<button class="' + (O.pm === m ? 'on' : '') + '" data-a="odpm" data-n="' + m + '">' + m + '</button>').join('') + '</div><span class="mute" style="font-size:12.5px">กดงวดเพื่อดูบิล · ติ๊กทั้งงวดได้</span>' +
+      P.map((x) => '<button class="odpc' + (O.per === x.k ? ' on' : '') + '" data-a="odper" data-n="' + x.k + '"><span class="t"><b>' + esc(x.lab) + '</b><small>' + esc(x.sub) + '</small></span><span class="t"><span class="amt mono">' + fm(x.amt) + '</span><small>' + x.bills.length + ' บิล</small></span><span class="odbar"><i style="width:' + Math.max(4, Math.round(x.amt / mx * 100)) + '%"></i></span>' + (x.od ? '<span class="odbd">เลยกำหนด ' + x.od + ' ใบ</span>' : x.lv ? '<span class="odbd lv">มีบิลยกมา ' + x.lv + ' ใบ</span>' : '') + '</button>').join('') +
+      '<button class="odpc all' + (!O.per ? ' on' : '') + '" data-a="odper" data-n=""><span class="t"><b>ทั้งหมด</b><small>' + d.unpaid.length + ' บิล</small></span><span class="amt mono">' + fm(d.owe) + '</span></button></div>';
+    h += '<div class="cvl">' + (d.unpaid.length ? '<div class="odmh"><b>' + esc(cur ? cur.lab : 'บิลค้างทั้งหมด') + '</b><span class="mute">' + show.length + ' บิล · ' + fm(r2(show.reduce((a, b) => a + b.left, 0))) + '</span><span style="flex:1"></span><label class="odall"><input type="checkbox" data-c="odall"' + (allOn ? ' checked' : '') + '> ' + (cur ? 'ติ๊กทั้งงวด' : 'ติ๊กทั้งหมด') + '</label><button class="linkbtn" data-a="odinv">📄 พิมพ์ใบวางบิล' + (cur ? 'งวดนี้' : '') + '</button></div>' : '') +
+      '<div class="olist">' + (d.unpaid.length ? show.map((b) => ordCard(b, true)).join('') : '<div class="empty">ไม่มียอดค้างชำระ</div>') + '</div></div>' +
       (d.unpaid.length ? '<div class="cvr">' + (vb ? cvDetail(vb, true) : '<h3 style="margin:0 0 4px">รับชำระ</h3><div class="mute" style="font-size:12.5px">ติ๊กบิลทางซ้าย · แก้ยอดในบิลได้ถ้าจ่ายบางส่วน</div>' + ordPayBar()) + '</div>' : '');
   } else if (tab === 'ประวัติซื้อ') {
     const all = cvAll(), mons = all.map((b) => String(b.date).slice(3, 10)).filter((k, i, a) => /^\d\d\/\d{4}$/.test(k) && a.indexOf(k) === i);
@@ -3805,6 +3834,43 @@ function drawOrders() {
   O._lastTab = tab;
   updOrdPay();
 }
+/* ----- บิลค้าง: แบ่งงวด ครึ่งเดือน / 15 วัน / 7 วัน (นับย้อนจากวันนี้) ----- */
+const OD_PER = ['ครึ่งเดือน', '15 วัน', '7 วัน'];
+function odRange(a, z) {
+  const m = (x) => CV_MON[x.getMonth()], y = (x) => x.getFullYear() + 543;
+  if (a.getMonth() === z.getMonth() && a.getFullYear() === z.getFullYear()) return a.getDate() + '–' + z.getDate() + ' ' + m(z) + ' ' + y(z);
+  return a.getDate() + ' ' + m(a) + (a.getFullYear() !== z.getFullYear() ? ' ' + y(a) : '') + ' – ' + z.getDate() + ' ' + m(z) + ' ' + y(z);
+}
+function odPeriods() {
+  const O = S.ord; if (!OD_PER.includes(O.pm)) O.pm = LS.get('odPer', 'ครึ่งเดือน'); if (!OD_PER.includes(O.pm)) O.pm = 'ครึ่งเดือน';
+  const mode = O.pm, N = mode === '7 วัน' ? 7 : 15, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const M = {};
+  O.d.unpaid.forEach((b) => {
+    const dt = new Date(b.ts || 0); dt.setHours(0, 0, 0, 0);
+    let k, a, z, sub;
+    if (mode === 'ครึ่งเดือน') {
+      const h1 = dt.getDate() <= 15; a = new Date(dt.getFullYear(), dt.getMonth(), h1 ? 1 : 16); z = h1 ? new Date(dt.getFullYear(), dt.getMonth(), 15) : new Date(dt.getFullYear(), dt.getMonth() + 1, 0);
+      k = 'h' + a.getFullYear() + '-' + a.getMonth() + '-' + (h1 ? 1 : 2); sub = h1 ? 'ครึ่งเดือนแรก' : 'ครึ่งเดือนหลัง';
+    } else {
+      const i = Math.max(0, Math.floor(Math.round((t0 - dt) / 864e5) / N));
+      z = new Date(t0); z.setDate(z.getDate() - i * N); a = new Date(z); a.setDate(a.getDate() - (N - 1));
+      k = 'r' + N + '-' + i; sub = i === 0 ? N + ' วันล่าสุด' : '';
+    }
+    const x = M[k] || (M[k] = { k: k, a: a, lab: odRange(a, z), sub: sub, bills: [], amt: 0, od: 0, lv: 0 });
+    x.bills.push(b); x.amt = r2(x.amt + nm(b.left)); if (b.overdue) x.od++; if (b.method === 'ยอดยกมา' && /^LV/.test(b.no)) x.lv++;
+  });
+  return Object.keys(M).map((k) => M[k]).sort((p, q) => q.a - p.a);
+}
+function odShown() { const O = S.ord, P = O.per ? odPeriods().find((x) => x.k === O.per) : null; return P ? P.bills : O.d.unpaid; }
+/* ใบวางบิล: เปิดจากหลังบ้าน หรือจากป๊อปอัปลูกค้าหน้าขาย (back = กลับไปป๊อปอัปลูกค้า) */
+function invShow(r, back) {
+  S.bo.inv = r; S.invBack = !!back;
+  openModal('<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">' + (back ? '<button class="btn2 sm" data-a="invback">← กลับ</button>' : '') + '<h2 style="flex:1;margin:0">ใบวางบิล · ' + esc(r.cust.name) + ' <span class="mute" style="font-size:15px;font-weight:400">' + r.bills.length + ' บิล</span></h2><button class="qbtn" data-a="' + (back ? 'invback' : 'close') + '" aria-label="ปิด">✕</button></div>' +
+    '<label class="lab">หมายเหตุ (ไม่บังคับ)<input class="inp" data-i="invnote" placeholder="เช่น กรุณาชำระภายในวันที่ 30" value="' + esc(r.note || '') + '"></label>' +
+    '<div class="invwrap" id="invdoc">' + invHtml(r) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn2" style="flex:1" data-a="invprint">พิมพ์</button><button class="btn2" style="flex:1" data-a="invdl">ดาวน์โหลด PDF</button><button class="btn" style="flex:1" data-a="invopen">เปิดเป็น PDF</button></div>');
+  const box = $('#modal .box'); if (box) box.classList.add('ordbox', 'wide');
+}
 /* ข้อมูลลูกค้าหน้าขาย: โหลดล่วงหน้าตอนเลือกลูกค้า + จำไว้ · เปิดแล้วแสดงทันที แล้วค่อยอัปเดตตามหลัง */
 const ORD_C = {};
 function ordFetch(cid) {
@@ -3825,7 +3891,7 @@ function openOrders() {
     const prev = S.ord && S.ord.cid === c.id ? S.ord : null;
     let tab = prev ? prev.tab : d.unpaid.length ? 'ค้างชำระ' : 'ประวัติซื้อ';
     if (tab === 'แต้ม' && !ptOn()) tab = 'ค้างชำระ';
-    S.ord = { cid: c.id, d: d, tab: tab, sel: {}, method: prev ? prev.method : 'เงินสด', view: '', bills: {}, q: prev ? prev.q : '', mon: prev ? prev.mon : '', st: prev ? prev.st : '' };
+    S.ord = { cid: c.id, d: d, tab: tab, sel: {}, method: prev ? prev.method : 'เงินสด', view: '', bills: {}, q: prev ? prev.q : '', mon: prev ? prev.mon : '', st: prev ? prev.st : '', per: prev ? prev.per || '' : '' };
     S.ordDraw = (t) => { S.ordTab = t; S.ord.tab = t; S.ord.view = ''; drawOrders(); };
     drawOrders(); drawCart();
   };
@@ -7007,7 +7073,10 @@ function ordPullDraw() {
   const box = $('#modal .box'); if (box) box.classList.add('wide');
 }
 /* ป๊อปอัพเพิ่มสินค้าตามหมวด: หมวดเรียงเหมือนหน้าขาย · หมวดย่อยเป็นโฟลเดอร์ · แยกส่วน/แบ่งหน่วยเลือกได้ · ฝั่งขวาเป็นใบสั่ง */
-function ordPickOpen() { const O = ordS(); if (!O.pick) O.pick = { cat: '', sub: '', q: '', sel: {} }; ordPickDraw(); }
+function ordPickOpen() {
+  const O = ordS(); if (!O.pick) O.pick = { cat: '', sub: '', q: '', sel: {} }; ordPickDraw();
+  if (O.sug == null && !O.sugBusy) { O.sugBusy = true; call('boOrderSug', S.pin).then((r) => { O.sug = r || []; }).catch(() => { O.sug = []; }).then(() => { O.sugBusy = false; if (O.pick && $('#opres')) ordPickUpd(); }); }
+}
 /** ตัวเลือกสั่งของสินค้าแยกส่วน / แบ่งหน่วย: [{pt, ui, lab, u, x}] · pt/ui = null คือทั้งชุด / หน่วยหลัก */
 function ordVars(p) {
   if (!p || !p.sub) return [];
@@ -7025,38 +7094,53 @@ function ordPkCats(P) {
   if (cnt['ไม่มีหมวด']) out.push({ name: 'ไม่มีหมวด', group: 'อุปกรณ์', subs: [], img: {}, n: cnt['ไม่มีหมวด'] });
   return out;
 }
+const ORD_SUG = '__sug';
+/** ของแนะนำที่ยังมีในร้าน (ตัดของที่ปิดขาย/อยู่ในใบแล้ว) */
+function ordSugList() {
+  const O = ordS(), have = {};
+  O.items.forEach((it) => { if (it.key) have[it.key] = 1; });
+  return (O.sug || []).map((s) => ({ s: s, p: ordProd(s.key) })).filter((x) => x.p && x.p.active !== false && !have[x.p.key]);
+}
 function ordPickParts() {
   const O = ordS(), K = O.pick, P = (S.bo.prods || []).filter((p) => p.active !== false);
   if (K.sub == null) K.sub = '';
-  const cats = ordPkCats(P);
-  if (!K.q && (!K.cat || !cats.some((c) => c.name === K.cat))) K.cat = (cats[0] || {}).name || '';
-  const q = K.q.trim().toLowerCase(), selKeys = Object.keys(K.sel), cur = cats.find((c) => c.name === K.cat) || { subs: [], img: {} };
-  const subs = q ? [] : (cur.subs || []).filter((g) => P.some((p) => (p.cat || 'ไม่มีหมวด') === K.cat && p.group === g));
+  const cats = ordPkCats(P), sugs = ordSugList(), isSug = K.cat === ORD_SUG && !K.q.trim();
+  if (!K.q && K.cat !== ORD_SUG && (!K.cat || !cats.some((c) => c.name === K.cat))) K.cat = (cats[0] || {}).name || '';
+  const q = K.q.trim().toLowerCase(), selKeys = Object.keys(K.sel).filter((k) => nm(K.sel[k].qty) > 0), cur = cats.find((c) => c.name === K.cat) || { subs: [], img: {} };
+  const inCat = P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat);
+  const subs = q || isSug ? [] : (cur.subs || []).filter((g) => inCat.some((p) => p.group === g));
   if (K.sub && !subs.includes(K.sub)) K.sub = '';
-  let list = q ? P.filter((p) => (p.name + ' ' + (p.code || '')).toLowerCase().includes(q)) : P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat);
-  if (subs.length) list = K.sub ? list.filter((p) => p.group === K.sub) : list.filter((p) => !p.group || !subs.includes(p.group));
-  list = list.sort((a, b) => a.name.localeCompare(b.name, 'th')).slice(0, 150);
+  let list = q ? P.filter((p) => (p.name + ' ' + (p.code || '')).toLowerCase().includes(q)) : isSug ? sugs.map((x) => x.p) : inCat;
+  if (K.sub) list = list.filter((p) => p.group === K.sub);
+  if (!isSug) list = list.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+  list = list.slice(0, 150);
+  const why = {}; sugs.forEach((x) => { why[x.p.key] = x.s.why; });
   const inC = (c) => selKeys.filter((k) => { const p = ordProd(k); return p && (p.cat || 'ไม่มีหมวด') === c; }).length;
   const have = {}; O.items.forEach((it) => { if (it.key) have[it.key] = 1; });
   const tile = (p) => {
-    const x = K.sel[p.key], vs = ordVars(p), v = x ? ordVarOf(p, x) : null;
-    return '<div class="optile' + (x ? ' on' : '') + (have[p.key] ? ' have' : '') + '"><div class="optop"><button class="optap" data-a="ordpk" data-n="' + esc(p.key) + '"' + (have[p.key] ? ' disabled' : '') + '><span class="ocb">' + (x ? '✓' : '') + '</span><b>' + esc(p.name) + '</b></button>' +
-      (vs.length ? '<span class="optag ' + (isParts(p) ? 'pt' : 'un') + '">' + (isParts(p) ? 'แยกส่วน' : 'แบ่งหน่วย') + '</span>' : '') + '</div>' +
-      '<div class="mute" style="font-size:12px;padding-left:26px">' + (have[p.key] ? 'อยู่ในใบแล้ว' : esc(ordUnit(p)) + ' · ' + (p.stock === '' ? 'ไม่ได้นับ' : 'เหลือ ' + fq(p.stock))) + '</div>' +
-      (vs.length && !have[p.key] ? '<div class="opvars">' + vs.map((o, j) => '<button class="' + (x && v && v.pt === o.pt && v.ui === o.ui ? 'on' : '') + '" title="' + esc(o.lab) + '" data-a="ordpkv" data-n="' + esc(p.key) + '" data-k="' + j + '">' + esc(o.short || o.lab) + '</button>').join('') + '</div>' : '') +
-      (x ? '<div class="oqrow"><div class="ostep"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="-1" aria-label="ลด">−</button><input class="mono" data-i="ordpkq" data-n="' + esc(p.key) + '" inputmode="decimal" value="' + esc(x.qty) + '" aria-label="จำนวน ' + esc(p.name) + '"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="1" aria-label="เพิ่ม">+</button></div><span class="oqu">' + esc(v ? v.u : ordUnit(p)) + '</span></div>' : '') + '</div>';
+    const x = K.sel[p.key], on = !!(x && nm(x.qty) > 0), vs = ordVars(p), v = ordVarOf(p, x || {}), dis = have[p.key] ? ' disabled' : '', k = esc(p.key);
+    const seg = vs.length ? '<span class="opseg">' + vs.map((o, j) => '<button class="' + (v && v.pt === o.pt && v.ui === o.ui ? 'on' : '') + '" title="' + esc(o.lab) + '" data-a="ordpkv" data-n="' + k + '" data-k="' + j + '"' + dis + '>' + esc(o.short || o.lab) + '</button>').join('') + '</span>'
+      : '<span class="opinfo">' + esc(ordUnit(p)) + ' · ' + (p.stock === '' ? 'ไม่ได้นับ' : 'เหลือ ' + fq(p.stock)) + '</span>';
+    return '<div class="opcd' + (on ? ' on' : '') + (have[p.key] ? ' have' : '') + '"><div class="opct"><b>' + esc(p.name) + '</b>' + (vs.length ? '<span class="optag ' + (isParts(p) ? 'pt' : 'un') + '">' + (isParts(p) ? 'แยกส่วน' : 'แบ่งหน่วย') + '</span>' : '') + '</div>' +
+      (why[p.key] && (isSug || !q) && isSug ? '<div class="opwhy">' + esc(why[p.key]) + '</div>' : '') +
+      (have[p.key] ? '<div class="opwhy">อยู่ในใบสั่งแล้ว</div>' : '') +
+      '<div class="opcb">' + seg + '<span class="opstp' + (on ? '' : ' off') + '"><button data-a="ordpkq" data-n="' + k + '" data-k="-1" aria-label="ลด"' + dis + '>−</button><input class="mono" data-i="ordpkq" data-n="' + k + '" inputmode="decimal" value="' + esc(on ? x.qty : '0') + '" aria-label="จำนวน ' + esc(p.name) + '"' + dis + '><button data-a="ordpkq" data-n="' + k + '" data-k="1" aria-label="เพิ่ม"' + dis + '>+</button></span></div></div>';
   };
   const newRow = q && !P.some((p) => p.name.trim().toLowerCase() === q) ? '<button class="opnew" data-a="ordpknew">🆕 สั่ง "' + esc(K.q.trim()) + '" เป็นสินค้าใหม่ <span class="mute" style="font-weight:400">(ยังไม่มีในร้าน · สร้างตอนรับของ)</span></button>' : '';
-  const folders = subs.length ? '<div class="opfolds">' + subs.map((g) => { const n = P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat && p.group === g).length, im = (cur.img || {})[g]; return '<button class="opfold' + (K.sub === g ? ' on' : '') + '" data-a="ordpksub" data-n="' + esc(g) + '"><span class="ofi">' + (im ? '<img src="' + esc(im) + '" alt="">' : '📁') + '</span><span><b>' + esc(g) + '</b><small class="mute">' + n + ' รายการ</small></span></button>'; }).join('') + '</div>' : '';
+  const strip = q || isSug ? '' : O.sug == null ? '<div class="opsug"><b class="opsh">⭐ ควรสั่ง</b><div class="mute" style="font-size:13px">กำลังหาของที่ควรสั่ง…</div></div>'
+    : sugs.length ? '<div class="opsug"><b class="opsh">⭐ ควรสั่ง · ขายดีช่วงนี้ / เคยสั่งบ่อย</b><div class="opsgrow">' + sugs.slice(0, 10).map((x) => { const s = K.sel[x.p.key], got = s && nm(s.qty) > 0; return '<div class="opsg"><b>' + esc(x.p.name) + '</b><small>' + esc(x.s.why) + '</small><button class="' + (got ? 'on' : '') + '" data-a="ordpksug" data-n="' + esc(x.p.key) + '">' + (got ? '✓ ' + fq(nm(s.qty)) + ' ' + esc((ordVarOf(x.p, s) || {}).u || ordUnit(x.p)) : '+ เพิ่ม') + '</button></div>'; }).join('') + '</div></div>' : '';
+  const tabs = subs.length ? '<div class="optabs"><button class="' + (!K.sub ? 'on' : '') + '" data-a="ordpksub" data-n="">ทั้งหมด <span class="opn">' + inCat.length + '</span></button>' + subs.map((g) => { const im = (cur.img || {})[g]; return '<button class="' + (K.sub === g ? 'on' : '') + '" data-a="ordpksub" data-n="' + esc(g) + '"><span class="opti">' + (im ? '<img src="' + esc(im) + '" alt="">' : '📁') + '</span>' + esc(g) + ' <span class="opn">' + inCat.filter((p) => p.group === g).length + '</span></button>'; }).join('') + '</div>' : '';
+  const head = q ? 'ค้นหา "' + esc(K.q.trim()) + '"' : isSug ? '⭐ แนะนำให้สั่ง' : esc(K.cat);
   return {
-    cats: '<b class="ophd">หมวดสินค้า <span class="mute">เรียงเหมือนหน้าขาย</span></b>' + cats.map((c) => '<button class="' + (!q && c.name === K.cat ? 'on' : '') + '" data-a="ordpkcat" data-n="' + esc(c.name) + '"><span class="dot" style="background:' + (GC[c.group] || GC['อุปกรณ์']) + '"></span><span class="opcn">' + esc(c.name) + '</span>' + (inC(c.name) ? '<span class="tbadge">' + inC(c.name) + '</span>' : '<span class="opcc">' + c.n + '</span>') + '</button>').join(''),
-    res: '<b style="font-size:18px">' + (q ? 'ค้นหา "' + esc(K.q.trim()) + '"' : esc(K.cat) + (K.sub ? ' › ' + esc(K.sub) : '')) + ' <span class="mute" style="font-size:13px;font-weight:400">' + list.length + ' รายการ</span></b>' + newRow + folders +
-      '<div class="opgrid">' + (list.length ? list.map(tile).join('') : '<div class="mute" style="padding:10px">' + (subs.length && !K.sub ? 'สินค้าอยู่ในหมวดย่อย · กดโฟลเดอร์ด้านบน' : 'ไม่พบสินค้า') + '</div>') + '</div>',
+    cats: '<button class="opsugbtn' + (isSug ? ' on' : '') + '" data-a="ordpkcat" data-n="' + ORD_SUG + '"><span class="opcn">⭐ แนะนำให้สั่ง</span>' + (sugs.length ? '<span class="opcc">' + sugs.length + '</span>' : '') + '</button>' +
+      cats.map((c) => '<button class="' + (!q && c.name === K.cat ? 'on' : '') + '" data-a="ordpkcat" data-n="' + esc(c.name) + '"><span class="dot" style="background:' + (GC[c.group] || GC['อุปกรณ์']) + '"></span><span class="opcn">' + esc(c.name) + '</span>' + (inC(c.name) ? '<span class="tbadge">' + inC(c.name) + '</span>' : '<span class="opcc">' + c.n + '</span>') + '</button>').join(''),
+    res: strip + '<div class="ophd2"><b>' + head + '</b> <span class="mute">' + list.length + ' รายการ · กด + ได้เลย ไม่ต้องติ๊ก</span></div>' + newRow + tabs +
+      '<div class="opgrid2">' + (list.length ? list.map(tile).join('') : '<div class="mute" style="padding:10px">' + (isSug ? (O.sug == null ? 'กำลังหา…' : 'ยังไม่มีของแนะนำ · ต้องมีประวัติขายหรือประวัติสั่งก่อน') : 'ไม่พบสินค้า') + '</div>') + '</div>',
     side: ordPickSideHtml()
   };
 }
 function ordPickSideHtml() {
-  const K = ordS().pick, keys = Object.keys(K.sel);
+  const K = ordS().pick, keys = Object.keys(K.sel).filter((k) => nm(K.sel[k].qty) > 0);
   let tot = 0;
   const rows = keys.map((k, i) => {
     const x = K.sel[k], p = ordProd(k), v = p ? ordVarOf(p, x) : null;
@@ -7077,7 +7161,7 @@ function ordPickDraw() {
 }
 function ordPickUpd() {
   if (!$('#opres')) { ordPickDraw(); return; }
-  const x = ordPickParts(); $('#opres').innerHTML = x.res; $('.opcats').innerHTML = x.cats; $('.opside').innerHTML = x.side;
+  const x = ordPickParts(), m = $('.opmain'), st = m ? m.scrollTop : 0; $('#opres').innerHTML = x.res; $('.opcats').innerHTML = x.cats; $('.opside').innerHTML = x.side; if (m) m.scrollTop = st;
 }
 function ordPickSide() { const e = $('.opside'); if (e) e.innerHTML = ordPickSideHtml(); }
 function ordPullCount() {
@@ -8061,7 +8145,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-29b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-29d'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -9918,6 +10002,14 @@ const ACT = {
   cvre: (d) => { const O = S.ord; if (!O) return; const b = cvAll().find((x) => x.no === d.n); if (b) cvAdd(b.items || []); },
   cvadd1: (d) => { const O = S.ord; if (!O || !O.freq) return; const x = O.freq[+d.n]; if (x) cvAdd([{ code: x.code, name: x.name, detail: x.detail, qty: 1 }]); },
   ofull: (d) => { const O = S.ord, b = O.d.unpaid.find((x) => x.no === d.n); O.sel[d.n] = String(b.left); drawOrders(); },
+  odpm: (d) => { const O = S.ord; if (!O) return; O.pm = d.n; LS.set('odPer', d.n); const P = odPeriods(); O.per = P.length ? P[0].k : ''; O.view = ''; drawOrders(); },
+  odper: (d) => { const O = S.ord; if (!O) return; O.per = d.n || ''; O.view = ''; drawOrders(); },
+  odinv: (d, el) => {
+    const O = S.ord; if (!O) return; const L = odShown().slice().sort((a, b) => (a.ts || 0) - (b.ts || 0)); if (!L.length) return;
+    if (el) el.disabled = true;
+    call('custInvoice', O.cid, L.map((b) => b.no)).then((r) => invShow(r, true)).catch((e) => { if (el) el.disabled = false; fail(e); });
+  },
+  invback: () => { S.invBack = false; closeModal(); openOrders(); },
   opickall: () => { const O = S.ord, all = O.d.unpaid.every((b) => O.sel[b.no] != null); O.sel = {}; if (!all) O.d.unpaid.forEach((b) => { O.sel[b.no] = String(b.left); }); drawOrders(); },
   ometh: (d) => { const O = S.ord; O.method = d.n; if (d.n === OSPLIT) { O.sc = ''; O.st = ''; } drawOrders(); if (d.n === OSPLIT) { const f = $('#osc'); if (f) f.focus(); } },
   oquick: (d) => { S.ord.cash = d.n; const c = $('#ocash'); if (c) c.value = d.n; updOrdPay(); },
@@ -10452,10 +10544,11 @@ const ACT = {
   ordsoon: (d) => { const O = ordS(); O.soon = Number(d.n); call('boOrderSrc', S.pin, { days: O.days, soon: O.soon }).then((r) => { O.src = r; if (onStockPage()) drawBoStock(); ordPullOpen('exp'); }).catch(boFail); },
   ordadd: () => ordPickOpen(),
   ordpkcat: (d) => { const K = ordS().pick; K.cat = d.n; K.sub = ''; K.q = ''; ordPickDraw(); },
-  ordpksub: (d) => { const K = ordS().pick; K.sub = K.sub === d.n ? '' : d.n; ordPickUpd(); },
-  ordpkv: (d) => { const K = ordS().pick, p = ordProd(d.n), v = ordVars(p)[Number(d.k)]; if (!v) return; const x = K.sel[d.n] || (K.sel[d.n] = { qty: '1' }); x.pt = v.pt; x.ui = v.ui; ordPickUpd(); },
+  ordpksub: (d) => { const K = ordS().pick; K.sub = d.n || ''; ordPickUpd(); },
+  ordpkv: (d) => { const K = ordS().pick, p = ordProd(d.n), v = ordVars(p)[Number(d.k)]; if (!v) return; const x = K.sel[d.n] || (K.sel[d.n] = { qty: '1' }); if (!(nm(x.qty) > 0)) x.qty = '1'; x.pt = v.pt; x.ui = v.ui; ordPickUpd(); },
   ordpk: (d) => { const K = ordS().pick; if (K.sel[d.n]) delete K.sel[d.n]; else K.sel[d.n] = { qty: '1' }; ordPickUpd(); },
-  ordpkq: (d) => { const K = ordS().pick, x = K.sel[d.n]; if (!x) return; x.qty = String(Math.max(0, r2(nm(x.qty) + Number(d.k)))); if (!nm(x.qty)) delete K.sel[d.n]; ordPickUpd(); },
+  ordpkq: (d) => { const K = ordS().pick, x = K.sel[d.n]; if (!x || !(nm(x.qty) > 0)) { if (Number(d.k) > 0) K.sel[d.n] = Object.assign(x || {}, { qty: '1' }); ordPickUpd(); return; } x.qty = String(Math.max(0, r2(nm(x.qty) + Number(d.k)))); if (!nm(x.qty)) delete K.sel[d.n]; ordPickUpd(); },
+  ordpksug: (d) => { const O = ordS(), K = O.pick, x = K.sel[d.n]; if (x && nm(x.qty) > 0) delete K.sel[d.n]; else { const s = (O.sug || []).find((y) => y.key === d.n); K.sel[d.n] = { qty: String((s && s.q) || 1) }; } ordPickUpd(); },
   ordpkdel: (d) => { delete ordS().pick.sel[d.n]; ordPickUpd(); },
   ordpknew: () => { const K = ordS().pick, name = K.q.trim(); if (!name) return; K.sel['new:' + name] = { qty: '1', name: name, nw: true }; K.q = ''; ordPickDraw(); },
   ordpksave: () => {
@@ -10878,7 +10971,7 @@ const INP = {
   ordaq: (v, el) => { const it = ordS().items.find((x) => x.id === el.dataset.n); if (!it) return; const a = (it.alloc || []).find((x) => x.s === el.dataset.k); if (a) { a.q = nm(v); it.qty = String(it.alloc.reduce((s, x) => s + nm(x.q), 0)); ordSave(); } },
   orddays: (v) => { const O = ordS(), n = Math.min(180, Math.max(1, Math.round(nm(v)) || 0)); if (n) { O.days = n; ordSave(); } },
   ordpksearch: (v) => { const K = ordS().pick; if (!K) return; K.q = v; ordPickUpd(); },
-  ordpkq: (v, el) => { const K = ordS().pick, x = K && K.sel[el.dataset.n]; if (x) { x.qty = v; ordPickSide(); } },
+  ordpkq: (v, el) => { const K = ordS().pick; if (!K) return; const k = el.dataset.n, x = K.sel[k] || (K.sel[k] = {}); x.qty = v; if (!(nm(v) > 0) && x.pt == null && x.ui == null) delete K.sel[k]; const c = el.closest('.opcd'); if (c) { c.classList.toggle('on', nm(v) > 0); const st = c.querySelector('.opstp'); if (st) st.classList.toggle('off', !(nm(v) > 0)); } ordPickSide(); const cb = $('.opcats'); if (cb) cb.innerHTML = ordPickParts().cats; },
   ordsp: (v, el) => {
     const O = ordS(); if (!O.split || !O.split[el.dataset.n]) return; O.split[el.dataset.n][el.dataset.k] = v;
     const shops = Object.keys(O.pop.on).filter((s) => O.pop.on[s]), ok = ordFree().filter((it) => it.sel).every((it) => Math.abs(shops.reduce((a, s) => a + nm(O.split[it.id][s]), 0) - nm(it.qty)) < 1e-9);
@@ -10990,6 +11083,7 @@ const CHG = {
   ortck: (el) => { const R = S.ord.rt, b = ordBill(R.no), i = b.items.find((x) => x.row === Number(el.dataset.n)); if (el.checked) R.pick[i.row] = r2(nm(i.qty) - nm(i.ret)); else delete R.pick[i.row]; const pin = ($('#ortpin') || {}).value || ''; $('#modal .box').innerHTML = ordRtHtml(); $('#ortpin').value = pin; },
   cvmon: (el) => { if (S.ord) { S.ord.mon = el.value; drawOrders(); } },
   cvst: (el) => { if (S.ord) { S.ord.st = el.value; drawOrders(); } },
+  odall: (el) => { const O = S.ord; if (!O) return; odShown().forEach((b) => { if (el.checked) { if (O.sel[b.no] == null) O.sel[b.no] = String(b.left); } else delete O.sel[b.no]; }); drawOrders(); },
   opick: (el) => { const O = S.ord, b = O.d.unpaid.find((x) => x.no === el.dataset.n); if (el.checked) O.sel[b.no] = String(b.left); else delete O.sel[b.no]; drawOrders(); },
   cyear: (el) => { S.bo.cy = el.value; if (el.value === 'all') S.bo.cm = ''; drawBoCusts(); },
   cmon: (el) => { S.bo.cm = el.value; drawBoCusts(); },
