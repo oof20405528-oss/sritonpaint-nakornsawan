@@ -339,7 +339,22 @@ td.why{font-size:12.5px;color:#7c3aed;max-width:300px}
 .shoplist{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:260px;overflow:auto}
 .shoprow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}.shoprow.on{background:#fff5f2}
 .linebg{background:#8cabd9;border-radius:16px;padding:12px}
-.opick{display:grid;grid-template-columns:210px 1fr 270px;height:min(78vh,740px);margin:-4px}
+.opick{display:grid;grid-template-columns:230px 1fr 330px;height:min(84vh,780px);margin:-4px}
+#modal .box.wide.xwide.opbox{max-width:min(1340px,95vw)}
+.opcats .dot{width:9px;height:9px;border-radius:2px;flex:none}.opcats button{justify-content:flex-start}.opcn{flex:1;min-width:0}.opcc{font-size:12px;color:#9aa0a8}.opcats button.on .opcc{color:#cbd5e1}.ophd .mute{font-weight:400;font-size:12px}
+.opfolds{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.opfold{display:flex;align-items:center;gap:10px;border:1.5px dashed #c9ccd2;border-radius:12px;padding:9px 11px;background:#fafbfc;text-align:left;font:inherit;color:inherit;cursor:pointer}.opfold.on{border-style:solid;border-color:var(--ink);background:#fff}.opfold b{display:block;font-size:13.5px}.opfold small{display:block;font-size:12px}.ofi{width:34px;height:34px;border-radius:8px;background:#eef0f3;display:grid;place-items:center;font-size:17px;overflow:hidden;flex:none}.ofi img{width:100%;height:100%;object-fit:cover}
+.optop{display:flex;align-items:flex-start;gap:6px}.optop .optap{flex:1;min-width:0}.optag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}.optag.pt{background:#eef2ff;color:#3730a3}.optag.un{background:#ecfdf3;color:#05603a}
+.opick .opgrid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.oqrow{display:flex;align-items:center;gap:8px}.oqrow .ostep{flex:1}.oqu{font-size:13px;font-weight:600;color:#475467;min-width:30px}
+@media (max-width:900px){.opcn{flex:none}.opcc{display:none}.opfolds{grid-template-columns:1fr 1fr}}
+.opvars{display:flex;gap:4px;flex-wrap:wrap}.opvars button{border:1.5px solid #d4d7dc;border-radius:8px;padding:3px 9px;font-size:12.5px;background:#fff;font:inherit;font-size:12.5px;cursor:pointer}.opvars button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.popaper{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#fffdf7;border:1px solid #e8e2cf;border-radius:4px;box-shadow:0 6px 18px rgba(80,60,20,.12);padding:0 14px 12px}
+.poperf{height:10px;margin:0 -14px;background:radial-gradient(circle at 6px -1px,#fff 6px,transparent 6.5px) 0 0/14px 10px repeat-x}
+.pohd{display:flex;align-items:flex-end;gap:8px;margin-top:6px}.pohd small{display:block;font-size:11px;color:#9a8f6f;letter-spacing:1px}.pohd b{font-size:19px}.pohd>div:last-child{margin-left:auto}
+.posup{font-size:12px;color:#6b6250;margin:4px 0 2px}.polist{flex:1;overflow:auto;min-height:0}
+.poln{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #d9d2bc;font-size:13px}.pon{width:20px;color:#9a8f6f;font-family:'IBM Plex Mono',monospace}.ponm{flex:1;min-width:0}.ponm b{display:block;font-size:13px}.ponm small{display:block;color:#6b6250;font-size:11.5px}.poq{white-space:nowrap}
+.podel{border:0;background:transparent;color:#bdb39a;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}.podel:hover{color:var(--bad)}
+.potot{display:flex;justify-content:space-between;margin-top:8px;font-size:13.5px}
+.pofoot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px;font-size:12px;color:#6b6250}.postamp{border:2.5px solid #c2361a;color:#c2361a;font-weight:800;border-radius:8px;padding:2px 10px;transform:rotate(-12deg);opacity:.75;font-size:15px;letter-spacing:2px}
 .opcats{background:#f6f7f9;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
 .opcats button{display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;font-size:14px}.opcats button.on{background:var(--ink);color:#fff}
 .ophd{padding:4px 6px 8px}
@@ -6786,7 +6801,7 @@ function poToRc(no) {
   p.items.forEach((l, idx) => {
     const rem = r2(nm(l.qty) - nm(l.got)); if (!(rem > 0)) return;
     const pr = l.key && S.bo.prods.find((x) => x.key === l.key);
-    if (pr) items.push({ key: pr.key, qty: String(rem), cost: String(l.cost || pr.cost || ''), ord: rem, pl: idx });
+    if (pr) items.push({ key: pr.key, qty: String(rem), cost: String(l.cost || pr.cost || ''), ord: rem, pl: idx, part: isParts(pr) && l.pt != null ? l.pt : null, unit: isUnits(pr) && l.ui != null ? l.ui : null });
     else items.push({ key: '', qty: String(rem), cost: String(l.cost || ''), ord: rem, pl: idx, nw: { name: l.name, unit: l.unit || '', cat: '', price: '', code: '' } });
   });
   S.bo.rc = { supplier: p.sup || '', doc: '', items: items, q: '', po: no, keep: true };
@@ -6900,13 +6915,18 @@ function ordShops() {
   return order.map((s) => ({ s: s, rows: m[s] }));
 }
 function ordCost(it, s) {
+  if (ordN(it.pt) != null || ordN(it.ui) != null) { // สั่งบางส่วน / หน่วยอื่น: ประมาณจากทุนของสินค้า
+    const p = ordProd(it.key); if (!p || !p.sub) return nm(it.cost);
+    if (ordN(it.pt) != null && isParts(p)) return nm(stdPartC(p, ordN(it.pt))) || 0;
+    if (ordN(it.ui) != null && isUnits(p)) { const u = (p.sub.units || [])[ordN(it.ui)]; return u ? nm(p.cost) * nm(u.x) : nm(p.cost); }
+  }
   const L = ((ordS().init || {}).links || {})[it.key] || [], o = L.find((x) => x.s === s);
   if (o && o.cost) return o.cost;
   const p = ordProd(it.key); return p ? nm(p.cost) : nm(it.cost);
 }
 function ordAdd(o) {
   const O = ordS();
-  const ex = o.key ? O.items.find((x) => x.key === o.key) : O.items.find((x) => !x.key && x.name === o.name);
+  const ex = o.key ? O.items.find((x) => x.key === o.key && ordN(x.pt) === ordN(o.pt) && ordN(x.ui) === ordN(o.ui)) : O.items.find((x) => !x.key && x.name === o.name);
   if (ex) { ex.src = Object.assign({}, ex.src, o.src); if (o.dl != null) ex.dl = o.dl; if (o.en != null) ex.en = o.en; if (o.qty && !nm(ex.qty)) ex.qty = o.qty; return false; }
   O.items.push(Object.assign({ id: 'i' + (O.seq++), key: '', name: '', unit: '', qty: '', why: '', sel: false, alloc: null, src: {} }, o));
   return true;
@@ -6986,29 +7006,69 @@ function ordPullDraw() {
     '</tbody></table></div><div style="display:flex;gap:8px"><button class="btn2" data-a="close" style="flex:1">ยกเลิก</button><button class="btn" data-a="ordpullgo" style="flex:2"' + (n ? '' : ' disabled') + '>↓ ดึงลงใบสั่ง ' + n + ' รายการ</button></div>');
   const box = $('#modal .box'); if (box) box.classList.add('wide');
 }
-/* ป๊อปอัพเพิ่มสินค้าตามหมวด: เลือกข้ามหมวดได้ ของที่เลือกไม่หายจนกดบันทึก */
-function ordPickOpen() { const O = ordS(); if (!O.pick) O.pick = { cat: '', q: '', sel: {} }; ordPickDraw(); }
+/* ป๊อปอัพเพิ่มสินค้าตามหมวด: หมวดเรียงเหมือนหน้าขาย · หมวดย่อยเป็นโฟลเดอร์ · แยกส่วน/แบ่งหน่วยเลือกได้ · ฝั่งขวาเป็นใบสั่ง */
+function ordPickOpen() { const O = ordS(); if (!O.pick) O.pick = { cat: '', sub: '', q: '', sel: {} }; ordPickDraw(); }
+/** ตัวเลือกสั่งของสินค้าแยกส่วน / แบ่งหน่วย: [{pt, ui, lab, u, x}] · pt/ui = null คือทั้งชุด / หน่วยหลัก */
+function ordVars(p) {
+  if (!p || !p.sub) return [];
+  if (isParts(p)) return [{ pt: null, ui: null, lab: 'ทั้งชุด', u: 'ชุด' }].concat((p.sub.parts || []).map((x, j) => ({ pt: j, ui: null, lab: (x.n || 'ส่วนที่ ' + (j + 1)) + 'อย่างเดียว', short: x.n || 'ส่วนที่ ' + (j + 1), u: x.u || 'กป' })));
+  if (isUnits(p)) return (p.sub.units || []).map((u, j) => ({ pt: null, ui: j, lab: u.n + ' (' + fq(u.x) + ' ' + p.sub.base + ')', short: u.n, u: u.n, x: nm(u.x) })).reverse().concat([{ pt: null, ui: null, lab: p.sub.base, u: p.sub.base, x: 1 }]);
+  return [];
+}
+const ordN = (v) => (v == null || v === '' ? null : Number(v));
+function ordVarOf(p, x) { const a = ordN(x.pt), b = ordN(x.ui); return ordVars(p).find((v) => v.pt === a && v.ui === b) || null; }
+function ordPkCats(P) {
+  const cnt = {}; P.forEach((p) => { const c = p.cat || 'ไม่มีหมวด'; cnt[c] = (cnt[c] || 0) + 1; });
+  const out = [], seen = {};
+  (D.cats || []).forEach((c) => { if (cnt[c.name] && !seen[c.name]) { seen[c.name] = 1; out.push({ name: c.name, group: c.group || 'อุปกรณ์', subs: c.subs || [], img: c.subImg || {}, n: cnt[c.name] }); } });
+  Object.keys(cnt).filter((n) => !seen[n] && n !== 'ไม่มีหมวด').sort((a, b) => a.localeCompare(b, 'th')).forEach((n) => out.push({ name: n, group: 'อุปกรณ์', subs: [], img: {}, n: cnt[n] }));
+  if (cnt['ไม่มีหมวด']) out.push({ name: 'ไม่มีหมวด', group: 'อุปกรณ์', subs: [], img: {}, n: cnt['ไม่มีหมวด'] });
+  return out;
+}
 function ordPickParts() {
   const O = ordS(), K = O.pick, P = (S.bo.prods || []).filter((p) => p.active !== false);
-  const cats = P.map((p) => p.cat || 'ไม่มีหมวด').filter((c, i, a) => a.indexOf(c) === i).sort((a, b) => a.localeCompare(b, 'th'));
-  if (!K.cat && !K.q) K.cat = cats[0] || '';
-  const q = K.q.trim().toLowerCase(), selKeys = Object.keys(K.sel);
-  const list = (q ? P.filter((p) => (p.name + ' ' + (p.code || '')).toLowerCase().includes(q)) : P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat)).sort((a, b) => a.name.localeCompare(b.name, 'th')).slice(0, 120);
+  if (K.sub == null) K.sub = '';
+  const cats = ordPkCats(P);
+  if (!K.q && (!K.cat || !cats.some((c) => c.name === K.cat))) K.cat = (cats[0] || {}).name || '';
+  const q = K.q.trim().toLowerCase(), selKeys = Object.keys(K.sel), cur = cats.find((c) => c.name === K.cat) || { subs: [], img: {} };
+  const subs = q ? [] : (cur.subs || []).filter((g) => P.some((p) => (p.cat || 'ไม่มีหมวด') === K.cat && p.group === g));
+  if (K.sub && !subs.includes(K.sub)) K.sub = '';
+  let list = q ? P.filter((p) => (p.name + ' ' + (p.code || '')).toLowerCase().includes(q)) : P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat);
+  if (subs.length) list = K.sub ? list.filter((p) => p.group === K.sub) : list.filter((p) => !p.group || !subs.includes(p.group));
+  list = list.sort((a, b) => a.name.localeCompare(b.name, 'th')).slice(0, 150);
   const inC = (c) => selKeys.filter((k) => { const p = ordProd(k); return p && (p.cat || 'ไม่มีหมวด') === c; }).length;
   const have = {}; O.items.forEach((it) => { if (it.key) have[it.key] = 1; });
-  const tile = (p) => { const x = K.sel[p.key]; return '<div class="optile' + (x ? ' on' : '') + (have[p.key] ? ' have' : '') + '"><button class="optap" data-a="ordpk" data-n="' + esc(p.key) + '"' + (have[p.key] ? ' disabled' : '') + '><span class="ocb">' + (x ? '✓' : '') + '</span><b>' + esc(p.name) + '</b></button><div class="mute" style="font-size:12px">' + (have[p.key] ? 'อยู่ในใบแล้ว' : (p.stock === '' ? 'ไม่ได้นับ' : 'เหลือ ' + fq(p.stock)) + ' ' + esc(ordUnit(p))) + '</div>' +
-    (x ? '<div class="ostep"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="-1" aria-label="ลด">−</button><input class="mono" data-i="ordpkq" data-n="' + esc(p.key) + '" inputmode="decimal" value="' + esc(x.qty) + '" aria-label="จำนวน ' + esc(p.name) + '"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="1" aria-label="เพิ่ม">+</button></div>' : '') + '</div>'; };
+  const tile = (p) => {
+    const x = K.sel[p.key], vs = ordVars(p), v = x ? ordVarOf(p, x) : null;
+    return '<div class="optile' + (x ? ' on' : '') + (have[p.key] ? ' have' : '') + '"><div class="optop"><button class="optap" data-a="ordpk" data-n="' + esc(p.key) + '"' + (have[p.key] ? ' disabled' : '') + '><span class="ocb">' + (x ? '✓' : '') + '</span><b>' + esc(p.name) + '</b></button>' +
+      (vs.length ? '<span class="optag ' + (isParts(p) ? 'pt' : 'un') + '">' + (isParts(p) ? 'แยกส่วน' : 'แบ่งหน่วย') + '</span>' : '') + '</div>' +
+      '<div class="mute" style="font-size:12px;padding-left:26px">' + (have[p.key] ? 'อยู่ในใบแล้ว' : esc(ordUnit(p)) + ' · ' + (p.stock === '' ? 'ไม่ได้นับ' : 'เหลือ ' + fq(p.stock))) + '</div>' +
+      (vs.length && !have[p.key] ? '<div class="opvars">' + vs.map((o, j) => '<button class="' + (x && v && v.pt === o.pt && v.ui === o.ui ? 'on' : '') + '" title="' + esc(o.lab) + '" data-a="ordpkv" data-n="' + esc(p.key) + '" data-k="' + j + '">' + esc(o.short || o.lab) + '</button>').join('') + '</div>' : '') +
+      (x ? '<div class="oqrow"><div class="ostep"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="-1" aria-label="ลด">−</button><input class="mono" data-i="ordpkq" data-n="' + esc(p.key) + '" inputmode="decimal" value="' + esc(x.qty) + '" aria-label="จำนวน ' + esc(p.name) + '"><button data-a="ordpkq" data-n="' + esc(p.key) + '" data-k="1" aria-label="เพิ่ม">+</button></div><span class="oqu">' + esc(v ? v.u : ordUnit(p)) + '</span></div>' : '') + '</div>';
+  };
   const newRow = q && !P.some((p) => p.name.trim().toLowerCase() === q) ? '<button class="opnew" data-a="ordpknew">🆕 สั่ง "' + esc(K.q.trim()) + '" เป็นสินค้าใหม่ <span class="mute" style="font-weight:400">(ยังไม่มีในร้าน · สร้างตอนรับของ)</span></button>' : '';
+  const folders = subs.length ? '<div class="opfolds">' + subs.map((g) => { const n = P.filter((p) => (p.cat || 'ไม่มีหมวด') === K.cat && p.group === g).length, im = (cur.img || {})[g]; return '<button class="opfold' + (K.sub === g ? ' on' : '') + '" data-a="ordpksub" data-n="' + esc(g) + '"><span class="ofi">' + (im ? '<img src="' + esc(im) + '" alt="">' : '📁') + '</span><span><b>' + esc(g) + '</b><small class="mute">' + n + ' รายการ</small></span></button>'; }).join('') + '</div>' : '';
   return {
-    cats: '<b class="ophd">หมวดสินค้า</b>' + cats.map((c) => '<button class="' + (!q && c === K.cat ? 'on' : '') + '" data-a="ordpkcat" data-n="' + esc(c) + '"><span>' + esc(c) + '</span>' + (inC(c) ? '<span class="tbadge">' + inC(c) + '</span>' : '') + '</button>').join(''),
-    res: '<b style="font-size:18px">' + (q ? 'ค้นหา "' + esc(K.q.trim()) + '"' : esc(K.cat)) + ' <span class="mute" style="font-size:13px;font-weight:400">' + list.length + ' รายการ</span></b>' + newRow + '<div class="opgrid">' + (list.length ? list.map(tile).join('') : '<div class="mute" style="padding:10px">ไม่พบสินค้า</div>') + '</div>',
+    cats: '<b class="ophd">หมวดสินค้า <span class="mute">เรียงเหมือนหน้าขาย</span></b>' + cats.map((c) => '<button class="' + (!q && c.name === K.cat ? 'on' : '') + '" data-a="ordpkcat" data-n="' + esc(c.name) + '"><span class="dot" style="background:' + (GC[c.group] || GC['อุปกรณ์']) + '"></span><span class="opcn">' + esc(c.name) + '</span>' + (inC(c.name) ? '<span class="tbadge">' + inC(c.name) + '</span>' : '<span class="opcc">' + c.n + '</span>') + '</button>').join(''),
+    res: '<b style="font-size:18px">' + (q ? 'ค้นหา "' + esc(K.q.trim()) + '"' : esc(K.cat) + (K.sub ? ' › ' + esc(K.sub) : '')) + ' <span class="mute" style="font-size:13px;font-weight:400">' + list.length + ' รายการ</span></b>' + newRow + folders +
+      '<div class="opgrid">' + (list.length ? list.map(tile).join('') : '<div class="mute" style="padding:10px">' + (subs.length && !K.sub ? 'สินค้าอยู่ในหมวดย่อย · กดโฟลเดอร์ด้านบน' : 'ไม่พบสินค้า') + '</div>') + '</div>',
     side: ordPickSideHtml()
   };
 }
 function ordPickSideHtml() {
-  const K = ordS().pick, selKeys = Object.keys(K.sel);
-  return '<b style="font-size:16px">เลือกไว้ ' + selKeys.length + ' รายการ</b><div class="mute" style="font-size:12px">เปลี่ยนหมวดได้ ของที่เลือกไม่หาย</div><div class="oplist">' + selKeys.map((k) => { const x = K.sel[k], p = ordProd(k); return '<div class="oprow"><span>' + esc(p ? p.name : x.name) + (p ? '' : ' 🆕') + '</span><b class="mono">' + fq(nm(x.qty)) + '</b><button class="qbtn" data-a="ordpkdel" data-n="' + esc(k) + '" style="color:var(--bad)" aria-label="เอาออก">×</button></div>'; }).join('') + '</div>' +
-    '<button class="btn acc" data-a="ordpksave"' + (selKeys.length ? '' : ' disabled') + '>บันทึก · ลงหน้าสั่ง ' + selKeys.length + ' รายการ</button><button class="btn2" data-a="ordpkx">ยกเลิก</button>';
+  const K = ordS().pick, keys = Object.keys(K.sel);
+  let tot = 0;
+  const rows = keys.map((k, i) => {
+    const x = K.sel[k], p = ordProd(k), v = p ? ordVarOf(p, x) : null;
+    tot += (p ? ordCost({ key: k, pt: ordN(x.pt), ui: ordN(x.ui), cost: p.cost }, '') : 0) * nm(x.qty);
+    return '<div class="poln"><span class="pon">' + (i + 1) + '.</span><span class="ponm"><b>' + esc(p ? p.name : x.name) + (p ? '' : ' 🆕') + '</b>' + (v ? '<small>' + esc(v.lab) + '</small>' : '') + '</span><span class="poq mono">' + fq(nm(x.qty)) + ' ' + esc(v ? v.u : p ? ordUnit(p) : '') + '</span><button class="podel" data-a="ordpkdel" data-n="' + esc(k) + '" aria-label="เอาออก">×</button></div>';
+  }).join('');
+  return '<div class="popaper"><div class="poperf"></div><div class="pohd"><div><small>PURCHASE ORDER</small><b>ใบสั่งของ</b></div><div class="mono" style="text-align:right;font-size:12px">' + esc(new Date().toLocaleDateString('th-TH')) + '<br><span class="mute">เลขที่ออกตอนสั่ง</span></div></div>' +
+    '<div class="posup">ร้านส่ง: <i>เลือกทีหลังในหน้าสั่งของ</i></div>' +
+    '<div class="polist">' + (rows || '<div class="mute" style="font-size:13px;padding:10px 0">ยังไม่มีรายการ · ติ๊กสินค้าทางซ้าย</div>') + '</div>' +
+    (keys.length ? '<div class="potot"><span>รวม ' + keys.length + ' รายการ</span><b class="mono">≈ ' + fm(tot) + '</b></div>' : '') +
+    '<div class="pofoot"><span>ผู้สั่ง ............................</span><span class="postamp">ร่าง</span></div></div>' +
+    '<button class="btn acc" data-a="ordpksave"' + (keys.length ? '' : ' disabled') + '>📝 บันทึกใบสั่ง · ' + keys.length + ' รายการ</button><button class="btn2" data-a="ordpkx">ยกเลิก</button>';
 }
 function ordPickDraw() {
   const x = ordPickParts(), K = ordS().pick;
@@ -7038,7 +7098,7 @@ function ordSplitDraw() {
 }
 function ordGroupItems(s) {
   const g = ordShops().find((x) => x.s === s); if (!g) return [];
-  return g.rows.filter((r) => nm(r.q) > 0).map((r) => ({ key: r.it.key, name: r.it.name, unit: r.it.unit || ordUnit(ordProd(r.it.key)), qty: nm(r.q), cost: ordCost(r.it, s), split: r.it.alloc.length > 1 }));
+  return g.rows.filter((r) => nm(r.q) > 0).map((r) => ({ key: r.it.key, name: r.it.name, unit: r.it.unit || ordUnit(ordProd(r.it.key)), qty: nm(r.q), cost: ordCost(r.it, s), split: r.it.alloc.length > 1, pt: ordN(r.it.pt), ui: ordN(r.it.ui) }));
 }
 function ordCreate(shops, el) {
   const O = ordS(), list = shops.map((s) => ({ sup: s, items: ordGroupItems(s) })).filter((x) => x.items.length);
@@ -8001,7 +8061,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-28g'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-29b'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -9908,7 +9968,7 @@ const ACT = {
   pay: () => openPay(),
   paym: (d) => {
     const P = S.pay, prev = P.method; P.method = d.n; P.ask = false; P.overOk = false;
-    if (d.n === OSPLIT && !P.split) P.split = { c: prev === 'เงินสด' && String(P.cash).trim() ? String(P.cash) : '', t: '', k: '' };
+    if (d.n === SPLIT_M && !P.split) P.split = { c: prev === 'เงินสด' && String(P.cash).trim() ? String(P.cash) : '', t: '', k: '' };
     drawPay();
   },
   splrest: (d) => { const P = S.pay, x = P.split, t = totals(); x[d.n] = ''; const rest = r2(t.net - splSum(x)); x[d.n] = rest > 0 ? String(rest) : ''; P.ask = false; P.overOk = false; const el = document.querySelector('[data-i="spl"][data-n="' + d.n + '"]'); if (el) { el.value = x[d.n]; el.focus(); } updChange(); },
@@ -10391,14 +10451,16 @@ const ACT = {
   },
   ordsoon: (d) => { const O = ordS(); O.soon = Number(d.n); call('boOrderSrc', S.pin, { days: O.days, soon: O.soon }).then((r) => { O.src = r; if (onStockPage()) drawBoStock(); ordPullOpen('exp'); }).catch(boFail); },
   ordadd: () => ordPickOpen(),
-  ordpkcat: (d) => { const K = ordS().pick; K.cat = d.n; K.q = ''; ordPickDraw(); },
+  ordpkcat: (d) => { const K = ordS().pick; K.cat = d.n; K.sub = ''; K.q = ''; ordPickDraw(); },
+  ordpksub: (d) => { const K = ordS().pick; K.sub = K.sub === d.n ? '' : d.n; ordPickUpd(); },
+  ordpkv: (d) => { const K = ordS().pick, p = ordProd(d.n), v = ordVars(p)[Number(d.k)]; if (!v) return; const x = K.sel[d.n] || (K.sel[d.n] = { qty: '1' }); x.pt = v.pt; x.ui = v.ui; ordPickUpd(); },
   ordpk: (d) => { const K = ordS().pick; if (K.sel[d.n]) delete K.sel[d.n]; else K.sel[d.n] = { qty: '1' }; ordPickUpd(); },
   ordpkq: (d) => { const K = ordS().pick, x = K.sel[d.n]; if (!x) return; x.qty = String(Math.max(0, r2(nm(x.qty) + Number(d.k)))); if (!nm(x.qty)) delete K.sel[d.n]; ordPickUpd(); },
   ordpkdel: (d) => { delete ordS().pick.sel[d.n]; ordPickUpd(); },
   ordpknew: () => { const K = ordS().pick, name = K.q.trim(); if (!name) return; K.sel['new:' + name] = { qty: '1', name: name, nw: true }; K.q = ''; ordPickDraw(); },
   ordpksave: () => {
     const O = ordS(), K = O.pick; let n = 0;
-    Object.keys(K.sel).forEach((k) => { const x = K.sel[k], p = ordProd(k); if (!(nm(x.qty) > 0)) return; if (p) { if (ordAdd({ key: p.key, name: p.name, unit: ordUnit(p), qty: String(nm(x.qty)), src: { add: 1 } })) n++; } else if (x.nw && ordAdd({ key: '', name: x.name, unit: '', qty: String(nm(x.qty)), src: { add: 1 } })) n++; });
+    Object.keys(K.sel).forEach((k) => { const x = K.sel[k], p = ordProd(k); if (!(nm(x.qty) > 0)) return; if (p) { const v = ordVarOf(p, x), part = v && v.pt != null; if (ordAdd({ key: p.key, name: p.name + (part ? ' · ' + v.lab : ''), unit: v ? v.u : ordUnit(p), pt: v ? v.pt : null, ui: v ? v.ui : null, qty: String(nm(x.qty)), src: { add: 1 } })) n++; } else if (x.nw && ordAdd({ key: '', name: x.name, unit: '', qty: String(nm(x.qty)), src: { add: 1 } })) n++; });
     O.pick = null; ordSave(); closeModal(); drawBoStock(); toast('เพิ่มลงใบสั่ง ' + n + ' รายการ');
   },
   ordpkx: () => { ordS().pick = null; closeModal(); },
@@ -10408,7 +10470,7 @@ const ACT = {
   ordai: () => {
     const O = ordS(), free = ordFree(); if (!free.length) return;
     O.aiBusy = true; drawBoStock();
-    call('boOrderCalc', S.pin, free.map((it) => ({ key: it.key, name: it.name, qty: it.qty })), O.days, true).then((r) => {
+    call('boOrderCalc', S.pin, free.map((it) => ({ key: ordN(it.pt) != null || ordN(it.ui) != null ? '' : it.key, name: it.name, qty: it.qty })), O.days, true).then((r) => {
       O.aiBusy = false;
       r.items.forEach((x, i) => { const it = free[i]; if (!it) return; if (x.base != null) it.qty = String(x.qty); it.why = x.why || ''; });
       O.ai = { summary: r.summary || '', note: r.note || '', model: r.model || '' }; ordSave(); drawBoStock();
