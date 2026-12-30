@@ -117,9 +117,9 @@ body.vwd main{padding-bottom:150px}
 .bhh{display:flex;align-items:center;gap:8px}.bhh b{font:700 20px Prompt}
 .bhcut{border-top:1px dashed #d1d5db;margin:6px 0}
 .bhtot{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
-.bhact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bhact .bhvoid{margin-left:auto;color:var(--bad);border-color:#f0c4bb}
+.bhact{display:flex;flex-direction:column;gap:8px;margin-top:12px}.bhact .bhmain{width:100%;min-height:48px;font-size:15.5px;justify-content:center}.bhsub{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.bhsub>button{min-height:44px;padding:0 6px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bhact .bhvoid{color:var(--bad);border-color:#f0c4bb}
 @media (max-width:1100px){.bh2{grid-template-columns:1fr}.bhr{position:static}}
-@media (max-width:760px){.bhrow{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:9px 6px}.bhact>*{flex:1 1 auto}.bhact .bhvoid{margin-left:0}}
+@media (max-width:760px){.bhrow{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:9px 6px}.bhsub>button{font-size:13px}}
 
 /* ---- หมวดสินค้า ---- */
 .cgtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cgtop h2{margin:0;font-size:24px}.cgtop .mute{font-size:14px;margin-top:4px}
@@ -1631,7 +1631,7 @@ body:not(.vbo) header>.pmode.pbar::before{display:none}
 @keyframes pbpp{0%{height:0;opacity:1}70%{height:12px;opacity:1}100%{height:12px;opacity:0;transform:translateY(4px)}}
 .pbar .dots::after{content:'';animation:pbdt 1.2s steps(4) infinite}@keyframes pbdt{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 .pbu{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:7px;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
-.pbu i{width:7px;height:7px;border-radius:50%;flex:none}.pbu.g{background:#15803d}.pbu.g i{background:#86efac;animation:pbpd 2s ease-out infinite}.pbu.o{background:#d97706}.pbu.o i{background:#fde68a;animation:pbpd .9s ease-out infinite}
+.pbu i{width:7px;height:7px;border-radius:50%;flex:none}.pbu.g{background:#15803d}.pbu.g i{background:#86efac}.pbu.o{background:#d97706}.pbu.o i{background:#fde68a;animation:pbpd .9s ease-out infinite}
 .pbu.y{background:#ca8a04}.pbu.y i{background:#fef08a;animation:pbpd 1.4s ease-out infinite}.pbu.r{background:#dc2626;animation:pbbk 1s steps(2) infinite}.pbu.r i{background:#fecaca}.pbu.b{background:#2563eb}.pbu.b i{background:#bfdbfe;animation:pbpd 1.4s ease-out infinite}
 @keyframes pbpd{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}@keyframes pbbk{50%{opacity:.45}}
 .pbs{display:flex;gap:2px;align-items:flex-end;height:16px}.pbs i{width:4px;border-radius:1px;background:#d4d7dc}.pbs i.g{background:#16a34a}.pbs i.y{background:#f59e0b}.pbs.wave i{animation:pbwv 1.8s ease-in-out infinite}.pbs.wave i:nth-child(2){animation-delay:.2s}.pbs.wave i:nth-child(3){animation-delay:.4s}@keyframes pbwv{0%,100%{opacity:1}50%{opacity:.4}}
@@ -4530,11 +4530,10 @@ function hostTick() {
   PH.busy = true;
   call('printPoll', devName(), PH.ver).then((r) => {
     PH.ver = r.ver; PH.err = '';
-    if (!r.jobs.length) { PH.busy = false; pqLoad(); drawPmode(); return; }
-    PQ.at = 0; pqLoad(true);
+    if (!r.jobs.length) { PH.busy = false; drawPmode(); return; }
     const ids = [];
     return r.jobs.reduce((pr, j) => pr.then(() => printHere(j.html, j.kind).then(() => { ids.push(j.id); PH.done++; PH.last = j.from; })), Promise.resolve())
-      .then(() => call('printDone', ids, true)).then(() => { PH.busy = false; toast('พิมพ์งานจาก ' + (PH.last || 'มือถือ') + ' แล้ว'); PQ.at = 0; pqLoad(true); drawPmode(); });
+      .then(() => call('printDone', ids, true)).then(() => { PH.busy = false; toast('พิมพ์งานจาก ' + (PH.last || 'มือถือ') + ' แล้ว'); PQ.at = 0; if (PQ.open) pqLoad(true); drawPmode(); });
   }).catch((e) => { PH.busy = false; PH.err = e.message; drawPmode(); });
 }
 /* ================= แถบสถานะเครื่องพิมพ์ + คิวพิมพ์ (หัวหน้าขาย) =================
@@ -4554,7 +4553,9 @@ function pqLoad(force) {
   const m = pMode();
   if (PQ.busy || (m === 'local' && !force) || START_VIEW === 'bo') return Promise.resolve();
   if (!force && Date.now() - PQ.at < (PQ.open ? 3500 : 25000)) return Promise.resolve();
+  if (m === 'host' && !PQ.open && !force) return Promise.resolve(); /* คอมหน้าร้าน: โหลดรายการเฉพาะตอนเปิดดูคิว ไม่แย่งเวลาพิมพ์ */
   const mine = pqMine();
+  if (m === 'send' && !force && !PQ.open && PQ.at && !mine.some((x) => Date.now() - x.at < 180000) && !PQ.jobs.some((j) => PQ_WAIT[j.st])) return Promise.resolve(); /* มือถือ: งานพิมพ์เสร็จหมดแล้ว ไม่ต้องถามต่อ */
   if (m === 'send' && !mine.length) { PQ.jobs = []; PQ.at = Date.now(); drawPmode(); return Promise.resolve(); }
   PQ.busy = true;
   return call('printQueue', m === 'send' ? { ids: mine.map((x) => x.id) } : {}).then((r) => {
@@ -4600,7 +4601,7 @@ function pbState() {
   const bars = wifi ? pbBars() : 3, slow = wifi && bars < 3;
   const sub = paper === 'near' ? 'กระดาษใกล้หมด · เตรียมม้วนใหม่' : slow ? 'ตอบช้า ' + (QZ.pms / 1000).toFixed(1) + ' วินาที · ใบแรกอาจช้า' : wifi && QZ.pms != null ? 'ตอบไว ' + (QZ.pms / 1000).toFixed(1) + ' วินาที' : 'ทักล่าสุด' + (QZ.pingAt ? ' ' + pqAgo(QZ.pingAt) : 'เมื่อกี้');
   return { cls: '', title: name, sub: sub + (m === 'host' && !PH.err ? ' · รับงานมือถือ' : m === 'host' ? ' · รับงานไม่ได้' : ''), subc: paper === 'near' || slow ? 'y' : '',
-    conn: wifi ? pbSig(bars, slow ? 'y' : 'g', !slow) : '<span class="pbu g"><i></i>USB</span>', q: qchip };
+    conn: wifi ? pbSig(bars, slow ? 'y' : 'g') : '<span class="pbu g"><i></i>USB</span>', q: qchip };
 }
 const pbBars = () => QZ.pms == null ? 3 : QZ.pms < 700 ? 3 : QZ.pms < 2000 ? 2 : 1;
 function pbSig(n, c, wave) { return '<span class="pbs' + (wave ? ' wave' : '') + '">' + [0, 1, 2].map((j) => '<i class="' + (j < n ? c || 'g' : '') + '" style="height:' + (5 + j * 4) + 'px"></i>').join('') + '</span>'; }
@@ -4610,17 +4611,17 @@ function drawPmode() {
   b.hidden = (m === 'local' && !q) || START_VIEW === 'bo';
   if (b.hidden) return;
   const s = pbState();
-  b.className = 'pmode pbar' + (s.cls ? ' ' + s.cls : '');
+  const cls = 'pmode pbar' + (s.cls ? ' ' + s.cls : '');
   b.dataset.a = 'pqopen';
   const plain = (x) => String(x || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-  b.title = plain(s.title) + ' · ' + plain(s.sub) + ' · กดดูคิวพิมพ์';
-  b.setAttribute('aria-label', b.title);
-  b.innerHTML = '<span class="pbic' + (s.ic === 'r' ? ' r' : '') + '">' + (s.flow ? '<span class="pbflow">📲<span class="lane"><i></i><i></i><i></i></span>🖥️</span>' : PR_SVG + (s.paperAnim ? '<span class="pbpaper"></span>' : '')) + '</span>' +
+  const tt = plain(s.title) + ' · ' + plain(s.sub) + ' · กดดูคิวพิมพ์';
+  const html = '<span class="pbic' + (s.ic === 'r' ? ' r' : '') + '">' + (s.flow ? '<span class="pbflow">📲<span class="lane"><i></i><i></i><i></i></span>🖥️</span>' : PR_SVG + (s.paperAnim ? '<span class="pbpaper"></span>' : '')) + '</span>' +
     '<span class="pbt"><b>' + s.title + '</b><small class="' + (s.subc || '') + '">' + s.sub + '</small></span>' + (s.po ? '<span class="pbpo">🧻</span>' : '') + (s.conn ? '<span class="pbcn">' + s.conn + '</span>' : '') + s.q;
+  if (b._h !== cls + html) { b._h = cls + html; b.className = cls; b.title = tt; b.setAttribute('aria-label', tt); b.innerHTML = html; } /* ไม่เปลี่ยน = ไม่วาดใหม่ */
   if (PQ.open) pqDraw();
 }
 /* ----- รายการคิว (กดแถบ) ----- */
-function pqOpen() { PQ.open = true; PQ.tab = 'wait'; pqDraw(); pqLoad(true); }
+function pqOpen() { PQ.open = true; PQ.tab = 'wait'; pqDraw(); pqLoad(true); if (!isMob()) qzUsbCheck(); }
 function pqClose() { PQ.open = false; const e = $('#pqpop'); if (e) e.remove(); }
 function pqItems() {
   const m = pMode(), out = [];
@@ -4711,6 +4712,7 @@ function openPset(st) {
       b2 += psLine('🔒', 'ไฟล์ยืนยันร้าน', certAt ? '<span class="g">ติดตั้งแล้ว ✓ · ไม่ถามอนุญาต</span>' : '<button class="linkbtn" data-a="qzcert">ยังไม่ติดตั้ง · ดาวน์โหลด</button>');
       b2 += '<label class="psline"><span>🧾</span><b>เครื่องพิมพ์ใบเสร็จ' + (ipTxt ? '<small>' + ipTxt + '</small>' : '') + '</b><select class="psin" data-c="qzprinter" aria-label="เครื่องพิมพ์ใบเสร็จ"><option value="">— เลือกเครื่องพิมพ์ —</option>' + (QZ.printers || (pr ? [pr] : [])).map((x) => '<option' + (x === pr ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select></label>';
       b2 += psSw('qzuse', use, '🧾 ใช้ตัวช่วยพิมพ์กับใบเสร็จและลิ้นชัก');
+      b2 += psSw('qzstat', qzStatOn(), '🔍 เช็คสถานะเครื่องพิมพ์', 'กระดาษหมด / ฝาเปิด / สายหลุด · ปิด = พิมพ์แบบเดิม ไม่ถามเครื่องพิมพ์');
       b2 += psSw('qzping', LS.get('qzPing', true) !== false, '⏰ ปลุกเครื่องพิมพ์ทุก 2 นาที', 'กันใบแรกช้า · ไม่มีกระดาษออก');
       b2 += '<div id="qzfast" style="margin-top:8px">' + qzFastHtml() + '</div><div id="qzheld">' + qzHeldHtml() + '</div>';
       b2 += '<details class="psmore"><summary>⋯ ตั้งค่าเพิ่มเติม</summary><div style="font-size:13px"><b>QZ Tray ยังถามอนุญาตทุกครั้ง?</b><button class="btn2" style="width:100%;margin:6px 0" data-a="qzcert">⬇ ดาวน์โหลดไฟล์ยืนยันร้านอีกครั้ง</button>ดับเบิลคลิกไฟล์ → กด Yes → รอหน้าต่างดำปิดเอง</div><div id="qztimes">' + qzTimesHtml() + '</div>' +
@@ -4733,14 +4735,19 @@ function openPset(st) {
 }
 
 /* ----- สถานะ USB จากไดรเวอร์ Windows (ผ่าน QZ Tray) · กระดาษหมด/ฝาเปิด/ออฟไลน์ ถ้าไดรเวอร์ส่งให้ ----- */
-function qzWatchUsb() {
+/* เช็คครั้งเดียวแล้วเลิกฟัง (ไม่ฟังค้างไว้ตลอด กันงานพิมพ์ช้า) · เรียกตอนเปิดดูคิว / พิมพ์ไม่ออก */
+function qzUsbCheck(force) {
   const pr = LS.get('qzPrinter', '');
-  if (!pr || QZ.watch === pr || !window.qz || !qz.printers || typeof qz.printers.startListening !== 'function') return;
-  QZ.watch = pr;
+  if (!pr || QZ.ip || !qzStatOn() || (!force && !qzIdle()) || QZ.st !== 'on' || !window.qz || !qz.printers || typeof qz.printers.startListening !== 'function') return;
+  const ask = () => (typeof qz.printers.getStatus === 'function' ? qz.printers.getStatus() : null);
+  const stop = () => { QZ.usbChk = false; try { if (typeof qz.printers.stopListening === 'function') Promise.resolve(qz.printers.stopListening()).catch(() => {}); } catch (e) { /* */ } };
+  const later = () => { clearTimeout(QZ.usbStopT); QZ.usbStopT = setTimeout(stop, 1500); };
+  if (QZ.usbChk) { try { Promise.resolve(ask()).catch(() => {}); } catch (e) { /* */ } later(); return; } /* กำลังฟังอยู่ → ถามซ้ำ ไม่เปิดใหม่ */
+  QZ.usbChk = true;
   try {
     qz.printers.setPrinterCallbacks((evt) => { try { qzUsbEvt(evt); } catch (e) { /* */ } });
-    Promise.resolve(qz.printers.startListening(pr)).then(() => (typeof qz.printers.getStatus === 'function' ? qz.printers.getStatus() : null)).catch(() => { QZ.watch = null; });
-  } catch (e) { QZ.watch = null; }
+    Promise.resolve(qz.printers.startListening(pr)).then(ask).catch(() => {}).then(later);
+  } catch (e) { stop(); }
 }
 function qzUsbEvt(evt) {
   const pr = LS.get('qzPrinter', '');
@@ -4759,12 +4766,13 @@ function qzPaperWifi(ip) {
   if (!window.qz || !qz.socket || typeof qz.socket.sendData !== 'function') return Promise.resolve();
   return new Promise((res) => {
     let got = '', done = false;
-    const fin = () => { if (!done) { done = true; res(got); } };
+    const fin = () => { if (!done) { done = true; QZ.paperFin = null; res(got); } };
+    QZ.paperFin = fin; /* มีงานพิมพ์เข้ามา → เลิกรอทันที */
     try { qz.socket.setSocketCallbacks((evt) => { if (evt && evt.type === 'RECEIVE' && (!evt.host || evt.host === ip)) { got += String(evt.response == null ? '' : evt.response); if (got.length >= 2) fin(); } }); } catch (e) { res(''); return; }
     Promise.resolve(qz.socket.sendData(ip, 9100, '\x10\x04\x04\x10\x04\x02')).catch(fin);
-    setTimeout(fin, 1500);
+    setTimeout(fin, 500);
   }).then((r) => {
-    if (!r) return;
+    if (!r || QZ.pst === 'print') return;
     const p = r.charCodeAt(0), o = r.length > 1 ? r.charCodeAt(1) : -1;
     if ((p & 0x93) !== 0x12) return; /* บิตคงที่ไม่ตรง = ไม่ใช่คำตอบสถานะ */
     QZ.paper = (p & 0x60) ? 'out' : (o >= 0 && (o & 0x93) === 0x12 && (o & 0x04)) ? 'cover' : (p & 0x0C) ? 'near' : '';
@@ -4782,6 +4790,8 @@ const QZ_CERT = '-----BEGIN CERTIFICATE-----\nMIIDWzCCAkOgAwIBAgIUOkC99T+A1Nzi1U
 const QZ = { st: 'off', err: '', lib: null, h2c: null, printers: null, conn: null };
 const qzMsg = (e) => { const m = String((e && e.message) || e || 'ไม่ทราบสาเหตุ'); return (/sign/i.test(m) && QZ.signErr ? 'เซ็นยืนยันไม่ผ่าน: ' + QZ.signErr + ' · เช็กว่าวาง Code.gs ตัวใหม่และกด New version แล้ว' : m).slice(0, 200); };
 const qzUse = () => !isMob() && !!LS.get('qzPrinter', '') && LS.get('qzUse', true) !== false;
+const qzStatOn = () => LS.get('qzStat', true) !== false; /* ปิด = ไม่ถามสถานะเครื่องพิมพ์เลย (ทำงานแบบเดิม) */
+const qzIdle = () => QZ.pst !== 'print' && !QZ.flushing && Date.now() - (QZ.printAt || 0) > 30000; /* หลังพิมพ์ 30 วิ ไม่ไปกวนเครื่องพิมพ์ */
 function loadJs(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('โหลด ' + src.split('/').pop() + ' ไม่ได้')); document.head.appendChild(s); }); }
 function qzLib() {
   if (!QZ.lib) QZ.lib = (window.qz ? Promise.resolve() : loadJs('https://cdn.jsdelivr.net/npm/qz-tray@2.3.0/qz-tray.js')).then(() => {
@@ -4837,12 +4847,12 @@ function qzPing() {
   if (QZ.pinging || QZ.st !== 'on' || !qzUse() || QZ.pst === 'print' || QZ.flushing) return Promise.resolve();
   QZ.pinging = true;
   return qzPrinterIp().then((ip) => {
-    if (!ip) { qzWatchUsb(); try { if (QZ.watch && typeof qz.printers.getStatus === 'function') qz.printers.getStatus(); } catch (e) { /* */ } QZ.pingAt = Date.now(); if (!QZ.usbBad) pstSet('ready', LS.get('qzPrinter', '')); else drawPmode(); return; } /* เครื่องพิมพ์ USB: ไม่ต้องทัก */
-    const t0 = performance.now();
-    return withTimeout(qz.socket.open(ip, 9100), 6000, 'เครื่องพิมพ์ไม่ตอบ').then(() => { QZ.pms = Math.round(performance.now() - t0); return qzPaperWifi(ip); }).then(() => qz.socket.close(ip, 9100).catch(() => {}))
-      .then(() => { QZ.pingAt = Date.now(); if (qzHeld().length) { qzFlush(); return; } pstSet('ready', LS.get('qzPrinter', '') + ' · ' + ip); },
-        () => { QZ.pms = null; QZ.paper = ''; qz.socket.close(ip, 9100).catch(() => {}); pstSet('err', 'เครื่องพิมพ์ ' + ip + ' ไม่ตอบ · เช็กว่าเปิดเครื่องและต่อ Wi-Fi อยู่'); });
-  }).catch(() => {}).then(() => { QZ.pinging = false; drawPmode(); });
+    if (!ip) { QZ.pingAt = Date.now(); if (QZ.pst !== 'print') { if (!QZ.usbBad) pstSet('ready', LS.get('qzPrinter', '')); else drawPmode(); } return; } /* เครื่องพิมพ์ USB: ไม่ต้องทัก */
+    const t0 = performance.now(); QZ.pingIp = ip;
+    return withTimeout(qz.socket.open(ip, 9100), 6000, 'เครื่องพิมพ์ไม่ตอบ').then(() => { QZ.pms = Math.round(performance.now() - t0); return qzStatOn() && qzIdle() ? qzPaperWifi(ip) : null; }).then(() => qz.socket.close(ip, 9100).catch(() => {}))
+      .then(() => { QZ.pingAt = Date.now(); if (QZ.pst === 'print') return; if (qzHeld().length) { qzFlush(); return; } pstSet('ready', LS.get('qzPrinter', '') + ' · ' + ip); },
+        () => { qz.socket.close(ip, 9100).catch(() => {}); if (QZ.pst === 'print') return; QZ.pms = null; QZ.paper = ''; pstSet('err', 'เครื่องพิมพ์ ' + ip + ' ไม่ตอบ · เช็กว่าเปิดเครื่องและต่อ Wi-Fi อยู่'); });
+  }).catch(() => {}).then(() => { QZ.pinging = false; QZ.pingIp = null; drawPmode(); });
 }
 setInterval(() => { if (LS.get('qzPing', true) !== false && Date.now() - (QZ.lastAt || 0) > 100000) qzPing(); }, 120000);
 function qzConnect() {
@@ -4853,7 +4863,7 @@ function qzConnect() {
   QZ.conn = qzLib().then(() => qz.websocket.connect({ retries: 0 })).then(() => {
     QZ.conn = null; QZ.st = 'on'; QZ.err = '';
     LS.set('qzSeen', true); if (LS.get('qzCertAt', 0)) LS.set('qzCertOk', true);
-    QZ.watch = null; setTimeout(() => qzPing(), 0);
+    setTimeout(() => qzPing(), 0);
     if (qzHeld().length && !QZ.heldT) QZ.heldT = setInterval(() => qzPing(), 10000);
     try { qz.websocket.setClosedCallbacks(() => { QZ.st = 'off'; QZ.printers = null; pstSet('err', 'หลุดจาก QZ Tray · กำลังเชื่อมใหม่'); clearTimeout(QZ.retry); QZ.retry = setTimeout(qzAuto, 5000); }); } catch (e) { /* */ }
   }, (e) => { QZ.conn = null; QZ.st = 'off'; QZ.err = /establish|connect|closed/i.test(qzMsg(e)) ? 'ยังไม่ได้เปิด QZ Tray ในเครื่องนี้' : qzMsg(e); pstSet('err', QZ.err); throw new Error(QZ.err); });
@@ -4867,18 +4877,23 @@ function qzConnect() {
 function qzRaw(bytes, opt) {
   opt = opt || {};
   const pr = LS.get('qzPrinter', ''); if (!pr) return Promise.reject(new Error('ยังไม่ได้เลือกเครื่องพิมพ์ใน การพิมพ์ของเครื่องนี้'));
-  QZ.plabel = opt.queue || ''; pstSet('print');
+  QZ.plabel = opt.queue || ''; QZ.printAt = Date.now(); pstSet('print');
   const data = [{ type: 'raw', format: 'command', flavor: 'base64', data: btoa(bytes) }];
   return qzConnect().then(() => qzPrinterIp()).then((ip) => {
     if (!ip) return qz.print(qz.configs.create(pr), data);
-    const once = () => withTimeout(qz.print(qz.configs.create({ host: ip, port: 9100 }), data), 12000, 'เครื่องพิมพ์ ' + ip + ' ไม่ตอบ');
-    const tryN = (n) => once().catch((e) => { if (n <= 1) throw e; pstSet('print', 'ลองส่งใหม่…'); return new Promise((r) => setTimeout(r, 2000)).then(() => tryN(n - 1)); });
-    return tryN(opt.tries || 3).catch((e) => { e.unreach = ip; throw e; });
-  }).then((x) => { QZ.lastAt = Date.now(); QZ.pingAt = Date.now(); if (opt.queue) pqLog(opt.queue, true); QZ.plabel = ''; pstSet('ready', pr); return x; }, (e) => {
-    QZ.plabel = '';
+    if (QZ.pingIp === ip) { if (QZ.paperFin) QZ.paperFin(); return qz.socket.close(ip, 9100).catch(() => {}).then(() => qzSend(ip, data, opt)); } /* กำลังทักเครื่องพิมพ์อยู่ → ปิดทิ้ง พิมพ์ก่อน */
+    return qzSend(ip, data, opt);
+  }).then((x) => { QZ.lastAt = Date.now(); QZ.pingAt = Date.now(); QZ.printAt = Date.now(); if (!QZ.ip) { QZ.usbBad = false; } if (opt.queue) pqLog(opt.queue, true); QZ.plabel = ''; pstSet('ready', pr); return x; }, (e) => {
+    QZ.plabel = ''; QZ.printAt = Date.now();
     if (e.unreach && opt.queue) { qzHold(bytes, opt.queue); return { held: true }; }
-    pstSet('err', e.unreach ? 'เครื่องพิมพ์ ' + e.unreach + ' ไม่ตอบ · ปิดแล้วเปิดเครื่องพิมพ์ใหม่' : qzMsg(e)); throw e;
+    pstSet('err', e.unreach ? 'เครื่องพิมพ์ ' + e.unreach + ' ไม่ตอบ · ปิดแล้วเปิดเครื่องพิมพ์ใหม่' : qzMsg(e)); if (!e.unreach) setTimeout(() => qzUsbCheck(true), 300); throw e;
   });
+}
+/** Wi-Fi: ส่งตรงไป IP:9100 · ไม่ได้ → ลองใหม่ ห่าง 2 วิ */
+function qzSend(ip, data, opt) {
+  const once = () => withTimeout(qz.print(qz.configs.create({ host: ip, port: 9100 }), data), 12000, 'เครื่องพิมพ์ ' + ip + ' ไม่ตอบ');
+  const tryN = (n) => once().catch((e) => { if (n <= 1) throw e; pstSet('print', 'ลองส่งใหม่…'); return new Promise((r) => setTimeout(r, 2000)).then(() => tryN(n - 1)); });
+  return tryN(opt.tries || 3).catch((e) => { e.unreach = ip; throw e; });
 }
 /* ----- ใบที่พิมพ์ไม่ออก: เก็บไว้ (จำในเครื่อง) แล้วพิมพ์ให้เองเมื่อเครื่องพิมพ์กลับมา ----- */
 function qzHeld() { return LS.get('qzHeld', []) || []; }
@@ -4993,7 +5008,7 @@ function qzFastHtml() {
       '<div style="display:flex;gap:8px;margin-top:6px"><input class="inp" id="qzpin" type="password" inputmode="numeric" autocomplete="off" placeholder="รหัสเจ้าของร้าน" style="flex:1"><button class="btn" data-a="qzkey">เปิดโหมดเร็ว</button></div></div>';
 }
 function qzRefreshCard() { if ($('#qzcard') && !$('#modal').hidden) openPset(); }
-function qzLoadPrinters() { return qzConnect().then(() => qz.printers.find()).then((l) => { QZ.printers = l || []; setTimeout(qzWatchUsb, 0); if (!LS.get('qzPrinter', '')) { const x = QZ.printers.find((n) => /xprinter|xp-?80|pos|receipt|thermal/i.test(n)); if (x) { LS.set('qzPrinter', x); QZ.ip = undefined; } } }); }
+function qzLoadPrinters() { return qzConnect().then(() => qz.printers.find()).then((l) => { QZ.printers = l || []; if (!LS.get('qzPrinter', '')) { const x = QZ.printers.find((n) => /xprinter|xp-?80|pos|receipt|thermal/i.test(n)); if (x) { LS.set('qzPrinter', x); QZ.ip = undefined; } } }); }
 function qzCertBat() {
   const L = ['@echo off', 'rem SritonPaint POS - trust this shop in QZ Tray (installs override.crt = public certificate, then restarts QZ Tray)',
     'net session >nul 2>&1', 'if errorlevel 1 (', '  powershell -NoProfile -Command "Start-Process -FilePath \'%~f0\' -Verb RunAs"', '  exit /b', ')',
@@ -5420,10 +5435,11 @@ function drawBills() {
     (b.disc ? '<div style="display:flex;justify-content:space-between;margin-top:6px"><span>ส่วนลด</span><span class="mono">−' + fm(b.disc) + '</span></div>' : '') +
     '<div class="bhcut"></div><div class="bhtot"><span>รวม</span><b class="mono">' + fm(b.net) + '</b></div>' +
     (b.note ? '<div class="mute">' + esc(b.note) + '</div>' : '') +
-    '<div class="bhact"><button class="btn" data-a="breprint">🖨 พิมพ์ซ้ำ</button>' +
-    (b.status !== 'ยกเลิก' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) && !(b.status === 'ค้างชำระ' && b.paid > 0) ? '<button class="btn2" data-a="bedit">✏️ ดึงไปแก้</button>' : '') +
-    (b.status === 'ชำระแล้ว' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) ? '<button class="btn2" data-a="bcredit">เปลี่ยนเป็นค้างจ่าย</button>' : '') +
-    (b.status !== 'ยกเลิก' && !b.items.some((i) => i.ret) ? '<button class="btn2 bhvoid" data-a="bvoid">ยกเลิกบิล</button>' : '') + '</div>' +
+    '<div class="bhact"><button class="btn bhmain" data-a="breprint">🖨 พิมพ์ซ้ำ</button>' + (function () {
+      const sub = (b.status !== 'ยกเลิก' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) && !(b.status === 'ค้างชำระ' && b.paid > 0) ? '<button class="btn2" data-a="bedit">✏️ ดึงไปแก้</button>' : '') +
+        (b.status === 'ชำระแล้ว' && b.method !== 'ยอดยกมา' && !b.items.some((i) => i.ret) ? '<button class="btn2" data-a="bcredit" title="เปลี่ยนเป็นค้างจ่าย">🕒 เป็นค้างจ่าย</button>' : '') +
+        (b.status !== 'ยกเลิก' && !b.items.some((i) => i.ret) ? '<button class="btn2 bhvoid" data-a="bvoid">✕ ยกเลิกบิล</button>' : '');
+      return sub ? '<div class="bhsub">' + sub + '</div>' : ''; })() + '</div>' +
     rtPanelHtml(b);
 }
 /* --- หลังบ้าน: กดบิลในภาพรวม → ดูรายละเอียด / พิมพ์ซ้ำ / ยกเลิก --- */
@@ -8416,7 +8432,7 @@ function speedCard() {
 const SET_EXTRA = { 'ชื่อเครื่องพิมพ์': 'จดไว้ว่าใช้เครื่องไหน เช่น Xprinter XP-Q80', 'IP เครื่องพิมพ์': 'เช่น 192.168.1.200 ใช้ตอนเพิ่มเครื่องพิมพ์ใน Windows (ดูขั้นตอนด้านล่าง)' };
 const SET_LABEL = { 'คำอธิบายร้าน': 'รายละเอียดเพิ่มเติม', 'ข้อความท้ายใบเสร็จ': 'ข้อความท้ายบิล' };
 const SET_DESC = { 'AI model': 'เว้นว่างไว้ = ให้ระบบเลือกเอง (สแกนใบส่งของ/สต็อกใช้ตัวเบาที่โควตาเยอะ · โปรโมชั่นใช้ตัวเก่งก่อน) ใส่ชื่อโมเดลเฉพาะตอนอยากบังคับใช้ตัวนั้นก่อน', 'ชื่อร้าน': 'บรรทัดแรกบนหัวบิล (ตัวหนา)', 'ที่อยู่': 'บรรทัดที่ 2 ใส่ลูกน้ำได้ตามต้องการ เช่น 626/1 ต.นครสวรรค์ตก, เมือง, นครสวรรค์, 60000', 'เบอร์โทร': 'บรรทัดที่ 3 พิมพ์เป็น "โทร ..."', 'คำอธิบายร้าน': 'บรรทัดที่ 4 เช่น จำหน่ายอุปกรณ์ทำสีรถยนต์ ผสมสี อัดสเปรย์ (ใช้ในใบเสร็จและใบวางบิล)', 'ข้อความท้ายใบเสร็จ': 'พิมพ์ท้ายบิล เหนือวันเวลาและเลขที่บิล' };
-const APP_VER = '2026-12-29h'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
+const APP_VER = '2026-12-30a'; /* ต้องตรงกับ APP_VER_ ใน Code.gs */
 const SET_NEW = [['ระยะตัดท้ายบิล (มม.)', 8, 'ดันกระดาษเพิ่มก่อนตัด (เฉพาะพิมพ์ผ่านตัวช่วยพิมพ์ QZ Tray) · น้อย = ตัดชิดข้อความ']];
 /** แถบเวอร์ชัน: หน้าเว็บกับเซิร์ฟเวอร์ต้องเป็นตัวเดียวกัน ไม่ตรง = ยังอัปไม่ครบ */
 function verBar() {
@@ -9930,7 +9946,7 @@ const ACT = {
   pqopen: () => { if (PQ.open) pqClose(); else pqOpen(); },
   pqclose: () => pqClose(),
   pqtab: (d) => { PQ.tab = d.n; pqDraw(); },
-  pqrefresh: () => { PQ.at = 0; if (!isMob() && QZ.st === 'on') qzPing(); pqLoad(true); },
+  pqrefresh: () => { PQ.at = 0; if (!isMob() && QZ.st === 'on') { qzPing(); qzUsbCheck(); } pqLoad(true); },
   pqset: () => { pqClose(); openPset(); },
   pqretry: (d) => { if (/^h\d+$/.test(d.n)) { toast('กำลังพิมพ์ใบที่ค้าง…'); qzFlush().then(() => { drawPmode(); pqDraw(); }); } else pqAct([d.n], 'retry'); },
   pqcancel: (d) => { if (/^h\d+$/.test(d.n)) pqHeldDel(Number(d.n.slice(1))); else pqAct([d.n], 'cancel'); },
@@ -11294,8 +11310,9 @@ const CHG = {
   brck: (el) => { const id = el.dataset.id; (S.brChk[id] = S.brChk[id] || {})[Number(el.dataset.n)] = el.checked; brCkUpd(id); },
   brpick: (el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; const k = Number(el.dataset.n), m = brMap(x)[k], src = x.items[k]; m.create = el.value === '__new'; m.key = m.create ? '' : el.value; m.by = ''; m.touched = true; if (m.create && !m.cat) { const cats = (S.bo.pcats || []).map((c) => (typeof c === 'string' ? c : c.name)); m.cat = cats.indexOf(src.cat) >= 0 ? src.cat : ''; } drawBoStock(); },
   brcat: (el) => { const x = (S.bo.br && S.bo.br.inbox || []).find((y) => y.id === S.bo.brSel); if (!x) return; brMap(x)[Number(el.dataset.n)].cat = el.value; },
-  qzprinter: (el) => { LS.set('qzPrinter', el.value); QZ.ip = undefined; QZ.watch = null; QZ.paper = ''; QZ.usbBad = false; QZ.pms = null; setTimeout(() => qzPing(), 0); toast(el.value ? 'ใช้เครื่องพิมพ์ ' + el.value : 'ยกเลิกเครื่องพิมพ์'); qzRefreshCard(); },
+  qzprinter: (el) => { LS.set('qzPrinter', el.value); QZ.ip = undefined; QZ.paper = ''; QZ.usbBad = false; QZ.pms = null; setTimeout(() => qzPing(), 0); toast(el.value ? 'ใช้เครื่องพิมพ์ ' + el.value : 'ยกเลิกเครื่องพิมพ์'); qzRefreshCard(); },
   qzuse: (el) => { LS.set('qzUse', !!el.checked); qzRefreshCard(); drawPmode(); },
+  qzstat: (el) => { LS.set('qzStat', !!el.checked); if (!el.checked) { QZ.paper = ''; QZ.usbBad = false; if (QZ.pst === 'err' && !QZ.ip) pstSet('ready', LS.get('qzPrinter', '')); } toast(el.checked ? 'เปิดการเช็คสถานะเครื่องพิมพ์แล้ว' : 'ปิดการเช็คสถานะแล้ว · พิมพ์แบบเดิม'); drawPmode(); },
   qzping: (el) => { LS.set('qzPing', !!el.checked); toast(el.checked ? 'เปิดการทักเครื่องพิมพ์แล้ว' : 'ปิดการทักเครื่องพิมพ์แล้ว'); },
   rtck: (el) => { const b = curBill(), row = el.dataset.n, i = b && b.items.find((x) => String(x.row) === row); if (!i) return; if (el.checked) S.bills.rt[row] = r2(i.qty - (i.ret || 0)); else delete S.bills.rt[row]; drawBills(); },
   rtq: (el) => { const b = curBill(), row = el.dataset.n, i = b && b.items.find((x) => String(x.row) === row); if (!i) return; const left = r2(i.qty - (i.ret || 0)); let q = Math.min(Math.max(0, Number(el.value) || 0), left); if (q <= 0) delete S.bills.rt[row]; else S.bills.rt[row] = q; drawBills(); },
